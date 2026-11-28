@@ -1,0 +1,1 @@
+[{"name": "import_evidence_bundle", "arguments": {"path": "research/runs/m3-1rm-formula/investigation-evidence-1795891603223.json"}}, {"name": "inspect_android_method", "arguments": {"path": "reference/Gym_Workout-1.6.5.apk", "class_name": "defpackage.eh5", "method_name": "d", "overload_index": 0, "detail": "complete"}}]

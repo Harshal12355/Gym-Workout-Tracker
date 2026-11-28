@@ -29,3 +29,20 @@ The clean-start `verify:emulators` invocation ran the rules suite successfully a
 A fresh-context correctness/security review found three important issues, all addressed with regression coverage. Details are in [review.md](review.md). The author also reviewed the final source for unnecessary wrappers, casts, comments and duplicate state. No PR was opened, and no AI approval substitutes for human review.
 
 The Firestore rules are a prototype: owner-only paths, strict field/range validators, sealed history, and writer-version fencing are emulator-tested. Production OAuth, deployed rules/hosting, physical Pixel behavior, screen-off alarms, full simultaneous-start arbitration and versioned backups remain open. The build reports one JavaScript chunk above 500 kB; route splitting is a later performance improvement. Development-tool advisories are retained in the lockfile pending compatible upstream updates; no automatic major-version downgrades were applied.
+
+## Continuation run — 2026-11-28 (branch `claude/m1-m3-continuation`)
+
+Emulators and `vite preview` were already running, so `verify:emulators` could not bind its ports; the same suites ran against the live emulators instead.
+
+| Command/check | Observed result |
+| --- | --- |
+| `claude mcp get rea` | Local-scope server, status Connected |
+| `npm run typecheck`, `npm run lint`, `npm run format:check` | Exit 0 |
+| `npm test` | 2 files, 27 tests passed |
+| `npm run test:rules` | 7 tests passed against the Firestore emulator |
+| `npx playwright test --trace off` | 11 passed (Pixel 7 profile) |
+| `npm run build` | No chunk-size warning; largest chunk is Firestore at 570 kB (171 kB gzip), allowed by a documented 600 kB limit |
+| `git diff --check` | No whitespace errors |
+| Layout at 360 and 412 px | Workout set rows with a previous value of 102.5 × 10: no clipping or horizontal overflow |
+
+Each change was reviewed in a fresh context by a separate reviewer. Fixed findings: ambiguous accessible names on the previous-value button, serial history reads, a target rounded up past the requested weight, an unbounded 1RM input, and a tie-break test that did not exercise the tie-break. Route-level lazy loading was dropped after the offline-start browser test showed a first-visit offline navigation could not fetch the route chunk. Left as known limits: previous values load once per workout and show nothing when history is not cached; result messages on the Tools page are inserted rather than updated in an existing live region.

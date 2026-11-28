@@ -2,7 +2,7 @@
 
 ## Status
 
-M0 tooling and M2 local workout flow are implemented. M1 has explicit contracts and expanded static evidence; device-only questions remain open in research/core-contracts.md. No production Firebase resources or deployment were created. See docs/validation.md for executed checks.
+M0 tooling and M2 local workout flow are implemented. M1 has explicit contracts and expanded static evidence, and previous-set values are now built; device-only questions remain open in research/core-contracts.md. M3 has started: the plate calculator and Epley 1RM estimator are built from the static pass in research/m3-calculators.md. No production Firebase resources or deployment were created. See docs/validation.md for executed checks.
 
 ## M0: complete locally — establish the destination environment
 
@@ -27,7 +27,7 @@ Build Google-login integration, the catalog, an editable routine, a real session
 
 Exit: a user can authenticate in the local test environment, create a routine, log sets, refresh/resume, finish, and reopen the saved history. Another user cannot access those records. Real Google OAuth remains a separate connected-project check.
 
-## M3: complete reference-app coverage
+## M3: in progress — complete reference-app coverage
 
 Continue the feature ledger across supersets, custom exercises, plate calculations, estimated 1RM, records, progression, muscle-frequency views, workout generation/regeneration, equipment settings, units, voice/timer options, backup/export, localization, and account/data actions. Record ad/billing dependencies without rebuilding gates that the personal app does not need.
 

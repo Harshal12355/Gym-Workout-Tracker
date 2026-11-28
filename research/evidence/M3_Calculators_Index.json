@@ -1,0 +1,299 @@
+{
+ "checkpoint": "M3_Calculators_Evidence.json",
+ "records": [
+  {
+   "request": "requests/m3-calculators-search.json",
+   "tool": "search_android_classes",
+   "target": "OneRm",
+   "method": null,
+   "evidence_id": "ev_6c2d7e1f6f3d6fcc005a7dd62b84752170ee3c41724b96005267bc81e948b22c"
+  },
+  {
+   "request": "requests/m3-calculators-search.json",
+   "tool": "search_android_classes",
+   "target": "Plate",
+   "method": null,
+   "evidence_id": "ev_365326cceff9636b284c14f6f7665f3771b5f2fadec87f55f9fb1464e7448f24"
+  },
+  {
+   "request": "requests/m3-calculators-classes.json",
+   "tool": "inspect_android_class",
+   "target": "gymworkout.gym.gymlog.gymtrainer.me.OneRmModifyActivity",
+   "method": null,
+   "evidence_id": "ev_6b65a02513c8a5864a68bd67025d0ff04dbbfb9c2efebbc5e233cee73d83898c"
+  },
+  {
+   "request": "requests/m3-calculators-classes.json",
+   "tool": "inspect_android_class",
+   "target": "gymworkout.gym.gymlog.gymtrainer.guide.vm.OneRmSettingVM",
+   "method": null,
+   "evidence_id": "ev_608f715ec9adbd305dd17c559e856a47503edb0b68e80a0f51917932598410c0"
+  },
+  {
+   "request": "requests/m3-calculators-classes.json",
+   "tool": "inspect_android_class",
+   "target": "gymworkout.gym.gymlog.gymtrainer.feature.logger.plate.PlateCalculatorViewModel",
+   "method": null,
+   "evidence_id": "ev_4c5b82657fbc1f3123fb0370d4181ec55f775d08602f548c8aa758bd684ced8f"
+  },
+  {
+   "request": "requests/m3-calculators-classes.json",
+   "tool": "inspect_android_class",
+   "target": "gymworkout.gym.gymlog.gymtrainer.feature.logger.plate.GymPlateCalculatorActivity",
+   "method": null,
+   "evidence_id": "ev_3cfcd9d193fe05e7b081004edb72f50ded35bb045387895c326d7177526d9020"
+  },
+  {
+   "request": "requests/m3-calculators-classes.json",
+   "tool": "inspect_android_class",
+   "target": "gymworkout.gym.gymlog.gymtrainer.feature.logger.plate.PlateAdapter",
+   "method": null,
+   "evidence_id": "ev_72409cb2450e4a6672e427daf305ec0e750c4623a64e8438847551eb657a6234"
+  },
+  {
+   "request": "requests/m3-calculators-methods.json",
+   "tool": "inspect_android_method",
+   "target": "gymworkout.gym.gymlog.gymtrainer.me.OneRmModifyActivity",
+   "method": "D",
+   "evidence_id": "ev_5333427ae241acff9406028ad8681ce1e09f8770d2b5a3a7c665d8beb8960fbb"
+  },
+  {
+   "request": "requests/m3-calculators-methods.json",
+   "tool": "inspect_android_method",
+   "target": "gymworkout.gym.gymlog.gymtrainer.me.OneRmModifyActivity",
+   "method": "G",
+   "evidence_id": "ev_835df51df454b5945ae00e6f4bf9382c2b3edaace22091d2ec5409ba51a513c4"
+  },
+  {
+   "request": "requests/m3-calculators-methods.json",
+   "tool": "inspect_android_method",
+   "target": "gymworkout.gym.gymlog.gymtrainer.me.OneRmModifyActivity",
+   "method": "H",
+   "evidence_id": "ev_9d9f70796dbff5b9dbf9a6dd3a6cc569dd8c0b9237d087dc693383f9dc16f631"
+  },
+  {
+   "request": "requests/m3-calculators-methods.json",
+   "tool": "inspect_android_method",
+   "target": "gymworkout.gym.gymlog.gymtrainer.me.OneRmModifyActivity",
+   "method": "v",
+   "evidence_id": "ev_c4bb23d066bf6faa95143b87821237162894f32a205ddb45d31959edbcca27a4"
+  },
+  {
+   "request": "requests/m3-calculators-methods.json",
+   "tool": "inspect_android_method",
+   "target": "gymworkout.gym.gymlog.gymtrainer.me.OneRmModifyActivity",
+   "method": "z",
+   "evidence_id": "ev_bec75174087453d820f7280d12ab1fbc97ab6a9b5ae153964ce9bcc9827efa62"
+  },
+  {
+   "request": "requests/m3-calculators-methods.json",
+   "tool": "inspect_android_method",
+   "target": "gymworkout.gym.gymlog.gymtrainer.feature.logger.plate.GymPlateCalculatorActivity",
+   "method": "A",
+   "evidence_id": "ev_70ac2619424efa529aa10bac396454d077e42b7a89dbb3a9dcca86df7e6a7598"
+  },
+  {
+   "request": "requests/m3-calculators-methods.json",
+   "tool": "inspect_android_method",
+   "target": "gymworkout.gym.gymlog.gymtrainer.feature.logger.plate.GymPlateCalculatorActivity",
+   "method": "D",
+   "evidence_id": "ev_8ae6e05041c13f6325cd09014d839c5670a55f493c85e3ee36d5eac47768bc43"
+  },
+  {
+   "request": "requests/m3-calculators-methods.json",
+   "tool": "inspect_android_method",
+   "target": "gymworkout.gym.gymlog.gymtrainer.feature.logger.plate.GymPlateCalculatorActivity",
+   "method": "L",
+   "evidence_id": "ev_1bb503a24879e90448cfe7e1eda796d6b400c25216d9ab4348d94a4c972726a2"
+  },
+  {
+   "request": "requests/m3-calculators-methods.json",
+   "tool": "inspect_android_method",
+   "target": "gymworkout.gym.gymlog.gymtrainer.feature.logger.plate.GymPlateCalculatorActivity",
+   "method": "M",
+   "evidence_id": "ev_c723a4cc9b2b4e7fc0357113624505c99f6efeac82b26f86d4deb064ce4d7d22"
+  },
+  {
+   "request": "requests/m3-calculators-methods.json",
+   "tool": "inspect_android_method",
+   "target": "gymworkout.gym.gymlog.gymtrainer.feature.logger.plate.GymPlateCalculatorActivity",
+   "method": "N",
+   "evidence_id": "ev_21862a67203be9d079b3f748fe75c544320a1be2cdbd50073479f9ce7ed81735"
+  },
+  {
+   "request": "requests/m3-calculators-methods.json",
+   "tool": "inspect_android_method",
+   "target": "gymworkout.gym.gymlog.gymtrainer.feature.logger.plate.GymPlateCalculatorActivity",
+   "method": "O",
+   "evidence_id": "ev_eac9a1c34bc91ef58988d0a98de05a573556c53ef5b09b8dbd2a56c07c42832b"
+  },
+  {
+   "request": "requests/m3-calculators-methods.json",
+   "tool": "inspect_android_method",
+   "target": "gymworkout.gym.gymlog.gymtrainer.feature.logger.plate.GymPlateCalculatorActivity",
+   "method": "k",
+   "evidence_id": "ev_d69da35a2619af896576fa646f257d3a50436608f00fada6470c226b16fccc5c"
+  },
+  {
+   "request": "requests/m3-calculators-methods.json",
+   "tool": "inspect_android_method",
+   "target": "gymworkout.gym.gymlog.gymtrainer.feature.logger.plate.GymPlateCalculatorActivity",
+   "method": "p",
+   "evidence_id": "ev_111febc29868fe078181981bcf071785f2adb43272d79d19cc911ce0e6ca71cc"
+  },
+  {
+   "request": "requests/m3-calculators-methods.json",
+   "tool": "inspect_android_method",
+   "target": "gymworkout.gym.gymlog.gymtrainer.feature.logger.plate.GymPlateCalculatorActivity",
+   "method": "v",
+   "evidence_id": "ev_31a8c62beb5596fd89659278f9e38baecc7202c7ec66a4f3db191dd731b41b54"
+  },
+  {
+   "request": "requests/m3-calculators-methods.json",
+   "tool": "inspect_android_method",
+   "target": "gymworkout.gym.gymlog.gymtrainer.feature.logger.plate.PlateAdapter",
+   "method": "convert",
+   "evidence_id": "ev_2279d16f2263d12206a126fe25616de2c09c643c2d376662863a12a1094e6e69"
+  },
+  {
+   "request": "requests/m3-1rm-search.json",
+   "tool": "search_android_classes",
+   "target": "Rm",
+   "method": null,
+   "evidence_id": "ev_47f1c729a7ab76e6ac2ad106ac6c24ee1960d0a6a1d0713d7c0f53b010a3d07a"
+  },
+  {
+   "request": "requests/m3-1rm-search.json",
+   "tool": "search_android_classes",
+   "target": "Record",
+   "method": null,
+   "evidence_id": "ev_0cf7ac6d28f40a5b8cc36dd23edb3e6a5d16c22c8ef30c7d1efaee65c7b50dac"
+  },
+  {
+   "request": "requests/m3-1rm-search.json",
+   "tool": "search_android_classes",
+   "target": "Strength",
+   "method": null,
+   "evidence_id": "ev_0030966275c6c96c2b4c524c4887865200bc0e0ab5c13df7213bb724b379775b"
+  },
+  {
+   "request": "requests/m3-1rm-search.json",
+   "tool": "search_android_classes",
+   "target": "Estimat",
+   "method": null,
+   "evidence_id": "ev_3592259c427b8049163c28ea9f1385ea9e52151ded3d28f5e7104b3413db3609"
+  },
+  {
+   "request": "requests/m3-1rm-search.json",
+   "tool": "search_android_classes",
+   "target": "Progress",
+   "method": null,
+   "evidence_id": "ev_950363d88ea0d9c5c1d366030b94610266d02692142466f3e520decc438f5bd2"
+  },
+  {
+   "request": "requests/m3-1rm-search.json",
+   "tool": "search_android_classes",
+   "target": "gymtrainer.me.",
+   "method": null,
+   "evidence_id": "ev_76933ea330166bfe702779697f46ea41d7eedf098470eb559700163b31ec253e"
+  },
+  {
+   "request": "requests/m3-records.json",
+   "tool": "inspect_android_method",
+   "target": "defpackage.cl2",
+   "method": "A",
+   "evidence_id": "ev_12c35773188e56bea504c99ef34d83bb0b94d4668fd2ea5cee979f97b4436582"
+  },
+  {
+   "request": "requests/m3-records.json",
+   "tool": "inspect_android_class",
+   "target": "defpackage.zc4",
+   "method": null,
+   "evidence_id": "ev_848c2e54a6ad1c5c2e83e7d008b761b91fc12177f7d7e66c9cf91d4dbf0d1112"
+  },
+  {
+   "request": "requests/m3-records.json",
+   "tool": "inspect_android_class",
+   "target": "defpackage.nv4",
+   "method": null,
+   "evidence_id": "ev_a8d281827426d088400576f699daba86608b6fc2181dd805481280b842f31ff7"
+  },
+  {
+   "request": "requests/m3-records.json",
+   "tool": "inspect_android_class",
+   "target": "gymworkout.gym.gymlog.gymtrainer.feature.logger.reuslt.PersonalRecordInfo",
+   "method": null,
+   "evidence_id": "ev_c4262181ce7950f3d99b269dd259e9222f7dd0d350decd3a2f55b4f24bf189b2"
+  },
+  {
+   "request": "requests/m3-records.json",
+   "tool": "inspect_android_class",
+   "target": "gymworkout.gym.gymlog.gymtrainer.exercises.RecordFragment",
+   "method": null,
+   "evidence_id": "ev_07c5d3863d6566d4ab93916fef7278784762f527be5a8b3016da8020529f0536"
+  },
+  {
+   "request": "requests/m3-1rm-trace.json",
+   "tool": "trace_android_references",
+   "target": "gymworkout.gym.gymlog.gymtrainer.feature.logger.reuslt.PersonalRecordInfo",
+   "method": "setMax1RM",
+   "evidence_id": "ev_4d8e74b314b82ec99424f50983c947230c71103abb6ea57f77f2a80310c79a46"
+  },
+  {
+   "request": "requests/m3-1rm-trace.json",
+   "tool": "trace_android_references",
+   "target": "gymworkout.gym.gymlog.gymtrainer.feature.logger.reuslt.PersonalRecordInfo",
+   "method": "getMax1RM",
+   "evidence_id": "ev_310ede7c56f1f4b90fe6b40337271c484e2c05af6d5d6192091c3c8930658640"
+  },
+  {
+   "request": "requests/m3-1rm-body.json",
+   "tool": "inspect_android_class",
+   "target": "defpackage.t01",
+   "method": null,
+   "evidence_id": "ev_2c9936097455b9a98874ed6c690e0bbca60500f0a7c4ccab9c1453d3e553b081"
+  },
+  {
+   "request": "requests/m3-1rm-body.json",
+   "tool": "inspect_android_method",
+   "target": "defpackage.t01",
+   "method": "a0",
+   "evidence_id": "ev_1f745dc0f33f65913242af4ff212da5bb571ed72add2e7db5d6931d146643257"
+  },
+  {
+   "request": "requests/m3-1rm-formula.json",
+   "tool": "inspect_android_class",
+   "target": "defpackage.eh5",
+   "method": null,
+   "evidence_id": "ev_d9e9d68585e8e5ada1863b80921312f8d7e1bd078997b936d2ef1c758f1bc3e1"
+  },
+  {
+   "request": "requests/m3-1rm-formula.json",
+   "tool": "inspect_android_method",
+   "target": "defpackage.eh5",
+   "method": "a",
+   "evidence_id": "ev_b9d25d3b78baea4d4f9c83b52b5efaf19d4c0ab29fb757d2186a82479e14b3f0"
+  },
+  {
+   "request": "requests/m3-1rm-formula.json",
+   "tool": "inspect_android_method",
+   "target": "defpackage.eh5",
+   "method": "b",
+   "evidence_id": "ev_1bfcc4fab5e8e8c77ef6a270712073d53ec56e2dbda7e878ac9575a7686c0830"
+  },
+  {
+   "request": "requests/m3-1rm-formula.json",
+   "tool": "inspect_android_method",
+   "target": "defpackage.eh5",
+   "method": "c",
+   "evidence_id": "ev_3228db1e9ee6e74db6a7cc1eb58c7f0625ce85aa904c32aa1894cc5a37ba9a23"
+  },
+  {
+   "request": "requests/m3-1rm-d.json",
+   "tool": "inspect_android_method",
+   "target": "defpackage.eh5",
+   "method": "d",
+   "evidence_id": "ev_2502ec00b3d28e7a52043c9e5e43c59ba6a6fbe28d0e911d0f0149f30fb36651"
+  }
+ ]
+}

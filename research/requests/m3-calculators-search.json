@@ -1,0 +1,5 @@
+[
+  {"name":"search_android_classes","arguments":{"path":"reference/Gym_Workout-1.6.5.apk","query":"OneRm","limit":30}},
+  {"name":"search_android_classes","arguments":{"path":"reference/Gym_Workout-1.6.5.apk","query":"Plate","limit":30}},
+  {"name":"inspect_android_class","arguments":{"path":"reference/Gym_Workout-1.6.5.apk","class_name":"gymworkout.gym.gymlog.gymtrainer.feature.onerm.OneRmModifyActivity","detail":"summary"}}
+]

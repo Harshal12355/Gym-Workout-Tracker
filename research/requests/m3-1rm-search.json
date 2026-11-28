@@ -1,0 +1,50 @@
+[
+ {
+  "name": "search_android_classes",
+  "arguments": {
+   "path": "reference/Gym_Workout-1.6.5.apk",
+   "query": "Rm",
+   "limit": 40
+  }
+ },
+ {
+  "name": "search_android_classes",
+  "arguments": {
+   "path": "reference/Gym_Workout-1.6.5.apk",
+   "query": "Record",
+   "limit": 40
+  }
+ },
+ {
+  "name": "search_android_classes",
+  "arguments": {
+   "path": "reference/Gym_Workout-1.6.5.apk",
+   "query": "Strength",
+   "limit": 40
+  }
+ },
+ {
+  "name": "search_android_classes",
+  "arguments": {
+   "path": "reference/Gym_Workout-1.6.5.apk",
+   "query": "Estimat",
+   "limit": 40
+  }
+ },
+ {
+  "name": "search_android_classes",
+  "arguments": {
+   "path": "reference/Gym_Workout-1.6.5.apk",
+   "query": "Progress",
+   "limit": 40
+  }
+ },
+ {
+  "name": "search_android_classes",
+  "arguments": {
+   "path": "reference/Gym_Workout-1.6.5.apk",
+   "query": "gymtrainer.me.",
+   "limit": 40
+  }
+ }
+]

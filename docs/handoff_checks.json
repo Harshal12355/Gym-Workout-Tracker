@@ -1,23 +1,26 @@
 {
+  "updated": "2026-11-28",
+  "branch": "claude/m1-m3-continuation",
   "passed": [
     "APK SHA-256 matches original",
     "510 unique catalog IDs",
-    "Portable REA checker validates source revision, build and engine hash",
-    "Project Codex MCP config generation and idempotence",
-    "Local MCP handshake and 274-tool discovery",
-    "Relative input path and evidence import",
-    "Routine-save method and reference inspection",
-    "Evidence checkpoint export",
-    "JavaScript syntax check",
-    "Python compilation check"
+    "REA MCP registered for Claude Code (local scope) and reports Connected; 274 tools discovered",
+    "REA static pass for plate calculator and 1RM estimate saved as evidence/M3_Calculators_Evidence.json",
+    "npm run typecheck",
+    "npm run lint",
+    "npm run format:check",
+    "npm test (unit)",
+    "npm run test:rules against the Firestore emulator",
+    "npx playwright test against the emulators and vite preview",
+    "npm run build without chunk-size warnings"
   ],
   "not_tested": [
-    "Fresh full dependency installation in a new operating system",
-    "React app build: app not scaffolded",
-    "Firebase emulator rules: rules not implemented",
-    "Real Google OAuth",
-    "Cloud deployment",
-    "Reference-app runtime on a device"
+    "Real Google OAuth against a Firebase project",
+    "Production Firestore rules and hosting deployment",
+    "Pixel walkthrough on a physical device",
+    "Reference-app runtime behaviour on a device",
+    "Fresh dependency installation on a new machine"
   ],
-  "scope": "Project handoff with working research tooling; application work remains in the roadmap."
+  "results": "See docs/validation.md for the latest command output.",
+  "scope": "M0 and M2 implemented locally; M1 contracts written with device-only gaps open; M3 in progress."
 }

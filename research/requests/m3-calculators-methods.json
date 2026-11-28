@@ -1,0 +1,158 @@
+[
+ {
+  "name": "import_evidence_bundle",
+  "arguments": {
+   "path": "research/runs/m3-calculators-classes/investigation-evidence-1795891188713.json"
+  }
+ },
+ {
+  "name": "inspect_android_method",
+  "arguments": {
+   "path": "reference/Gym_Workout-1.6.5.apk",
+   "class_name": "gymworkout.gym.gymlog.gymtrainer.me.OneRmModifyActivity",
+   "method_name": "D",
+   "overload_index": 0,
+   "detail": "complete"
+  }
+ },
+ {
+  "name": "inspect_android_method",
+  "arguments": {
+   "path": "reference/Gym_Workout-1.6.5.apk",
+   "class_name": "gymworkout.gym.gymlog.gymtrainer.me.OneRmModifyActivity",
+   "method_name": "G",
+   "overload_index": 0,
+   "detail": "complete"
+  }
+ },
+ {
+  "name": "inspect_android_method",
+  "arguments": {
+   "path": "reference/Gym_Workout-1.6.5.apk",
+   "class_name": "gymworkout.gym.gymlog.gymtrainer.me.OneRmModifyActivity",
+   "method_name": "H",
+   "overload_index": 0,
+   "detail": "complete"
+  }
+ },
+ {
+  "name": "inspect_android_method",
+  "arguments": {
+   "path": "reference/Gym_Workout-1.6.5.apk",
+   "class_name": "gymworkout.gym.gymlog.gymtrainer.me.OneRmModifyActivity",
+   "method_name": "v",
+   "overload_index": 0,
+   "detail": "complete"
+  }
+ },
+ {
+  "name": "inspect_android_method",
+  "arguments": {
+   "path": "reference/Gym_Workout-1.6.5.apk",
+   "class_name": "gymworkout.gym.gymlog.gymtrainer.me.OneRmModifyActivity",
+   "method_name": "z",
+   "overload_index": 0,
+   "detail": "complete"
+  }
+ },
+ {
+  "name": "inspect_android_method",
+  "arguments": {
+   "path": "reference/Gym_Workout-1.6.5.apk",
+   "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.plate.GymPlateCalculatorActivity",
+   "method_name": "A",
+   "overload_index": 0,
+   "detail": "complete"
+  }
+ },
+ {
+  "name": "inspect_android_method",
+  "arguments": {
+   "path": "reference/Gym_Workout-1.6.5.apk",
+   "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.plate.GymPlateCalculatorActivity",
+   "method_name": "D",
+   "overload_index": 0,
+   "detail": "complete"
+  }
+ },
+ {
+  "name": "inspect_android_method",
+  "arguments": {
+   "path": "reference/Gym_Workout-1.6.5.apk",
+   "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.plate.GymPlateCalculatorActivity",
+   "method_name": "L",
+   "overload_index": 0,
+   "detail": "complete"
+  }
+ },
+ {
+  "name": "inspect_android_method",
+  "arguments": {
+   "path": "reference/Gym_Workout-1.6.5.apk",
+   "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.plate.GymPlateCalculatorActivity",
+   "method_name": "M",
+   "overload_index": 0,
+   "detail": "complete"
+  }
+ },
+ {
+  "name": "inspect_android_method",
+  "arguments": {
+   "path": "reference/Gym_Workout-1.6.5.apk",
+   "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.plate.GymPlateCalculatorActivity",
+   "method_name": "N",
+   "overload_index": 0,
+   "detail": "complete"
+  }
+ },
+ {
+  "name": "inspect_android_method",
+  "arguments": {
+   "path": "reference/Gym_Workout-1.6.5.apk",
+   "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.plate.GymPlateCalculatorActivity",
+   "method_name": "O",
+   "overload_index": 0,
+   "detail": "complete"
+  }
+ },
+ {
+  "name": "inspect_android_method",
+  "arguments": {
+   "path": "reference/Gym_Workout-1.6.5.apk",
+   "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.plate.GymPlateCalculatorActivity",
+   "method_name": "k",
+   "overload_index": 0,
+   "detail": "complete"
+  }
+ },
+ {
+  "name": "inspect_android_method",
+  "arguments": {
+   "path": "reference/Gym_Workout-1.6.5.apk",
+   "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.plate.GymPlateCalculatorActivity",
+   "method_name": "p",
+   "overload_index": 0,
+   "detail": "complete"
+  }
+ },
+ {
+  "name": "inspect_android_method",
+  "arguments": {
+   "path": "reference/Gym_Workout-1.6.5.apk",
+   "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.plate.GymPlateCalculatorActivity",
+   "method_name": "v",
+   "overload_index": 0,
+   "detail": "complete"
+  }
+ },
+ {
+  "name": "inspect_android_method",
+  "arguments": {
+   "path": "reference/Gym_Workout-1.6.5.apk",
+   "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.plate.PlateAdapter",
+   "method_name": "convert",
+   "overload_index": 0,
+   "detail": "complete"
+  }
+ }
+]
