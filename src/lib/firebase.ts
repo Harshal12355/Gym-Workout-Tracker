@@ -43,8 +43,11 @@ if (!config.apiKey || !config.projectId || !config.authDomain || !config.appId)
   );
 const app = initializeApp(config);
 export const auth = getAuth(app);
-if (emulatorMode)
+if (emulatorMode) {
   connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true });
+  // The emulator never calls real reCAPTCHA, so phone sign-in needs the verifier bypass.
+  auth.settings.appVerificationDisabledForTesting = true;
+}
 let database: Firestore | undefined;
 export function getDatabase(): Firestore {
   if (!database) {

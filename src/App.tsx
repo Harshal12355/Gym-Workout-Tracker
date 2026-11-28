@@ -95,7 +95,12 @@ export function App() {
             </NavLink>
           </nav>
           <div className={styles.account}>
-            <span>{user.displayName ?? user.email ?? "Your account"}</span>
+            <span>
+              {user.displayName ??
+                user.email ??
+                user.phoneNumber ??
+                "Your account"}
+            </span>
             <button
               className="textButton"
               disabled={signingOut}

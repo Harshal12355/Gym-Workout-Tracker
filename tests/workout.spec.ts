@@ -646,3 +646,104 @@ test("settings sets the default unit and downloads a backup", async ({
   expect(backup.routines[0].routine.name).toBe("Pound day");
   expect(backup.routines[0].routine.unit).toBe("lb");
 });
+
+async function openSignInMethod(page: Page, summary: "Email" | "Phone") {
+  await page.getByLabel("Keep workouts on this trusted device").check();
+  await page.locator("summary", { hasText: summary }).click();
+}
+
+test("email account can be created, signed out and signed back in", async ({
+  page,
+}) => {
+  const email = `mail-${crypto.randomUUID().slice(0, 8)}@example.test`;
+  const password = "correct-horse-1";
+  await page.goto("/");
+  await openSignInMethod(page, "Email");
+  await page.getByRole("button", { name: "Create an account" }).click();
+  await page.getByLabel("Email", { exact: true }).fill(email);
+  await page.getByLabel("Password", { exact: true }).fill("short");
+  await page.getByRole("button", { name: "Create account" }).click();
+  await expect(page.getByRole("alert")).toContainText("at least 8 characters");
+  await page.getByLabel("Password", { exact: true }).fill(password);
+  await page.getByRole("button", { name: "Create account" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Your routines" }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Sign out" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Make every set count." }),
+  ).toBeVisible();
+  await openSignInMethod(page, "Email");
+  await page.getByLabel("Email", { exact: true }).fill(email);
+  await page.getByLabel("Password", { exact: true }).fill("wrong-password-1");
+  await page.getByRole("button", { name: "Sign in with email" }).click();
+  await expect(page.getByRole("alert")).toHaveText(
+    "Email or password is incorrect.",
+  );
+  await page.getByLabel("Password", { exact: true }).fill(password);
+  await page.getByRole("button", { name: "Sign in with email" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Your routines" }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Sign out" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Make every set count." }),
+  ).toBeVisible();
+});
+
+test("password reset for an unknown email stays neutral", async ({ page }) => {
+  const email = `nobody-${crypto.randomUUID().slice(0, 8)}@example.test`;
+  await page.goto("/");
+  await openSignInMethod(page, "Email");
+  await page.getByLabel("Email", { exact: true }).fill(email);
+  await page.getByRole("button", { name: "Forgot password?" }).click();
+  await expect(page.getByRole("status")).toHaveText(
+    `If an account exists for ${email}, a reset link is on its way.`,
+  );
+  await expect(page.getByRole("alert")).toHaveCount(0);
+});
+
+async function latestPhoneCode(page: Page, number: string): Promise<string> {
+  const response = await page.request.get(
+    "http://127.0.0.1:9099/emulator/v1/projects/demo-gym-tracker/verificationCodes",
+  );
+  const body: { verificationCodes: { phoneNumber: string; code: string }[] } =
+    await response.json();
+  const codes = body.verificationCodes.filter(
+    (entry) => entry.phoneNumber === number,
+  );
+  return codes[codes.length - 1].code;
+}
+
+test("phone sign-in rejects a wrong code, resends and verifies", async ({
+  page,
+}) => {
+  const number = "+12155550100";
+  await page.goto("/");
+  await openSignInMethod(page, "Phone");
+  await page.getByLabel("Phone number").fill(number);
+  await page.getByRole("button", { name: "Send code" }).click();
+  await expect(page.getByLabel("Verification code")).toBeFocused();
+  const first = await latestPhoneCode(page, number);
+  const wrong = first === "000000" ? "111111" : "000000";
+  await page.getByLabel("Verification code").fill(wrong);
+  await page.getByRole("button", { name: "Verify code" }).click();
+  await expect(page.getByRole("alert")).toHaveText("That code is not correct.");
+  await page.getByRole("button", { name: "Use a different number" }).click();
+  await page.getByLabel("Phone number").fill(number);
+  await page.getByRole("button", { name: "Send code" }).click();
+  await expect(page.getByLabel("Verification code")).toBeVisible();
+  await page
+    .getByLabel("Verification code")
+    .fill(await latestPhoneCode(page, number));
+  await page.getByRole("button", { name: "Verify code" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Your routines" }),
+  ).toBeVisible();
+  // The account label is hidden at phone width, so check the DOM text only.
+  await expect(page.getByText(number)).toBeAttached();
+  await page.getByRole("button", { name: "Sign out" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Make every set count." }),
+  ).toBeVisible();
+});
