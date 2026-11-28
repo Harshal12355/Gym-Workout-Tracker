@@ -1,0 +1,138 @@
+{
+ "checkpoint": "M3_Sprint2_Evidence.json",
+ "records": [
+  {
+   "request": "requests/m3-sprint2-search.json",
+   "tool": "search_android_classes",
+   "target": "Muscle",
+   "method": null,
+   "evidence_id": "ev_5613dbb72404c63f3458d04bfda770d7ea426e3ee107713cc6005806a59102b7"
+  },
+  {
+   "request": "requests/m3-sprint2-search.json",
+   "tool": "search_android_classes",
+   "target": "Frequency",
+   "method": null,
+   "evidence_id": "ev_0a046a1fc9098a437b4f6ffd0f60fd2c03dba1ba7a60d007ab58ce6c4cfc1411"
+  },
+  {
+   "request": "requests/m3-sprint2-search.json",
+   "tool": "search_android_classes",
+   "target": "Superset",
+   "method": null,
+   "evidence_id": "ev_f26373ff2554a97dd87f45e8d81802d3e1ef808095026b47293f27abd717b993"
+  },
+  {
+   "request": "requests/m3-sprint2-search.json",
+   "tool": "search_android_classes",
+   "target": "Sound",
+   "method": null,
+   "evidence_id": "ev_a056bec06b9602c9b4cba533f410cdc184b00b9e1b56a8df558f0b7e9c16e10e"
+  },
+  {
+   "request": "requests/m3-sprint2-search.json",
+   "tool": "search_android_classes",
+   "target": "Vibrat",
+   "method": null,
+   "evidence_id": "ev_fd929b90e96ff9cc32d84855a030e9c60782f4f3f6b22cc10f8a49334e65610b"
+  },
+  {
+   "request": "requests/m3-sprint2-search.json",
+   "tool": "search_android_classes",
+   "target": "Countdown",
+   "method": null,
+   "evidence_id": "ev_a3fa20e94a84a37df7b848efe8535a11ab7a22b612eccc3e3b533234be33b451"
+  },
+  {
+   "request": "requests/m3-sprint2-search.json",
+   "tool": "search_android_classes",
+   "target": "Rest",
+   "method": null,
+   "evidence_id": "ev_4bc0334e5fda1afdcad36ac9f7f35c682b968f80344f1dfb756d671f33ed7baf"
+  },
+  {
+   "request": "requests/m3-sprint2-search.json",
+   "tool": "search_android_classes",
+   "target": "Backup",
+   "method": null,
+   "evidence_id": "ev_367bbcb239cbfe375e4c3b54105bfca240585ed06d8c77f70f85302ea7dbf24b"
+  },
+  {
+   "request": "requests/m3-sprint2-search.json",
+   "tool": "search_android_classes",
+   "target": "Export",
+   "method": null,
+   "evidence_id": "ev_36194131ecec52ba10f6245272e8720d0317a67f22f026f8512b9a75cdcd15ac"
+  },
+  {
+   "request": "requests/m3-sprint2-classes.json",
+   "tool": "inspect_android_class",
+   "target": "gymworkout.gym.gymlog.gymtrainer.model.MuscleInfo",
+   "method": null,
+   "evidence_id": "ev_2c2bd0c352741e63c33dc2a7c71b3298ca4d0bf68d5f521be08e808bae4291f5"
+  },
+  {
+   "request": "requests/m3-sprint2-classes.json",
+   "tool": "inspect_android_class",
+   "target": "gymworkout.gym.gymlog.gymtrainer.feature.logger.superset.GymAddOrCreateSupersetActivity",
+   "method": null,
+   "evidence_id": "ev_f9a0641472401315dcb0466a54a47c3b9ebe4537a1f2c67a634848d4ac2f11f4"
+  },
+  {
+   "request": "requests/m3-sprint2-classes.json",
+   "tool": "inspect_android_class",
+   "target": "gymworkout.gym.gymlog.gymtrainer.feature.logger.superset.SupersetViewModel",
+   "method": null,
+   "evidence_id": "ev_278fa0127b6385970e0bf391fcf1de67590b57c73c637df31eb0ca584be8a0a4"
+  },
+  {
+   "request": "requests/m3-sprint2-classes.json",
+   "tool": "inspect_android_class",
+   "target": "gymworkout.gym.gymlog.gymtrainer.feature.logger.superset.SelectExerciseForSuperset",
+   "method": null,
+   "evidence_id": "ev_f26e35a15e3422d86c265c50f7114632b8bade27de4b5a28bb035c9dc5f9f50c"
+  },
+  {
+   "request": "requests/m3-sprint2-classes.json",
+   "tool": "trace_android_references",
+   "target": "gymworkout.gym.gymlog.gymtrainer.model.MuscleInfo",
+   "method": "<init>",
+   "evidence_id": "ev_e2e835a5627ecf7e45c5e232a4f2bbcdfd0a8e3d9efe6e8d4a45e86f67637b6a"
+  },
+  {
+   "request": "requests/m3-superset-bodies.json",
+   "tool": "inspect_android_method",
+   "target": "gymworkout.gym.gymlog.gymtrainer.feature.logger.superset.SupersetViewModel",
+   "method": "h",
+   "evidence_id": "ev_2e33eec6f9625b2f9a521cf3d1fa18ddfcb99e4333a6eef95dfdc2e9f66d074e"
+  },
+  {
+   "request": "requests/m3-superset-bodies.json",
+   "tool": "inspect_android_method",
+   "target": "gymworkout.gym.gymlog.gymtrainer.feature.logger.superset.GymAddOrCreateSupersetActivity",
+   "method": "R",
+   "evidence_id": "ev_f32e3d7af008177bba42c930700a4de4d06f34f7f64b0c21b405b248f20f7095"
+  },
+  {
+   "request": "requests/m3-superset-bodies.json",
+   "tool": "inspect_android_method",
+   "target": "gymworkout.gym.gymlog.gymtrainer.feature.logger.superset.GymAddOrCreateSupersetActivity",
+   "method": "Q",
+   "evidence_id": "ev_3fc4642b68c132e9c73902850841d51cc300159178a9f74b931256218545d8ba"
+  },
+  {
+   "request": "requests/m3-superset-bodies.json",
+   "tool": "inspect_android_method",
+   "target": "gymworkout.gym.gymlog.gymtrainer.feature.logger.superset.GymAddOrCreateSupersetActivity",
+   "method": "onItemClick",
+   "evidence_id": "ev_3a24e48680397296248d9f3dda3a29de8f641eb99bfb8b9932c6241e77b140e1"
+  },
+  {
+   "request": "requests/m3-superset-bodies.json",
+   "tool": "inspect_android_class",
+   "target": "com.gymworkout.model.GymExercise",
+   "method": null,
+   "evidence_id": "ev_6f40726502a94856786c7e116a5ab98981ea4f09792c9c1679f62eac9a5f691e"
+  }
+ ]
+}
