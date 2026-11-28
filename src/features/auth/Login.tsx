@@ -30,6 +30,7 @@ const authMessages: Record<string, string> = {
   "auth/network-request-failed":
     "Network problem. Check your connection and try again.",
   "auth/operation-not-allowed": "This sign-in method is not enabled yet.",
+  "auth/configuration-not-found": "This sign-in method is not enabled yet.",
   "auth/captcha-check-failed": "Verification failed. Try again.",
   "auth/quota-exceeded": "Too many codes sent today. Try again later.",
 };
