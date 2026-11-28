@@ -16,3 +16,4 @@ __pycache__/
 playwright-report/
 test-results/
 .firebase/
+.claude/settings.local.json
