@@ -25,7 +25,8 @@ export interface Session {
   routineId: string;
   name: string;
   unit: Unit;
-  status: "active" | "completed" | "discarded";
+  /** `restoring` is a backup restore in progress; screens treat it as not yet present. */
+  status: "active" | "completed" | "discarded" | "restoring";
   startedAt: number;
   endedAt: number | null;
   pausedAt: number | null;

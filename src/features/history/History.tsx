@@ -6,7 +6,10 @@ import { clockText, elapsedSeconds, type Session } from "../../domain/workout";
 export function History({ uid }: { uid: string }) {
   const sessions = useRows<Session>(`users/${uid}/sessions`, "startedAt");
   const finished = sessions.rows
-    .filter((session) => session.status !== "active")
+    .filter(
+      (session) =>
+        session.status === "completed" || session.status === "discarded",
+    )
     .reverse();
   return (
     <>

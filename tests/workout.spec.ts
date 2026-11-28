@@ -747,3 +747,64 @@ test("phone sign-in rejects a wrong code, resends and verifies", async ({
     page.getByRole("heading", { name: "Make every set count." }),
   ).toBeVisible();
 });
+
+test("a backup restores into a fresh account and restoring again adds nothing", async ({
+  page,
+}, testInfo) => {
+  await login(page, `backup-source-${Date.now()}`);
+  await createRoutine(page, "Restore day");
+  await page
+    .getByRole("button", { name: "Start Restore day", exact: true })
+    .click();
+  await page.getByLabel("Weight for set 1").fill("35");
+  await page.getByLabel("Reps for set 1").fill("9");
+  await page.getByRole("button", { name: "Log set 1", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Edit set 1", exact: true }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Finish workout" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Workout complete" }),
+  ).toBeVisible();
+  await page.getByRole("link", { name: "Settings", exact: true }).click();
+  const downloaded = page.waitForEvent("download");
+  await page
+    .getByRole("button", { name: "Download backup", exact: true })
+    .click();
+  const file = testInfo.outputPath("restore-backup.json");
+  await (await downloaded).saveAs(file);
+
+  await page.getByRole("button", { name: "Sign out" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Make every set count." }),
+  ).toBeVisible();
+  await page.getByLabel("Local test name").fill(`backup-target-${Date.now()}`);
+  await page.getByRole("button", { name: "Enter local test account" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Your routines" }),
+  ).toBeVisible();
+  await page.getByRole("link", { name: "Settings", exact: true }).click();
+
+  await page.getByLabel("Restore from backup").setInputFiles(file);
+  await expect(
+    page.getByText("This backup has 1 routine and 1 workout."),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Restore", exact: true }).click();
+  await expect(page.getByRole("status")).toContainText(
+    "Restored 1 routine and 1 workout. Already in your account: 0 routines, 0 workouts.",
+  );
+
+  await page.getByRole("link", { name: "History", exact: true }).click();
+  await expect(
+    page.getByRole("heading", { name: "Restore day" }),
+  ).toBeVisible();
+  await page.getByRole("link", { name: /Restore day/ }).click();
+  await expect(page.getByText("35 kg × 9 reps")).toBeVisible();
+
+  await page.getByRole("link", { name: "Settings", exact: true }).click();
+  await page.getByLabel("Restore from backup").setInputFiles(file);
+  await page.getByRole("button", { name: "Restore", exact: true }).click();
+  await expect(page.getByRole("status")).toContainText(
+    "Restored 0 routines and 0 workouts. Already in your account: 1 routine, 1 workout.",
+  );
+});

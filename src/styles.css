@@ -1043,3 +1043,37 @@ button.previousSet:hover:not(:disabled) {
   max-width: 420px;
   box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
 }
+
+/* Per-exercise progress charts on the Records page. */
+.progressChart {
+  position: relative;
+  margin: 16px 0 0;
+  min-width: 0;
+}
+.progressChart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 160px;
+  overflow: visible;
+}
+.progressBaseline {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.progressLine {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.progressPoint {
+  fill: var(--accent);
+}
+.progressLabel {
+  fill: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}

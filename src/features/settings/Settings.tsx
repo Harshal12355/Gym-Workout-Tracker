@@ -1,13 +1,45 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toUnit, type Unit } from "../../domain/workout";
-import { buildBackup, downloadBackup } from "./backup";
+import { buildBackup, downloadBackup, type Backup } from "./backup";
+import {
+  parseBackup,
+  restoreBackup,
+  restorableSessions,
+  type RestoreResult,
+} from "./restore";
 import { readDefaultUnit, saveDefaultUnit } from "./preferences";
+
+function count(n: number, noun: string): string {
+  return `${n} ${noun}${n === 1 ? "" : "s"}`;
+}
+
+function describeRestore(result: RestoreResult): string {
+  const skippedActive = result.sessionsActive
+    ? ` ${count(result.sessionsActive, "in-progress workout")} skipped.`
+    : "";
+  return `Restored ${count(result.routinesRestored, "routine")} and ${count(result.sessionsRestored, "workout")}. Already in your account: ${count(result.routinesExisting, "routine")}, ${count(result.sessionsExisting, "workout")}.${skippedActive}`;
+}
+
+const maxBackupBytes = 20 * 1024 * 1024;
+
+function restoreFailure(cause: unknown): string {
+  if ((cause as { code?: unknown } | null)?.code === "permission-denied")
+    return "your account is not allowed to write this data";
+  return cause instanceof Error ? cause.message : "Unknown error";
+}
 
 export function Settings({ uid }: { uid: string }) {
   const [unit, setUnit] = useState<Unit>(readDefaultUnit);
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
   const [error, setError] = useState("");
+  const [pending, setPending] = useState<Backup | null>(null);
+  const [progress, setProgress] = useState("");
+  const restoreButton = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (pending) restoreButton.current?.focus();
+  }, [pending]);
 
   function changeUnit(value: string) {
     const next = toUnit(value);
@@ -30,6 +62,49 @@ export function Settings({ uid }: { uid: string }) {
         `Backup failed: ${cause instanceof Error ? cause.message : "Unknown error"}. Reconnect and try again.`,
       );
     } finally {
+      setBusy(false);
+    }
+  }
+
+  async function choose(input: HTMLInputElement) {
+    const file = input.files?.[0];
+    // Clearing the value lets the same file be chosen again after Cancel.
+    input.value = "";
+    setStatus("");
+    setError("");
+    setPending(null);
+    if (!file) return;
+    if (file.size > maxBackupBytes) {
+      setError(
+        "This backup cannot be restored: the file is larger than 20 MB.",
+      );
+      return;
+    }
+    try {
+      setPending(parseBackup(await file.text()));
+    } catch (cause) {
+      setError(
+        `This backup cannot be restored: ${cause instanceof Error ? cause.message : "Unknown error"}`,
+      );
+    }
+  }
+
+  async function restore(backup: Backup) {
+    setBusy(true);
+    setPending(null);
+    let reached = { done: 0, total: 0 };
+    try {
+      const result = await restoreBackup(uid, backup, (done, total) => {
+        reached = { done, total };
+        setProgress(`Restoring ${done} of ${total}…`);
+      });
+      setStatus(describeRestore(result));
+    } catch (cause) {
+      setError(
+        `Restore stopped after ${reached.done} of ${reached.total} items: ${restoreFailure(cause)}. Restoring the same file again continues where it stopped.`,
+      );
+    } finally {
+      setProgress("");
       setBusy(false);
     }
   }
@@ -58,6 +133,40 @@ export function Settings({ uid }: { uid: string }) {
         <button disabled={busy} onClick={() => void download()}>
           {busy ? "Preparing backup…" : "Download backup"}
         </button>
+        <label>
+          Restore from backup
+          <input
+            type="file"
+            accept=".json,application/json"
+            disabled={busy}
+            onChange={(event) => void choose(event.currentTarget)}
+          />
+        </label>
+        {pending && (
+          <div>
+            <p role="status">
+              This backup has {count(pending.routines.length, "routine")} and{" "}
+              {count(restorableSessions(pending).length, "workout")}. Restore
+              adds the ones that are not already in your account. Nothing is
+              deleted.
+            </p>
+            <button
+              ref={restoreButton}
+              disabled={busy}
+              onClick={() => void restore(pending)}
+            >
+              Restore
+            </button>
+            <button disabled={busy} onClick={() => setPending(null)}>
+              Cancel
+            </button>
+          </div>
+        )}
+        {progress && (
+          <p role="status" className="hint">
+            {progress}
+          </p>
+        )}
         {status && (
           <p role="status" className="hint">
             {status}
@@ -68,9 +177,6 @@ export function Settings({ uid }: { uid: string }) {
             {error}
           </p>
         )}
-        <p className="hint">
-          Restore is not available yet; keep the file somewhere safe.
-        </p>
       </section>
     </>
   );

@@ -66,3 +66,7 @@ The auth domain was then switched back to `gym-workout-tracker-hts.firebaseapp.c
 
 Google sign-in confirmed working by the owner in Chrome on 2026-11-28 after the auth-domain switch.
 The owner confirmed the live app works on the Pixel and on the Mac (2026-11-28). A full scripted Pixel walkthrough (offline logging, install, background timer) is still to do.
+
+## Backup restore and progress charts — 2026-11-28
+
+Rules add a `restoring` session status: a session is created as `restoring` with its exercises in one batch, sets follow one batch per exercise (keeping each batch to two distinct document reads), then the status flips to `completed` or `discarded`. The Firebase rules auditor rated the change 4/5 with no critical or major findings; `firebase_validate_security_rules` reports no errors. Results: `npm test` 80, `npm run test:rules` 31, `npx playwright test` 20 passed. The restore browser test exports from one account, restores into another, checks History, then restores again and sees everything reported as already present. Review fixes: document ids are validated before use as path segments, every write has a 30-second timeout, files over 20 MB are refused. The review also found that backup export failed for any account with a workout (it built a collection reference from a document path); fixed, and the restore test now covers a session export. Not tested automatically: the timeout and resume-after-failure paths, and production's per-request document-access limit.

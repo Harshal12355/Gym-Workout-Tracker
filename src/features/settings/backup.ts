@@ -1,5 +1,6 @@
 import {
   collection,
+  doc,
   getDocsFromServer,
   type CollectionReference,
 } from "firebase/firestore";
@@ -31,6 +32,8 @@ export async function buildBackup(uid: string): Promise<Backup> {
     readRows<Routine>(collection(db, "users", uid, "routines")),
     readRows<Session>(collection(db, "users", uid, "sessions")),
   ]);
+  // A restore that stopped midway leaves a hidden "restoring" session; it is not a workout yet.
+  const finished = sessions.filter((session) => session.status !== "restoring");
   const routineBackups = await Promise.all(
     routines.map(async (routine) => ({
       routine,
@@ -42,8 +45,8 @@ export async function buildBackup(uid: string): Promise<Backup> {
     })),
   );
   const sessionBackups = await Promise.all(
-    sessions.map(async (session) => {
-      const sessionRef = collection(db, "users", uid, "sessions", session.id);
+    finished.map(async (session) => {
+      const sessionRef = doc(db, "users", uid, "sessions", session.id);
       const [exercises, sets] = await Promise.all([
         readRows<RoutineExercise>(collection(sessionRef, "exercises")),
         readRows<LoggedSet>(collection(sessionRef, "sets")),

@@ -40,7 +40,9 @@ export function Workout({ uid }: { uid: string }) {
     [error, setError] = useState(""),
     [discarding, setDiscarding] = useState(false),
     [restAlert, setRestAlert] = useState(readRestAlertSettings);
-  const session = sessions.rows.find((row) => row.id === id);
+  const session = sessions.rows.find(
+    (row) => row.id === id && row.status !== "restoring",
+  );
   const rest = restSecondsRemaining(session?.restEndsAt ?? null, now);
   const catalogIds = [
     ...new Set(exercises.rows.map((exercise) => exercise.catalogId)),
