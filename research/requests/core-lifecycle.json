@@ -1,0 +1,388 @@
+[
+  {
+    "name": "import_evidence_bundle",
+    "arguments": {
+      "path": "research/runs/core-methods/investigation-evidence-1795888193528.json"
+    }
+  },
+  {
+    "name": "trace_android_references",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "defpackage.jw2",
+      "method_name": "f",
+      "overload_index": 0,
+      "detail": "complete"
+    }
+  },
+  {
+    "name": "inspect_android_method",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.custom.GymTemplateEditActivity",
+      "method_name": "F",
+      "overload_index": 0,
+      "detail": "summary"
+    }
+  },
+  {
+    "name": "inspect_android_method",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.custom.GymTemplateEditActivity",
+      "method_name": "G",
+      "overload_index": 0,
+      "detail": "summary"
+    }
+  },
+  {
+    "name": "inspect_android_method",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.custom.GymTemplateEditActivity",
+      "method_name": "H",
+      "overload_index": 0,
+      "detail": "summary"
+    }
+  },
+  {
+    "name": "inspect_android_method",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.custom.GymTemplateEditActivity",
+      "method_name": "I",
+      "overload_index": 0,
+      "detail": "summary"
+    }
+  },
+  {
+    "name": "inspect_android_method",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.custom.GymTemplateEditActivity",
+      "method_name": "J",
+      "overload_index": 0,
+      "detail": "summary"
+    }
+  },
+  {
+    "name": "inspect_android_method",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.custom.GymTemplateEditActivity",
+      "method_name": "onBackPressed",
+      "overload_index": 0,
+      "detail": "summary"
+    }
+  },
+  {
+    "name": "inspect_android_method",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.custom.GymTemplateEditActivity",
+      "method_name": "onPause",
+      "overload_index": 0,
+      "detail": "summary"
+    }
+  },
+  {
+    "name": "inspect_android_method",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.custom.GymTemplateEditActivity",
+      "method_name": "onResume",
+      "overload_index": 0,
+      "detail": "summary"
+    }
+  },
+  {
+    "name": "inspect_android_method",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymExerciseActivity",
+      "method_name": "H",
+      "overload_index": 0,
+      "detail": "summary"
+    }
+  },
+  {
+    "name": "inspect_android_method",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymExerciseActivity",
+      "method_name": "I",
+      "overload_index": 0,
+      "detail": "summary"
+    }
+  },
+  {
+    "name": "inspect_android_method",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymExerciseActivity",
+      "method_name": "J",
+      "overload_index": 0,
+      "detail": "summary"
+    }
+  },
+  {
+    "name": "inspect_android_method",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymExerciseActivity",
+      "method_name": "K",
+      "overload_index": 0,
+      "detail": "summary"
+    }
+  },
+  {
+    "name": "inspect_android_method",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymExerciseActivity",
+      "method_name": "L",
+      "overload_index": 0,
+      "detail": "summary"
+    }
+  },
+  {
+    "name": "inspect_android_method",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymExerciseActivity",
+      "method_name": "M",
+      "overload_index": 0,
+      "detail": "summary"
+    }
+  },
+  {
+    "name": "inspect_android_method",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymExerciseActivity",
+      "method_name": "N",
+      "overload_index": 0,
+      "detail": "summary"
+    }
+  },
+  {
+    "name": "inspect_android_method",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymExerciseActivity",
+      "method_name": "O",
+      "overload_index": 0,
+      "detail": "summary"
+    }
+  },
+  {
+    "name": "inspect_android_method",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymExerciseActivity",
+      "method_name": "P",
+      "overload_index": 0,
+      "detail": "summary"
+    }
+  },
+  {
+    "name": "inspect_android_method",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymExerciseActivity",
+      "method_name": "Q",
+      "overload_index": 0,
+      "detail": "summary"
+    }
+  },
+  {
+    "name": "inspect_android_method",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymExerciseActivity",
+      "method_name": "onBackPressed",
+      "overload_index": 0,
+      "detail": "summary"
+    }
+  },
+  {
+    "name": "inspect_android_method",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymExerciseActivity",
+      "method_name": "onPause",
+      "overload_index": 0,
+      "detail": "summary"
+    }
+  },
+  {
+    "name": "inspect_android_method",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymExerciseActivity",
+      "method_name": "onRestoreInstanceState",
+      "overload_index": 0,
+      "detail": "summary"
+    }
+  },
+  {
+    "name": "inspect_android_method",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymExerciseActivity",
+      "method_name": "onResume",
+      "overload_index": 0,
+      "detail": "summary"
+    }
+  },
+  {
+    "name": "inspect_android_method",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymExerciseActivity",
+      "method_name": "onSaveInstanceState",
+      "overload_index": 0,
+      "detail": "summary"
+    }
+  },
+  {
+    "name": "inspect_android_method",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.history.HistoryDetailActivity",
+      "method_name": "D",
+      "overload_index": 0,
+      "detail": "summary"
+    }
+  },
+  {
+    "name": "inspect_android_method",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.history.HistoryDetailActivity",
+      "method_name": "H",
+      "overload_index": 0,
+      "detail": "summary"
+    }
+  },
+  {
+    "name": "inspect_android_method",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.history.HistoryDetailActivity",
+      "method_name": "I",
+      "overload_index": 0,
+      "detail": "summary"
+    }
+  },
+  {
+    "name": "inspect_android_method",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.history.HistoryDetailActivity",
+      "method_name": "J",
+      "overload_index": 0,
+      "detail": "summary"
+    }
+  },
+  {
+    "name": "inspect_android_method",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.history.HistoryDetailActivity",
+      "method_name": "onBackPressed",
+      "overload_index": 0,
+      "detail": "summary"
+    }
+  },
+  {
+    "name": "inspect_android_method",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymPauseActivity",
+      "method_name": "D",
+      "overload_index": 0,
+      "detail": "summary"
+    }
+  },
+  {
+    "name": "inspect_android_method",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymPauseActivity",
+      "method_name": "E",
+      "overload_index": 0,
+      "detail": "summary"
+    }
+  },
+  {
+    "name": "inspect_android_method",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymPauseActivity",
+      "method_name": "F",
+      "overload_index": 0,
+      "detail": "summary"
+    }
+  },
+  {
+    "name": "inspect_android_method",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymPauseActivity",
+      "method_name": "G",
+      "overload_index": 0,
+      "detail": "summary"
+    }
+  },
+  {
+    "name": "inspect_android_method",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymPauseActivity",
+      "method_name": "H",
+      "overload_index": 0,
+      "detail": "summary"
+    }
+  },
+  {
+    "name": "inspect_android_method",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymPauseActivity",
+      "method_name": "I",
+      "overload_index": 0,
+      "detail": "summary"
+    }
+  },
+  {
+    "name": "inspect_android_method",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymPauseActivity",
+      "method_name": "finish",
+      "overload_index": 0,
+      "detail": "summary"
+    }
+  },
+  {
+    "name": "inspect_android_method",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymPauseActivity",
+      "method_name": "onBackPressed",
+      "overload_index": 0,
+      "detail": "summary"
+    }
+  },
+  {
+    "name": "inspect_android_method",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymPauseActivity",
+      "method_name": "onResume",
+      "overload_index": 0,
+      "detail": "summary"
+    }
+  }
+]

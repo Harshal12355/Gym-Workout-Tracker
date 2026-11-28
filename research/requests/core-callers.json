@@ -1,0 +1,94 @@
+[
+  {
+    "name": "import_evidence_bundle",
+    "arguments": {
+      "path": "research/runs/core-lifecycle/investigation-evidence-1795888253586.json"
+    }
+  },
+  {
+    "name": "inspect_android_class",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "defpackage.b01",
+      "detail": "summary",
+      "view": {
+        "kind": "android-class",
+        "facet": "methods",
+        "limit": 200
+      }
+    }
+  },
+  {
+    "name": "inspect_android_class",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "defpackage.by2",
+      "detail": "summary",
+      "view": {
+        "kind": "android-class",
+        "facet": "methods",
+        "limit": 200
+      }
+    }
+  },
+  {
+    "name": "inspect_android_class",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "defpackage.ju2",
+      "detail": "summary",
+      "view": {
+        "kind": "android-class",
+        "facet": "methods",
+        "limit": 200
+      }
+    }
+  },
+  {
+    "name": "inspect_android_class",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "defpackage.pc4",
+      "detail": "summary",
+      "view": {
+        "kind": "android-class",
+        "facet": "methods",
+        "limit": 200
+      }
+    }
+  },
+  {
+    "name": "inspect_android_class",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "defpackage.v5",
+      "detail": "summary",
+      "view": {
+        "kind": "android-class",
+        "facet": "methods",
+        "limit": 200
+      }
+    }
+  },
+  {
+    "name": "inspect_android_class",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "defpackage.jj",
+      "detail": "summary",
+      "view": {
+        "kind": "android-class",
+        "facet": "methods",
+        "limit": 200
+      }
+    }
+  },
+  {
+    "name": "search_android_classes",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "query": "GymExerciseVm",
+      "limit": 10
+    }
+  }
+]

@@ -9,3 +9,9 @@ research/runs/
 reference/*.apk
 *.log
 __pycache__/
+
+.superpowers/
+.impeccable/
+playwright-report/
+test-results/
+.firebase/

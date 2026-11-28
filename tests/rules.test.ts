@@ -1,0 +1,215 @@
+import { readFileSync } from "node:fs";
+import { beforeAll, afterAll, beforeEach, describe, expect, it } from "vitest";
+import {
+  initializeTestEnvironment,
+  assertFails,
+  assertSucceeds,
+  type RulesTestEnvironment,
+} from "@firebase/rules-unit-testing";
+import {
+  doc,
+  setDoc,
+  getDoc,
+  getDocs,
+  collection,
+  updateDoc,
+  deleteDoc,
+  writeBatch,
+} from "firebase/firestore";
+let environment: RulesTestEnvironment;
+const routine = {
+  id: "r",
+  name: "Leg day",
+  unit: "kg",
+  createdAt: 1000,
+  updatedAt: 1000,
+};
+const exercise = {
+  id: "e",
+  catalogId: "10000",
+  name: "Fire Hydrant",
+  order: 0,
+  targetSets: 3,
+  targetReps: 10,
+  restSeconds: 90,
+};
+const session = {
+  id: "s",
+  routineId: "r",
+  name: "Leg day",
+  unit: "kg",
+  status: "active",
+  startedAt: 1000,
+  endedAt: null,
+  pausedAt: null,
+  pausedMs: 0,
+  restEndsAt: null,
+  deviceId: "device-a",
+};
+const loggedSet = {
+  id: "e_0",
+  exerciseId: "e",
+  index: 0,
+  weightKg: 20,
+  reps: 10,
+  completed: true,
+  deviceId: "device-a",
+};
+beforeAll(async () => {
+  environment = await initializeTestEnvironment({
+    projectId: "demo-gym-tracker",
+    firestore: {
+      host: "127.0.0.1",
+      port: 8080,
+      rules: readFileSync("firestore.rules", "utf8"),
+    },
+  });
+});
+afterAll(async () => {
+  await environment.cleanup();
+});
+beforeEach(async () => {
+  await environment.clearFirestore();
+});
+const owner = () => environment.authenticatedContext("alice").firestore();
+describe("private workout rules", () => {
+  it("allows owner routine CRUD and exercise targets", async () => {
+    const db = owner();
+    await assertSucceeds(setDoc(doc(db, "users/alice/routines/r"), routine));
+    await assertSucceeds(
+      setDoc(doc(db, "users/alice/routines/r/exercises/e"), exercise),
+    );
+    await assertSucceeds(getDocs(collection(db, "users/alice/routines")));
+    await assertSucceeds(
+      updateDoc(doc(db, "users/alice/routines/r"), {
+        name: "Updated",
+        updatedAt: 2000,
+      }),
+    );
+    await assertSucceeds(
+      deleteDoc(doc(db, "users/alice/routines/r/exercises/e")),
+    );
+    await assertSucceeds(deleteDoc(doc(db, "users/alice/routines/r")));
+  });
+  it("rejects unauthenticated and cross-user reads, writes and lists", async () => {
+    await environment.withSecurityRulesDisabled(async (ctx) =>
+      setDoc(doc(ctx.firestore(), "users/alice/routines/r"), routine),
+    );
+    for (const db of [
+      environment.unauthenticatedContext().firestore(),
+      environment.authenticatedContext("bob").firestore(),
+    ]) {
+      await assertFails(getDoc(doc(db, "users/alice/routines/r")));
+      await assertFails(getDocs(collection(db, "users/alice/routines")));
+      await assertFails(
+        setDoc(doc(db, "users/alice/routines/r2"), { ...routine, id: "r2" }),
+      );
+      await assertFails(
+        updateDoc(doc(db, "users/alice/routines/r"), { name: "Stolen" }),
+      );
+      await assertFails(deleteDoc(doc(db, "users/alice/routines/r")));
+    }
+  });
+  it("rejects missing fields, extra fields, invalid types and oversized updates", async () => {
+    const db = owner(),
+      ref = doc(db, "users/alice/routines/r");
+    await assertFails(setDoc(ref, { name: "Incomplete" }));
+    await assertFails(setDoc(ref, { ...routine, ownerId: "bob" }));
+    await assertFails(setDoc(ref, { ...routine, unit: 3 }));
+    await setDoc(ref, routine);
+    await assertFails(updateDoc(ref, { name: "x".repeat(161) }));
+    await assertFails(updateDoc(ref, { createdAt: 2000 }));
+    await assertFails(
+      setDoc(doc(db, "users/alice/routines/r/exercises/e"), {
+        ...exercise,
+        targetSets: -1,
+      }),
+    );
+    await assertFails(
+      setDoc(doc(db, "users/alice/routines/r/exercises/e"), {
+        ...exercise,
+        targetReps: 1.5,
+      }),
+    );
+    await assertFails(
+      setDoc(doc(db, "users/alice/routines/r/exercises/e"), {
+        ...exercise,
+        extra: true,
+      }),
+    );
+  });
+  it("starts session with immutable snapshots and stable validated sets, then seals history", async () => {
+    const db = owner(),
+      batch = writeBatch(db);
+    batch.set(doc(db, "users/alice/sessions/s"), session);
+    batch.set(doc(db, "users/alice/sessions/s/exercises/e"), exercise);
+    await assertSucceeds(batch.commit());
+    const ref = doc(db, "users/alice/sessions/s/sets/e_0");
+    await assertSucceeds(setDoc(ref, loggedSet));
+    await assertSucceeds(setDoc(ref, { ...loggedSet, reps: 12 }));
+    expect(
+      (await getDocs(collection(db, "users/alice/sessions/s/sets"))).size,
+    ).toBe(1);
+    await assertFails(setDoc(ref, { ...loggedSet, weightKg: -1 }));
+    await assertFails(setDoc(ref, { ...loggedSet, deviceId: "stale-device" }));
+    await assertFails(
+      updateDoc(doc(db, "users/alice/sessions/s/exercises/e"), {
+        name: "Rewritten",
+      }),
+    );
+    await assertFails(
+      updateDoc(doc(db, "users/alice/sessions/s"), { name: "Rewritten" }),
+    );
+    await assertSucceeds(
+      updateDoc(doc(db, "users/alice/sessions/s"), {
+        status: "completed",
+        endedAt: 10000,
+        restEndsAt: null,
+      }),
+    );
+    await assertFails(setDoc(ref, { ...loggedSet, reps: 15 }));
+    await assertFails(
+      updateDoc(doc(db, "users/alice/sessions/s"), {
+        status: "active",
+        endedAt: null,
+      }),
+    );
+  });
+  it("rejects orphaned and out-of-target sets and unrecognized collections", async () => {
+    const db = owner();
+    await assertFails(
+      setDoc(doc(db, "users/alice/sessions/missing/sets/e_0"), loggedSet),
+    );
+    await assertFails(
+      setDoc(doc(db, "users/alice/admin/access"), { role: "admin" }),
+    );
+    const batch = writeBatch(db);
+    batch.set(doc(db, "users/alice/sessions/s"), session);
+    batch.set(doc(db, "users/alice/sessions/s/exercises/e"), exercise);
+    await batch.commit();
+    await assertFails(
+      setDoc(doc(db, "users/alice/sessions/s/sets/e_3"), {
+        ...loggedSet,
+        id: "e_3",
+        index: 3,
+      }),
+    );
+    await assertFails(
+      setDoc(doc(db, "users/alice/sessions/s/sets/x_0"), {
+        ...loggedSet,
+        id: "x_0",
+        exerciseId: "x",
+      }),
+    );
+  });
+  it("rejects a stale device session update after online takeover", async () => {
+    const db = owner(),
+      ref = doc(db, "users/alice/sessions/s");
+    await setDoc(ref, session);
+    await assertSucceeds(updateDoc(ref, { deviceId: "device-b" }));
+    await assertFails(updateDoc(ref, { deviceId: "device-a", pausedAt: 2000 }));
+    await assertSucceeds(
+      updateDoc(ref, { deviceId: "device-b", pausedAt: 2000 }),
+    );
+  });
+});

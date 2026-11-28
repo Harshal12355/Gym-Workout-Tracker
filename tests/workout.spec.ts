@@ -1,0 +1,223 @@
+import { test, expect, type Page } from "@playwright/test";
+async function login(page: Page, name: string) {
+  await page.goto("/");
+  await page.getByLabel("Keep workouts on this trusted device").check();
+  await page.getByLabel("Local test name").fill(name);
+  await page.getByRole("button", { name: "Enter local test account" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Your routines" }),
+  ).toBeVisible();
+}
+async function createRoutine(page: Page, name: string) {
+  await page.getByRole("link", { name: "Create routine" }).click();
+  await page.getByLabel("Routine name").fill(name);
+  await page.getByLabel("Search exercises").fill("Fire Hydrant");
+  await page
+    .getByRole("button", { name: "Add Fire Hydrant", exact: true })
+    .click();
+  await page.getByRole("button", { name: "Save routine", exact: true }).click();
+  await expect(
+    page.getByRole("heading", { name: "Your routines" }),
+  ).toBeVisible();
+}
+test("create, log, reload, finish and review frozen history", async ({
+  page,
+}) => {
+  await login(page, `workout-${Date.now()}`);
+  await createRoutine(page, "Leg day");
+  await page
+    .getByRole("button", { name: "Start Leg day", exact: true })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "Leg day", exact: true }),
+  ).toBeVisible();
+  await page.getByLabel("Weight for set 1").fill("20");
+  await page.getByLabel("Reps for set 1").fill("12");
+  await page.getByRole("button", { name: "Log set 1", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Edit set 1", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("Cloud confirmed", { exact: true }),
+  ).toBeVisible();
+  await page.reload();
+  await expect(
+    page.getByRole("button", { name: "Edit set 1", exact: true }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Pause workout" }).click();
+  await expect(
+    page.getByRole("button", { name: "Resume workout" }),
+  ).toBeVisible();
+  await page.reload();
+  await expect(
+    page.getByRole("button", { name: "Resume workout" }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Resume workout" }).click();
+  await page.getByRole("button", { name: "Finish workout" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Workout complete" }),
+  ).toBeVisible();
+  await expect(page.getByText("20 kg × 12 reps")).toBeVisible();
+  await page.getByRole("link", { name: "Routines", exact: true }).click();
+  await page.getByRole("link", { name: "Edit Leg day", exact: true }).click();
+  await page.getByLabel("Routine name").fill("Changed routine");
+  await page.getByRole("button", { name: "Save routine", exact: true }).click();
+  await page.getByRole("link", { name: "History", exact: true }).click();
+  await page.getByRole("link", { name: /Leg day/ }).click();
+  await expect(
+    page.getByRole("heading", { name: "Leg day", exact: true }),
+  ).toBeVisible();
+  await expect(page.getByText("20 kg × 12 reps")).toBeVisible();
+  await page.screenshot({
+    path: "test-results/history-mobile.png",
+    fullPage: true,
+  });
+});
+test("cached workout accepts a set offline, recovers after reload and synchronizes once", async ({
+  page,
+  context,
+}) => {
+  await login(page, `offline-${Date.now()}`);
+  await createRoutine(page, "Offline day");
+  await page
+    .getByRole("button", { name: "Start Offline day", exact: true })
+    .click();
+  await expect(
+    page.getByText("Cloud confirmed", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Offline day", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Log set 1", exact: true }),
+  ).toBeEnabled();
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.ready;
+  });
+  await expect(
+    page.getByText("Cloud confirmed", { exact: true }),
+  ).toBeVisible();
+  await context.setOffline(true);
+  await page.getByLabel("Weight for set 1").fill("15");
+  await page.getByRole("button", { name: "Log set 1", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Edit set 1", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("Queued on this device", { exact: true }),
+  ).toBeVisible();
+  await page.reload();
+  await expect(
+    page.getByRole("button", { name: "Edit set 1", exact: true }),
+  ).toBeVisible();
+  await context.setOffline(false);
+  await expect(page.getByText("Cloud confirmed", { exact: true })).toBeVisible({
+    timeout: 30000,
+  });
+  await page.getByRole("button", { name: "Finish workout" }).click();
+  await expect(page.getByText("15 kg × 10 reps")).toHaveCount(1);
+});
+test("sign out hides private data and a second account starts empty", async ({
+  page,
+}) => {
+  await login(page, `alice-${Date.now()}`);
+  await createRoutine(page, "Private routine");
+  await expect(
+    page.getByText("Cloud confirmed", { exact: true }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Sign out" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Make every set count." }),
+  ).toBeVisible();
+  await page.getByLabel("Local test name").fill(`bob-${Date.now()}`);
+  await page.getByRole("button", { name: "Enter local test account" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Your routines" }),
+  ).toBeVisible();
+  await expect(page.getByText("Private routine", { exact: true })).toHaveCount(
+    0,
+  );
+});
+
+test("offline finish retains the set and sign-out waits for connectivity", async ({
+  page,
+  context,
+}) => {
+  await login(page, `finish-${Date.now()}`);
+  await createRoutine(page, "Queued finish");
+  await page
+    .getByRole("button", { name: "Start Queued finish", exact: true })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "Queued finish", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Log set 1", exact: true }),
+  ).toBeEnabled();
+  await expect(
+    page.getByText("Cloud confirmed", { exact: true }),
+  ).toBeVisible();
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.ready;
+  });
+  await context.setOffline(true);
+  await page.getByRole("button", { name: "Log set 1", exact: true }).click();
+  await expect(page.getByRole("alert")).toContainText("Enter a weight");
+  await page.getByLabel("Weight for set 1").fill("0");
+  await page.getByRole("button", { name: "Log set 1", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Edit set 1", exact: true }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Finish workout" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Workout complete" }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("Queued on this device", { exact: true }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Sign out" }).click();
+  await expect(page.getByRole("alert")).toContainText(
+    "Reconnect before signing out",
+  );
+  await page.reload();
+  await expect(page.getByText("0 kg × 10 reps")).toBeVisible();
+  await context.setOffline(false);
+  await expect(page.getByText("Cloud confirmed", { exact: true })).toBeVisible({
+    timeout: 30000,
+  });
+  await page.reload();
+  await expect(page.getByText("0 kg × 10 reps")).toHaveCount(1);
+});
+
+test("desktop editor filters, reorders and validates targets without horizontal overflow", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await login(page, `editor-${Date.now()}`);
+  await page.getByRole("link", { name: "Create routine" }).click();
+  await page.getByLabel("Routine name").fill("A".repeat(160));
+  await page.getByLabel("Search exercises").fill("Fire Hydrant");
+  await page
+    .getByRole("button", { name: "Add Fire Hydrant", exact: true })
+    .click();
+  await page.getByLabel("Search exercises").fill("Glute Bridge Abduction");
+  await page
+    .getByRole("button", { name: "Add Glute Bridge Abduction", exact: true })
+    .click();
+  await page
+    .getByRole("button", { name: "Move Glute Bridge Abduction up" })
+    .click();
+  await page.getByLabel("Sets for Glute Bridge Abduction 1").fill("0");
+  await page.getByRole("button", { name: "Save routine", exact: true }).click();
+  await expect(page.getByRole("alert")).toContainText("1–20 sets");
+  await page.getByLabel("Sets for Glute Bridge Abduction 1").fill("2");
+  await expect(page.locator("body")).toHaveJSProperty("scrollWidth", 1440);
+  await page.screenshot({
+    path: "test-results/editor-desktop.png",
+    fullPage: true,
+  });
+  await page.getByRole("button", { name: "Save routine", exact: true }).click();
+  await expect(
+    page.getByRole("heading", { name: "Your routines" }),
+  ).toBeVisible();
+});

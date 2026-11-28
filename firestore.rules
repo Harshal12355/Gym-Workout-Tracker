@@ -1,0 +1,67 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // UID-scoped routines: name (1–160), unit, immutable creation time, update time.
+    // Exercise documents: catalog/name snapshots, order, set/repetition/rest targets.
+    // Sessions: immutable identity/snapshot metadata, active/terminal status and millisecond timers.
+    // Sets: stable exercise/index identity, canonical kg, repetitions, completion, writer ID.
+    function owner(uid) { return request.auth != null && request.auth.uid == uid; }
+    function text(value, max) { return value is string && value.size() > 0 && value.size() <= max; }
+    function integer(value, min, max) { return value is int && value >= min && value <= max; }
+    function time(value) { return integer(value, 0, 9007199254740991); }
+    function nullableTime(value) { return value == null || time(value); }
+    function routine(data, id) {
+      return data.keys().hasOnly(['id','name','unit','createdAt','updatedAt']) && data.id == id && text(data.id, 128)
+        && text(data.name, 160) && data.unit in ['kg','lb'] && time(data.createdAt) && time(data.updatedAt) && data.updatedAt >= data.createdAt;
+    }
+    function exercise(data, id) {
+      return data.keys().hasOnly(['id','catalogId','name','order','targetSets','targetReps','restSeconds'])
+        && data.id == id && text(data.id, 128) && text(data.catalogId, 128) && text(data.name, 160)
+        && integer(data.order, 0, 49) && integer(data.targetSets, 1, 20) && integer(data.targetReps, 1, 1000) && integer(data.restSeconds, 0, 3600);
+    }
+    function session(data, id) {
+      return data.keys().hasOnly(['id','routineId','name','unit','status','startedAt','endedAt','pausedAt','pausedMs','restEndsAt','deviceId'])
+        && data.id == id && text(data.id, 128) && text(data.routineId, 128) && text(data.name, 160) && data.unit in ['kg','lb']
+        && data.status in ['active','completed','discarded'] && time(data.startedAt) && nullableTime(data.endedAt)
+        && nullableTime(data.pausedAt) && time(data.pausedMs) && nullableTime(data.restEndsAt) && text(data.deviceId, 128)
+        && (data.pausedAt == null || data.pausedAt >= data.startedAt)
+        && ((data.status == 'active' && data.endedAt == null) || (data.status != 'active' && time(data.endedAt) && data.endedAt >= data.startedAt && data.pausedAt == null && data.restEndsAt == null));
+    }
+    function activeSession(uid, sid) { return getAfter(/databases/$(database)/documents/users/$(uid)/sessions/$(sid)).data; }
+    function loggedSet(data, id, uid, sid) {
+      let parent = activeSession(uid, sid);
+      let target = getAfter(/databases/$(database)/documents/users/$(uid)/sessions/$(sid)/exercises/$(data.exerciseId)).data;
+      return data.keys().hasOnly(['id','exerciseId','index','weightKg','reps','completed','deviceId'])
+        && data.id == id && text(data.id, 256) && text(data.exerciseId, 128) && integer(data.index, 0, target.targetSets - 1)
+        && id == data.exerciseId + '_' + string(data.index)
+        && data.weightKg is number && data.weightKg >= 0 && data.weightKg <= 2000 && integer(data.reps, 1, 1000)
+        && data.completed is bool && text(data.deviceId, 128) && data.deviceId == parent.deviceId && parent.status == 'active';
+    }
+    match /users/{uid}/routines/{rid} {
+      allow read: if owner(uid);
+      allow create: if owner(uid) && routine(request.resource.data, rid);
+      allow update: if owner(uid) && routine(request.resource.data, rid) && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if owner(uid);
+      match /exercises/{eid} {
+        allow read: if owner(uid);
+        allow create, update: if owner(uid) && existsAfter(/databases/$(database)/documents/users/$(uid)/routines/$(rid)) && exercise(request.resource.data, eid);
+        allow delete: if owner(uid);
+      }
+    }
+    match /users/{uid}/sessions/{sid} {
+      allow read: if owner(uid);
+      allow create: if owner(uid) && session(request.resource.data, sid) && request.resource.data.status == 'active' && request.resource.data.pausedAt == null && request.resource.data.pausedMs == 0;
+      allow update: if owner(uid) && session(request.resource.data, sid) && resource.data.status == 'active'
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['id','routineId','name','unit','startedAt'])
+        && (request.resource.data.deviceId == resource.data.deviceId || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['deviceId']));
+      match /exercises/{eid} {
+        allow read: if owner(uid);
+        allow create: if owner(uid) && !exists(/databases/$(database)/documents/users/$(uid)/sessions/$(sid)) && activeSession(uid, sid).status == 'active' && exercise(request.resource.data, eid);
+      }
+      match /sets/{setId} {
+        allow read: if owner(uid);
+        allow create, update: if owner(uid) && loggedSet(request.resource.data, setId, uid, sid);
+      }
+    }
+  }
+}

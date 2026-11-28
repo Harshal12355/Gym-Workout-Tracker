@@ -1,0 +1,190 @@
+[
+  {
+    "name": "import_evidence_bundle",
+    "arguments": {
+      "path": "research/runs/core-inventory/investigation-evidence-1795888081211.json"
+    }
+  },
+  {
+    "name": "inspect_android_class",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymExerciseActivity",
+      "detail": "summary",
+      "view": {
+        "kind": "android-class",
+        "facet": "methods",
+        "limit": 250
+      }
+    }
+  },
+  {
+    "name": "inspect_android_class",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.history.HistoryDetailActivity",
+      "detail": "summary",
+      "view": {
+        "kind": "android-class",
+        "facet": "methods",
+        "limit": 250
+      }
+    }
+  },
+  {
+    "name": "inspect_android_class",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymPauseActivity",
+      "detail": "summary",
+      "view": {
+        "kind": "android-class",
+        "facet": "methods",
+        "limit": 250
+      }
+    }
+  },
+  {
+    "name": "inspect_android_class",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.custom.GymTemplateEditActivity",
+      "detail": "summary",
+      "view": {
+        "kind": "android-class",
+        "facet": "methods",
+        "limit": 250
+      }
+    }
+  },
+  {
+    "name": "inspect_android_method",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "defpackage.jw2",
+      "method_name": "a",
+      "overload_index": 0,
+      "detail": "summary"
+    }
+  },
+  {
+    "name": "inspect_android_method",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "defpackage.jw2",
+      "method_name": "b",
+      "overload_index": 0,
+      "detail": "summary"
+    }
+  },
+  {
+    "name": "inspect_android_method",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "defpackage.jw2",
+      "method_name": "d",
+      "overload_index": 0,
+      "detail": "summary"
+    }
+  },
+  {
+    "name": "inspect_android_method",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "defpackage.jw2",
+      "method_name": "f",
+      "overload_index": 0,
+      "detail": "summary"
+    }
+  },
+  {
+    "name": "inspect_android_method",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "defpackage.jw2",
+      "method_name": "g",
+      "overload_index": 0,
+      "detail": "summary"
+    }
+  },
+  {
+    "name": "inspect_android_method",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "defpackage.jw2",
+      "method_name": "h",
+      "overload_index": 0,
+      "detail": "summary"
+    }
+  },
+  {
+    "name": "inspect_android_method",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "com.gymworkout.model.GymExerciseRound",
+      "method_name": "cloneObj",
+      "overload_index": 0,
+      "detail": "summary"
+    }
+  },
+  {
+    "name": "inspect_android_method",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "com.gymworkout.model.GymExerciseRound",
+      "method_name": "getHistoryRound",
+      "overload_index": 0,
+      "detail": "summary"
+    }
+  },
+  {
+    "name": "inspect_android_method",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "com.gymworkout.model.GymExerciseRound",
+      "method_name": "getReps",
+      "overload_index": 0,
+      "detail": "summary"
+    }
+  },
+  {
+    "name": "inspect_android_method",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "com.gymworkout.model.GymExerciseRound",
+      "method_name": "getWeight",
+      "overload_index": 0,
+      "detail": "summary"
+    }
+  },
+  {
+    "name": "inspect_android_method",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "com.gymworkout.model.GymWorkout",
+      "method_name": "cloneObj",
+      "overload_index": 0,
+      "detail": "summary"
+    }
+  },
+  {
+    "name": "inspect_android_method",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "com.gymworkout.model.GymWorkout",
+      "method_name": "isHistoryWorkout",
+      "overload_index": 0,
+      "detail": "summary"
+    }
+  },
+  {
+    "name": "inspect_android_method",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "com.gymworkout.model.GymWorkout",
+      "method_name": "isWorkoutDraft",
+      "overload_index": 0,
+      "detail": "summary"
+    }
+  }
+]

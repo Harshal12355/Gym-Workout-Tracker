@@ -1,0 +1,143 @@
+.shell {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  min-height: 100dvh;
+}
+.sidebar {
+  background: var(--paper);
+  border-right: 1px solid var(--line);
+  padding: 36px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+  font-size: 16px;
+  text-decoration: none;
+  line-height: 1.1;
+}
+.brand svg {
+  color: var(--accent);
+}
+.brand strong {
+  font-weight: 750;
+  font-size: 23px;
+  letter-spacing: -0.025em;
+}
+.sidebar nav {
+  display: grid;
+  gap: 8px;
+}
+.sidebar nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 12px;
+  color: var(--muted);
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+}
+.sidebar nav a[aria-current] {
+  background: var(--accent-light);
+  color: var(--accent);
+}
+.account {
+  margin-top: auto;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.account span {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--muted);
+}
+.account button {
+  padding-left: 0;
+  font-size: 13px;
+}
+.workspace {
+  min-width: 0;
+}
+.header {
+  min-height: 85px;
+  padding: 24px 5vw;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.content {
+  max-width: 1120px;
+  margin: auto;
+  padding: 52px 5vw 80px;
+}
+@media (max-width: 700px) {
+  .shell {
+    display: block;
+  }
+  .sidebar {
+    height: auto;
+    padding: 18px 20px 0;
+    position: static;
+    border-right: none;
+    gap: 20px;
+  }
+  .brand br {
+    display: none;
+  }
+  .brand span {
+    display: flex;
+    gap: 5px;
+    align-items: baseline;
+  }
+  .brand strong {
+    font-size: 19px;
+  }
+  .sidebar nav {
+    display: flex;
+    gap: 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .sidebar nav a {
+    border-radius: 0;
+    background: none;
+    padding: 12px 2px;
+  }
+  .sidebar nav a[aria-current] {
+    background: none;
+    box-shadow: inset 0 -2px var(--accent);
+  }
+  .account {
+    position: absolute;
+    right: 16px;
+    top: 14px;
+  }
+  .account span {
+    display: none;
+  }
+  .account button {
+    font-size: 12px;
+  }
+  .header {
+    min-height: 48px;
+    padding: 12px 20px;
+    border: none;
+    font-size: 11px;
+  }
+  .content {
+    padding: 24px 20px 60px;
+  }
+}
