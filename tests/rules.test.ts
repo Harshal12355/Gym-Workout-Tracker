@@ -74,6 +74,12 @@ beforeEach(async () => {
   await environment.clearFirestore();
 });
 const owner = () => environment.authenticatedContext("alice").firestore();
+const startWorkout = async (db: ReturnType<typeof owner>) => {
+  const batch = writeBatch(db);
+  batch.set(doc(db, "users/alice/sessions/s"), session);
+  batch.set(doc(db, "users/alice/sessions/s/exercises/e"), exercise);
+  await assertSucceeds(batch.commit());
+};
 describe("private workout rules", () => {
   it("allows owner routine CRUD and exercise targets", async () => {
     const db = owner();
@@ -263,5 +269,112 @@ describe("private workout rules", () => {
         restEndsAt: null,
       }),
     );
+  });
+  it("rejects owner deletes of a session", async () => {
+    const db = owner();
+    await startWorkout(db);
+    await assertFails(deleteDoc(doc(db, "users/alice/sessions/s")));
+  });
+  it("rejects owner deletes of a session exercise", async () => {
+    const db = owner();
+    await startWorkout(db);
+    await assertFails(deleteDoc(doc(db, "users/alice/sessions/s/exercises/e")));
+  });
+  it("rejects owner deletes of a logged set", async () => {
+    const db = owner();
+    await startWorkout(db);
+    await assertSucceeds(
+      setDoc(doc(db, "users/alice/sessions/s/sets/e_0"), loggedSet),
+    );
+    await assertFails(deleteDoc(doc(db, "users/alice/sessions/s/sets/e_0")));
+  });
+  it("rejects set writes and set updates after the session is completed", async () => {
+    const db = owner(),
+      ref = doc(db, "users/alice/sessions/s/sets/e_0");
+    await startWorkout(db);
+    await assertSucceeds(setDoc(ref, loggedSet));
+    await assertSucceeds(
+      updateDoc(doc(db, "users/alice/sessions/s"), {
+        status: "completed",
+        endedAt: 10000,
+        pausedAt: null,
+        restEndsAt: null,
+      }),
+    );
+    await assertFails(setDoc(ref, { ...loggedSet, reps: 12 }));
+    await assertFails(
+      setDoc(doc(db, "users/alice/sessions/s/sets/e_1"), {
+        ...loggedSet,
+        id: "e_1",
+        index: 1,
+      }),
+    );
+  });
+  it("rejects session updates after the session is completed", async () => {
+    const db = owner(),
+      ref = doc(db, "users/alice/sessions/s");
+    await startWorkout(db);
+    await assertSucceeds(
+      updateDoc(ref, {
+        status: "completed",
+        endedAt: 10000,
+        pausedAt: null,
+        restEndsAt: null,
+      }),
+    );
+    await assertFails(updateDoc(ref, { endedAt: 20000 }));
+  });
+  it("accepts a takeover that changes only deviceId and writerVersion", async () => {
+    const db = owner(),
+      ref = doc(db, "users/alice/sessions/s");
+    await setDoc(ref, session);
+    await assertSucceeds(
+      updateDoc(ref, { deviceId: "device-b", writerVersion: 1 }),
+    );
+  });
+  it("rejects a takeover that also changes restEndsAt", async () => {
+    const db = owner(),
+      ref = doc(db, "users/alice/sessions/s");
+    await setDoc(ref, session);
+    await assertFails(
+      updateDoc(ref, {
+        deviceId: "device-b",
+        writerVersion: 1,
+        restEndsAt: 5000,
+      }),
+    );
+  });
+  it("rejects a set write whose writerVersion differs from the session's", async () => {
+    const db = owner(),
+      ref = doc(db, "users/alice/sessions/s/sets/e_0");
+    await startWorkout(db);
+    await assertFails(setDoc(ref, { ...loggedSet, writerVersion: 1 }));
+    await assertSucceeds(setDoc(ref, loggedSet));
+  });
+  // The emulator may not enforce production's per-request document-access-call limit
+  // exactly, so these tests guard regressions in rule shape, not production limits.
+  it("accepts a session start batch with 50 exercises", async () => {
+    const db = owner(),
+      batch = writeBatch(db);
+    batch.set(doc(db, "users/alice/sessions/s"), session);
+    for (let order = 0; order < 50; order++)
+      batch.set(doc(db, `users/alice/sessions/s/exercises/e${order}`), {
+        ...exercise,
+        id: `e${order}`,
+        order,
+      });
+    await assertSucceeds(batch.commit());
+  });
+  it("accepts a routine save batch with 50 exercises", async () => {
+    const db = owner(),
+      batch = writeBatch(db);
+    batch.set(doc(db, "users/alice/routines/r"), routine);
+    for (let order = 0; order < 50; order++)
+      batch.set(doc(db, `users/alice/routines/r/exercises/e${order}`), {
+        ...exercise,
+        id: `e${order}`,
+        order,
+      });
+    await assertSucceeds(batch.commit());
   });
 });
