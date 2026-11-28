@@ -65,3 +65,4 @@ First live deploy (commit 43f8e9f, deployed by the owner): the app loads at http
 The auth domain was then switched back to `gym-workout-tracker-hts.firebaseapp.com`, which the auto-created OAuth client already allows, because the `web.app` redirect kept failing. Sign-in uses a popup, which works across the two domains.
 
 Google sign-in confirmed working by the owner in Chrome on 2026-11-28 after the auth-domain switch.
+The owner confirmed the live app works on the Pixel and on the Mac (2026-11-28). A full scripted Pixel walkthrough (offline logging, install, background timer) is still to do.
