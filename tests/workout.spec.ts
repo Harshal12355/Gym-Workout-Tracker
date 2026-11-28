@@ -221,3 +221,159 @@ test("desktop editor filters, reorders and validates targets without horizontal 
     page.getByRole("heading", { name: "Your routines" }),
   ).toBeVisible();
 });
+
+test("rejected offline changes remain recoverable after reload and block sign-out", async ({
+  page,
+  context,
+}) => {
+  await login(page, `reject-${Date.now()}`);
+  await createRoutine(page, "Rejected set");
+  await page
+    .getByRole("button", { name: "Start Rejected set", exact: true })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "Rejected set", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Log set 1", exact: true }),
+  ).toBeEnabled();
+  await expect(
+    page.getByText("Cloud confirmed", { exact: true }),
+  ).toBeVisible();
+  const storage = await context.storageState({ indexedDB: true });
+  const secondContext = await context
+    .browser()!
+    .newContext({ storageState: storage });
+  const second = await secondContext.newPage();
+  try {
+    await second.goto(page.url());
+    await expect(
+      second.getByRole("button", { name: "Continue on this device" }),
+    ).toBeVisible();
+    await context.setOffline(true);
+    await page.getByLabel("Weight for set 1").fill("37");
+    await page.getByRole("button", { name: "Log set 1", exact: true }).click();
+    await expect(
+      page.getByRole("button", { name: "Edit set 1", exact: true }),
+    ).toBeVisible();
+    await page.reload();
+    await expect(
+      page.getByRole("button", { name: "Edit set 1", exact: true }),
+    ).toBeVisible();
+    await second
+      .getByRole("button", { name: "Continue on this device" })
+      .click();
+    await expect(
+      second.getByRole("button", { name: "Log set 1", exact: true }),
+    ).toBeEnabled();
+    await context.setOffline(false);
+    await expect(
+      page.getByRole("heading", { name: "Review unsaved changes" }),
+    ).toBeVisible({ timeout: 30000 });
+    await expect(page.getByTestId("recovery-values")).toContainText("37");
+    await page.getByRole("button", { name: "Sign out" }).click();
+    await expect(
+      page.getByRole("heading", { name: "Review unsaved changes" }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Download recovery data" }),
+    ).toBeVisible();
+  } finally {
+    await secondContext.close();
+  }
+});
+
+test("sign-out freezes new workout writes while waiting for acknowledgment", async ({
+  page,
+  context,
+}) => {
+  await login(page, `drain-${Date.now()}`);
+  await createRoutine(page, "Drain session");
+  await page
+    .getByRole("button", { name: "Start Drain session", exact: true })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "Drain session", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Log set 1", exact: true }),
+  ).toBeEnabled();
+  await expect(
+    page.getByText("Cloud confirmed", { exact: true }),
+  ).toBeVisible();
+  await context.route("http://127.0.0.1:8080/**", (route) => route.abort());
+  await page.getByLabel("Weight for set 1").fill("22");
+  await page.getByRole("button", { name: "Log set 1", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Edit set 1", exact: true }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Sign out" }).click();
+  await expect(
+    page.getByRole("button", { name: "Log set 2", exact: true }),
+  ).toBeDisabled();
+  await context.unroute("http://127.0.0.1:8080/**");
+});
+
+test("Google button completes the emulator provider popup", async ({
+  page,
+}) => {
+  const name = `google-${Date.now()}`;
+  await login(page, name);
+  await page.getByRole("button", { name: "Sign out" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Make every set count." }),
+  ).toBeVisible();
+  const popupPromise = page.waitForEvent("popup");
+  await page.getByRole("button", { name: "Continue with Google" }).click();
+  const popup = await popupPromise;
+  await popup.getByText("Sign-in with Google.com", { exact: true }).waitFor();
+  await popup.getByText(name, { exact: true }).click();
+  await expect(
+    page.getByRole("heading", { name: "Your routines" }),
+  ).toBeVisible();
+});
+
+test("offline start and set reconcile together without a false recovery conflict", async ({
+  page,
+  context,
+}) => {
+  await login(page, `offline-start-${Date.now()}`);
+  await createRoutine(page, "Cached routine");
+  await page
+    .getByRole("link", { name: "Edit Cached routine", exact: true })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "Fire Hydrant", exact: true }),
+  ).toBeVisible();
+  await page.getByRole("link", { name: "Routines", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Start Cached routine", exact: true }),
+  ).toBeEnabled();
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.ready;
+  });
+  await context.setOffline(true);
+  await page
+    .getByRole("button", { name: "Start Cached routine", exact: true })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "Cached routine", exact: true }),
+  ).toBeVisible({ timeout: 30000 });
+  await page.getByLabel("Weight for set 1").fill("12");
+  await page.getByRole("button", { name: "Log set 1", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Edit set 1", exact: true }),
+  ).toBeVisible();
+  await page.reload();
+  await expect(
+    page.getByRole("button", { name: "Edit set 1", exact: true }),
+  ).toBeVisible();
+  await context.setOffline(false);
+  await expect(page.getByText("Cloud confirmed", { exact: true })).toBeVisible({
+    timeout: 30000,
+  });
+  await page.getByRole("button", { name: "Sign out" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Make every set count." }),
+  ).toBeVisible();
+});

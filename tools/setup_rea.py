@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -46,6 +47,8 @@ def configure(repo, jar):
         "args": [str(repo / "scripts/rea.mjs"), "mcp"],
         "env": {"REA_JADX_MCP_JAR": str(jar)},
     }
+    if os.environ.get("JAVA_HOME"):
+        expected["env"]["JAVA_HOME"] = os.environ["JAVA_HOME"]
     selected = config.get("mcp_servers", {}).get("rea")
     if selected is not None:
         if selected != expected:
@@ -64,6 +67,7 @@ def configure(repo, jar):
         f"args = {quote(expected['args'])}\n"
         "\n[mcp_servers.rea.env]\n"
         f"REA_JADX_MCP_JAR = {quote(str(jar))}\n"
+        + (f"JAVA_HOME = {quote(expected['env']['JAVA_HOME'])}\n" if "JAVA_HOME" in expected["env"] else "")
     )
     tomllib.loads(existing + block)
     dest.parent.mkdir(exist_ok=True)

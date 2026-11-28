@@ -1,5 +1,6 @@
 import { doc, runTransaction, updateDoc, writeBatch } from "firebase/firestore";
 import { getDatabase, deviceId } from "../../lib/firebase";
+import { assertWritable, trackWrite } from "../../lib/recovery";
 import {
   startSession,
   validateSet,
@@ -13,6 +14,7 @@ export function beginSession(
   routine: Routine,
   exercises: RoutineExercise[],
 ): { id: string; saved: Promise<void> } {
+  assertWritable();
   const db = getDatabase(),
     id = crypto.randomUUID(),
     snapshot = startSession(routine, exercises, id, deviceId, Date.now()),
@@ -23,7 +25,23 @@ export function beginSession(
       doc(db, "users", uid, "sessions", id, "exercises", exercise.id),
       exercise,
     );
-  return { id, saved: batch.commit() };
+  return {
+    id,
+    saved: trackWrite(
+      uid,
+      [
+        {
+          path: `users/${uid}/sessions/${id}`,
+          expected: { ...snapshot.session },
+        },
+        ...snapshot.exercises.map((exercise) => ({
+          path: `users/${uid}/sessions/${id}/exercises/${exercise.id}`,
+          expected: { ...exercise },
+        })),
+      ],
+      () => batch.commit(),
+    ),
+  };
 }
 export function saveSet(
   uid: string,
@@ -41,28 +59,47 @@ export function saveSet(
   const db = getDatabase(),
     batch = writeBatch(db);
   batch.set(doc(db, "users", uid, "sessions", session.id, "sets", set.id), set);
-  batch.update(doc(db, "users", uid, "sessions", session.id), {
-    restEndsAt: Date.now() + exercise.restSeconds * 1000,
-  });
-  return batch.commit();
+  const restEndsAt = Date.now() + exercise.restSeconds * 1000;
+  batch.update(doc(db, "users", uid, "sessions", session.id), { restEndsAt });
+  return trackWrite(
+    uid,
+    [
+      {
+        path: `users/${uid}/sessions/${session.id}/sets/${set.id}`,
+        expected: { ...set },
+      },
+      { path: `users/${uid}/sessions/${session.id}`, expected: { restEndsAt } },
+    ],
+    () => batch.commit(),
+  );
 }
 export function updateSession(
   uid: string,
-  sessionId: string,
+  session: Session,
   changes: Partial<Session>,
 ): Promise<void> {
-  return updateDoc(doc(getDatabase(), "users", uid, "sessions", sessionId), {
-    ...changes,
-    deviceId,
-  });
+  const fields = { ...changes, deviceId, writerVersion: session.writerVersion };
+  return trackWrite(
+    uid,
+    [{ path: `users/${uid}/sessions/${session.id}`, expected: fields }],
+    () =>
+      updateDoc(
+        doc(getDatabase(), "users", uid, "sessions", session.id),
+        fields,
+      ),
+  );
 }
 export async function takeOverSession(uid: string, id: string): Promise<void> {
+  assertWritable();
   const db = getDatabase(),
     ref = doc(db, "users", uid, "sessions", id);
   await runTransaction(db, async (transaction) => {
     const snapshot = await transaction.get(ref);
     if (snapshot.data()?.status !== "active")
       throw new Error("This workout has already ended.");
-    transaction.update(ref, { deviceId });
+    transaction.update(ref, {
+      deviceId,
+      writerVersion: Number(snapshot.data()!.writerVersion) + 1,
+    });
   });
 }

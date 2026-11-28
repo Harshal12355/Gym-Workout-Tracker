@@ -1,47 +1,55 @@
 # Gym workout tracker
 
-A Codex handoff for a mobile workout web app with Google login, Firestore data, and Firebase Hosting. The project includes the reference APK, a 510-exercise factual catalog, previous findings, saved REA evidence, and a portable REA setup.
+A mobile-first workout journal with 510 exercises, routine editing, set logging, rest/workout timers, offline session recovery, and frozen workout history. React, strict TypeScript, Vite, and the modular Firebase SDK. M0–M2 run locally; no cloud resources have been created or deployed.
 
-This is an investigation and project handoff. The React app, Firebase project, and deployed site have not been created yet.
+## Run locally
 
-## Continue in Codex
-
-1. Extract the complete folder and open it in Codex desktop or CLI. Read `CODEX_START.md` and send its prompt as the first task.
-2. For Codex Cloud, place the project in a private connected repository first. The APK is excluded from Git; provide it privately in the chosen environment and keep it out of public commits.
-3. Read `AGENTS.md`, `docs/architecture.md`, `docs/roadmap.md`, and `research/state.md`.
-4. Prepare the pinned REA tools, verify the live MCP tool list, and continue from the saved evidence.
-
-Desktop/CLI example, run from the directory containing this folder:
+Use Node 24.22.1 and a full JDK 21+. Java is required by the Firestore emulator and REA. This workspace already has both under `.tools/runtime`; on this Mac:
 
 ```sh
-codex -C "gym workout tracker"
+export JAVA_HOME="$PWD/.tools/runtime/jdk-21.0.13.1+2/Contents/Home"
+export PATH="$PWD/.tools/runtime/node-v24.22.1-darwin-arm64/bin:$JAVA_HOME/bin:$PATH"
+npm ci
+npm run emulators
 ```
 
-## Prepare REA in a fresh environment
+In a second terminal, run `npm run dev` and open the URL it prints. Choose a trusted device if you want offline persistence. Use a local test name to enter a stable emulator identity, or choose Google to open the emulator's provider flow. These are local identities, not real OAuth.
 
-The setup expects Git, Python 3.11+, a Node version supported by the pinned REA package, and a full JDK 17+ to exist. It downloads the source, installs its locked dependencies, builds it, verifies the Android engine, and can write project-scoped Codex MCP configuration.
+For offline app-shell testing, use `npm run build` followed by `npx vite preview --host 127.0.0.1 --port 5173`; the production build registers a service worker. The development server does not provide a cached production shell.
+
+Create a routine, add exercises, choose targets and save. Start it, enter weight/reps and log each set. The edit icon indicates the set has reached the local SDK state. The status separately identifies queued, cached, or cloud-confirmed data. Finish and reopen it from History. Enter 0 weight for bodyweight movements.
+
+Emulator data is ephemeral when emulators stop. Production Firestore persistence and browser caches are separate from emulator storage.
+
+## Verify
 
 ```sh
-python3 tools/setup_rea.py --configure-codex
+npm run typecheck
+npm run lint
+npm run format:check
+npm test
+npm run build
+npx playwright install chromium
+npm run verify:emulators
+```
+
+`verify:emulators` starts its own Auth/Firestore emulators, runs rules and browser tests, then stops them. Stop manually running emulators first. With emulators already running, use `npm run test:rules` and `npm run test:e2e` directly.
+
+See [the validation record](docs/validation.md) for actual results and [the contracts](research/core-contracts.md) for model/recovery decisions. `research/features.csv` tracks the broader investigation. The APK is private, ignored by Git, and excluded from the build; factual catalog provenance is in [docs/provenance.md](docs/provenance.md).
+
+## REA research
+
+The setup pins the source and verifies the Android engine hash. Use the runtime exports above, then:
+
+```sh
+python3 tools/setup_rea.py --check --configure-codex
 node tools/rea_client.mjs discover
 ```
 
-Allow the project's MCP configuration through Codex's normal project-trust controls. Configuration does not override the host's permissions or network policy. The local client is also available when the host does not load project MCP configuration.
+On a new machine, install the Node version in `.tools/rea/.nvmrc` (24.22.1 at this pin) and full JDK first, then run `python3 tools/setup_rea.py --configure-codex`. The generated `.codex/config.toml` is local and ignored; it is not proof the desktop host loaded that MCP server. The direct MCP client has been verified. Saved research requests can be rerun with `node tools/rea_client.mjs research/requests/core-inventory.json`.
 
-The setup uses the official source revision recorded in `research/state.md`. `.tools/` and the generated absolute-path Codex configuration are local environment files and are excluded from Git. The checker and client discovery were tested against the existing Linux installation; a full fresh installation on other operating systems has not been tested.
+## Remaining work
 
-## Firebase setup
+Real Google OAuth and Firebase Hosting need a user-selected project and provider/domain configuration. Set `VITE_USE_EMULATORS=false` and fill `.env.local` only after selecting it. Local demo builds refuse to run on a non-local hostname. No deployment command is run by these scripts.
 
-Use a Firebase project owned by your Google account. Enable Google Authentication, create Firestore in a deliberately selected region, register the web app, and populate the public web configuration in `.env.local` using `.env.example`. Configure authorized domains before testing deployed Google login.
-
-Develop against Firebase Auth and Firestore emulators before using production data. Set up Firebase Hosting after the app passes its acceptance tests. No Firebase connection, cloud resources, billing changes, or deployments were made during this handoff.
-
-## Project inputs
-
-- `reference/`: the private APK and its checksum.
-- `catalog/`: exercise names and factual metadata for the new app.
-- `research/`: existing evidence, feature findings, and investigation coverage.
-- `docs/`: architecture, roadmap, and skill provenance.
-- `tools/`: REA preparation and a working local MCP client.
-
-The catalog excludes copied instructional prose and media. Content used in the shipped app needs its own provenance and reuse permission.
+M3–M5 include the advanced features, backup/restore, full concurrent-start arbitration, broader offline/device testing, and deployment. The app has been tested at Pixel dimensions in Chromium; a physical Pixel, Android screen-off alarms, and full reference parity remain unverified. Clearing browser storage or closing the tab can remove local recovery receipts; they are not backups.

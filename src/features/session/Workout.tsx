@@ -76,7 +76,7 @@ export function Workout({ uid }: { uid: string }) {
       return;
     }
     write(() =>
-      updateSession(uid, id, {
+      updateSession(uid, session, {
         status,
         endedAt: Date.now(),
         pausedMs:
@@ -150,7 +150,7 @@ export function Workout({ uid }: { uid: string }) {
               write(() =>
                 updateSession(
                   uid,
-                  id,
+                  session,
                   session.pausedAt
                     ? {
                         pausedAt: null,
@@ -183,7 +183,7 @@ export function Workout({ uid }: { uid: string }) {
               className="textButton"
               disabled={foreign}
               onClick={() =>
-                write(() => updateSession(uid, id, { restEndsAt: null }))
+                write(() => updateSession(uid, session, { restEndsAt: null }))
               }
             >
               Skip rest
@@ -247,6 +247,7 @@ export function Workout({ uid }: { uid: string }) {
                         reps,
                         completed: true,
                         deviceId,
+                        writerVersion: session.writerVersion,
                       }),
                     )
                   }

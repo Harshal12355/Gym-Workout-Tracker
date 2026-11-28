@@ -1,4 +1,5 @@
 import { collection, doc, writeBatch } from "firebase/firestore";
+import { trackWrite } from "../../lib/recovery";
 import { getDatabase } from "../../lib/firebase";
 import {
   validateExercise,
@@ -23,5 +24,18 @@ export function saveRoutine(
   for (const exercise of exercises)
     batch.set(doc(collection(ref, "exercises"), exercise.id), exercise);
   for (const id of removed) batch.delete(doc(collection(ref, "exercises"), id));
-  return batch.commit();
+  return trackWrite(
+    uid,
+    [
+      {
+        path: `users/${uid}/routines/${routine.id}`,
+        expected: { ...routine, name: routine.name.trim() },
+      },
+      ...exercises.map((exercise) => ({
+        path: `users/${uid}/routines/${routine.id}/exercises/${exercise.id}`,
+        expected: { ...exercise },
+      })),
+    ],
+    () => batch.commit(),
+  );
 }

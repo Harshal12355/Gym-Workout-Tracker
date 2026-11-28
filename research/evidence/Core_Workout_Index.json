@@ -1,0 +1,1334 @@
+[
+  {
+    "request": {
+      "name": "search_android_classes",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "query": "GymWorkout",
+        "limit": 20
+      }
+    },
+    "evidenceId": "ev_6c4979a55f193cc6c5ddc6c274e230ec2b1b5072cdd93bdbcb41bbc542057a52",
+    "elapsedMs": 33695
+  },
+  {
+    "request": {
+      "name": "search_android_classes",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "query": "GymExerciseActivity",
+        "limit": 20
+      }
+    },
+    "evidenceId": "ev_ee0766b2ef1a46ae983b3f22d160e6b88bd43d77227bb2a78d6ed5d2b885f0cc",
+    "elapsedMs": 33
+  },
+  {
+    "request": {
+      "name": "search_android_classes",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "query": "HistoryDetailActivity",
+        "limit": 20
+      }
+    },
+    "evidenceId": "ev_68a23fce383e4ed199bb355e01b0626c7b4aee801908701711025c337dbc8376",
+    "elapsedMs": 33
+  },
+  {
+    "request": {
+      "name": "search_android_classes",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "query": "GymPauseActivity",
+        "limit": 20
+      }
+    },
+    "evidenceId": "ev_1c42831ddc87d43b3b63f2fc861e2ae8ff59072a2ce5f7f06d868d80288d09c0",
+    "elapsedMs": 33
+  },
+  {
+    "request": {
+      "name": "search_android_classes",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "query": "GymTemplateEditActivity",
+        "limit": 20
+      }
+    },
+    "evidenceId": "ev_67a28199f40447f44594e3a4262df8bf1007fecb314c8af575e704fb00a37333",
+    "elapsedMs": 28
+  },
+  {
+    "request": {
+      "name": "inspect_android_class",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "com.gymworkout.model.GymExerciseRound",
+        "detail": "summary",
+        "view": {
+          "kind": "android-class",
+          "facet": "methods",
+          "limit": 200
+        }
+      }
+    },
+    "evidenceId": "ev_9bbc05f1667fc73c5c13512364c0475f0fb56e0420d006f6679d45134845ca1f",
+    "elapsedMs": 270
+  },
+  {
+    "request": {
+      "name": "inspect_android_class",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "com.gymworkout.model.GymWorkout",
+        "detail": "summary",
+        "view": {
+          "kind": "android-class",
+          "facet": "methods",
+          "limit": 200
+        }
+      }
+    },
+    "evidenceId": "ev_838765dc2b25fb06a5c5cbc5092ee931f7e3c405e8beb0e0f759e4973b2540bd",
+    "elapsedMs": 68
+  },
+  {
+    "request": {
+      "name": "inspect_android_class",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "defpackage.jw2",
+        "detail": "summary",
+        "view": {
+          "kind": "android-class",
+          "facet": "methods",
+          "limit": 200
+        }
+      }
+    },
+    "evidenceId": "ev_ac6c8fd0e8e6d435f10a7bc5cdab359f62a3ed8608aa2d456c42317e4a69a4f0",
+    "elapsedMs": 27
+  },
+  {
+    "request": {
+      "name": "inspect_android_class",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymExerciseActivity",
+        "detail": "summary",
+        "view": {
+          "kind": "android-class",
+          "facet": "methods",
+          "limit": 250
+        }
+      }
+    },
+    "evidenceId": "ev_8e78757496c992bed0226c7035d3afd162046368b0f9028fcb844004d2d5bb60",
+    "elapsedMs": 5411
+  },
+  {
+    "request": {
+      "name": "inspect_android_class",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.history.HistoryDetailActivity",
+        "detail": "summary",
+        "view": {
+          "kind": "android-class",
+          "facet": "methods",
+          "limit": 250
+        }
+      }
+    },
+    "evidenceId": "ev_accaeb7bb600552792ae125d7c14e889b798ade5aad381796c8d391004bacd11",
+    "elapsedMs": 30
+  },
+  {
+    "request": {
+      "name": "inspect_android_class",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymPauseActivity",
+        "detail": "summary",
+        "view": {
+          "kind": "android-class",
+          "facet": "methods",
+          "limit": 250
+        }
+      }
+    },
+    "evidenceId": "ev_1e7ab128e94c3c08f2d5d68506f030f23548db31a47b45ce2f48ac1b8fc73a4c",
+    "elapsedMs": 28
+  },
+  {
+    "request": {
+      "name": "inspect_android_class",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.custom.GymTemplateEditActivity",
+        "detail": "summary",
+        "view": {
+          "kind": "android-class",
+          "facet": "methods",
+          "limit": 250
+        }
+      }
+    },
+    "evidenceId": "ev_a9e5c352fcbd49ab6101f90c1dfb2f692c5978c22759384851567faa36bfe1c6",
+    "elapsedMs": 28
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "defpackage.jw2",
+        "method_name": "a",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_08b2e946d85cdc87e5ff01c54a6e252a579f7bc32e064cfb340497dba6c85661",
+    "elapsedMs": 527
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "defpackage.jw2",
+        "method_name": "b",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_321d5023a1de868417e101a8bb45a5267de6ddc1857cfa29cc5eb46e5e01e77d",
+    "elapsedMs": 29
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "defpackage.jw2",
+        "method_name": "d",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_0115dfc215551a364d1db8f54e483c08cd82b6e6ee53169e4069e126e05750e9",
+    "elapsedMs": 28
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "defpackage.jw2",
+        "method_name": "f",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_d7f5c759c39b70adadf3b44eaa6e01be13557d2525908ae8f9b68cfa6a9844ac",
+    "elapsedMs": 27
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "defpackage.jw2",
+        "method_name": "g",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_be6b06e3012e093f464d086374082c3eee9aece7b5734590ef39b36e438dc344",
+    "elapsedMs": 28
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "defpackage.jw2",
+        "method_name": "h",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_57e984d5fd34740df07d834c407326997f9d76f932804efaf30ac6058430711f",
+    "elapsedMs": 28
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "com.gymworkout.model.GymExerciseRound",
+        "method_name": "cloneObj",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_4cd427a05c9f961432914ea6ae4931775cbf61a10e33561b2ebe02257c9ca8f2",
+    "elapsedMs": 56
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "com.gymworkout.model.GymExerciseRound",
+        "method_name": "getHistoryRound",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_5387b0e397ae91ae331b66c45e8e408bff4fe42c0f902e20d848b070a4c6c07e",
+    "elapsedMs": 29
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "com.gymworkout.model.GymExerciseRound",
+        "method_name": "getReps",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_9721441cf266d237a77e68b99458d6c1e4c95c760ca7139e50716d6aee909534",
+    "elapsedMs": 28
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "com.gymworkout.model.GymExerciseRound",
+        "method_name": "getWeight",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_91d7c1dede0a6ae3febdd8eed57c368ec509e57768c2787a9d71ada95d3d8789",
+    "elapsedMs": 32
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "com.gymworkout.model.GymWorkout",
+        "method_name": "cloneObj",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_0e9099169e963d33f8f51ebb95f0a0988e1d6a2a6ec9b188b245ed284246b744",
+    "elapsedMs": 34
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "com.gymworkout.model.GymWorkout",
+        "method_name": "isHistoryWorkout",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_383694fa50678ed1a75a892399fb82ccfec301616775c0ea3f63623168818671",
+    "elapsedMs": 52
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "com.gymworkout.model.GymWorkout",
+        "method_name": "isWorkoutDraft",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_d6e327ad1c3b5abc0cf6e04c1b557ece34b8c53c17f605919b6ac8571660ca0b",
+    "elapsedMs": 27
+  },
+  {
+    "request": {
+      "name": "trace_android_references",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "defpackage.jw2",
+        "method_name": "f",
+        "overload_index": 0,
+        "detail": "complete"
+      }
+    },
+    "evidenceId": "ev_23eb5027d9a3537ba3d6585dc9dfaa1dcbc92392b0af35a0c7b7a4e184b4e36d",
+    "elapsedMs": 9353
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.custom.GymTemplateEditActivity",
+        "method_name": "F",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_a79329205b2e69b8522178b6a1a15fce8264d6ddfba32eb21956459b75ee9367",
+    "elapsedMs": 1023
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.custom.GymTemplateEditActivity",
+        "method_name": "G",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_153f396c4ebb8363b550f0af121e134a5e489ff4e9d4fffb1168b1a2bce4b660",
+    "elapsedMs": 43
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.custom.GymTemplateEditActivity",
+        "method_name": "H",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_d8a771f4ed1a7b156dd62f16406954224f20151ed85c0a3785154b915b0da8a0",
+    "elapsedMs": 37
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.custom.GymTemplateEditActivity",
+        "method_name": "I",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_4393e56ff9f4eefc25de0d892f9729ae115632b10746b385c0b4033deaecae49",
+    "elapsedMs": 31
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.custom.GymTemplateEditActivity",
+        "method_name": "J",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_c2b5e0f1b104dede93e2f785ef4b3bcca5a979709a70c44d63d8cf593305101e",
+    "elapsedMs": 29
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.custom.GymTemplateEditActivity",
+        "method_name": "onBackPressed",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_c64604b663a84d4c7c0f9d780f128bbfaf8aca4dbc34facf7ee5ec2aec296934",
+    "elapsedMs": 28
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.custom.GymTemplateEditActivity",
+        "method_name": "onPause",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_505c090caea81da2e2c75e1e8f761d80648f0749d1cef8e42995d75e826f031d",
+    "elapsedMs": 30
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.custom.GymTemplateEditActivity",
+        "method_name": "onResume",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_b5ed3f1b9e051b32d99168e4485905c67115015d12e551a9801d70590c3a0f9f",
+    "elapsedMs": 28
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymExerciseActivity",
+        "method_name": "H",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_c428f41e4f91a498abf8ed05bf9f67a2b678bae657fc589a319cc9902841aafe",
+    "elapsedMs": 563
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymExerciseActivity",
+        "method_name": "I",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_f4471584cc13417e3149473abf535cc0e7518890f9fb05781e71d258d287a7c3",
+    "elapsedMs": 34
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymExerciseActivity",
+        "method_name": "J",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_f938e47b895656d0b2d7435a8779d5f1606607beb5a3c66045baa95d1f6a1db6",
+    "elapsedMs": 38
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymExerciseActivity",
+        "method_name": "K",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_5f66a61a397c6a80f3c13bf8287b4dabb0de0309b6c2130dce30b9a1b47f4dab",
+    "elapsedMs": 36
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymExerciseActivity",
+        "method_name": "L",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_4f9348772e8a49c71778ada154aac2b9274749a4665938a5190ab8e7428b0a68",
+    "elapsedMs": 27
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymExerciseActivity",
+        "method_name": "M",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_62ecaf6ce4afcf902a55e7f80eb7882a11c11b1854ae0f8109ad5a9e9a5b2e2f",
+    "elapsedMs": 27
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymExerciseActivity",
+        "method_name": "N",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_001967306868e556c0668839a31099dd0a64807c646320bfcb0ce15f64049644",
+    "elapsedMs": 27
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymExerciseActivity",
+        "method_name": "O",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_74bb2a83e47d1e4990a56576d4e895c698cc07699f641bc3f42955ea3595b04b",
+    "elapsedMs": 40
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymExerciseActivity",
+        "method_name": "P",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_3e9c38bc9ef6804349e1c6f8947e21fe6a7d4527adf98c8fd13d06e8be2b5533",
+    "elapsedMs": 58
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymExerciseActivity",
+        "method_name": "Q",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_326a45d5cde81e4645611fb5bef5db5ac8267d3e9ddc0364fd0dc860bfa69db1",
+    "elapsedMs": 43
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymExerciseActivity",
+        "method_name": "onBackPressed",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_36c6fb723f506dd8d8cf8e4e8c27bcf154c0f40a8cb3705f2f949e7b1819ed0c",
+    "elapsedMs": 27
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymExerciseActivity",
+        "method_name": "onPause",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_3ba2b3e1011ccc5285b731375c654acf25bbf5cbd459659875cb3c2b7323d288",
+    "elapsedMs": 25
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymExerciseActivity",
+        "method_name": "onRestoreInstanceState",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_26de0a59e0bb1eab98640a721acb16e54f9521cbf9fdec9caa7091e07d2e4372",
+    "elapsedMs": 26
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymExerciseActivity",
+        "method_name": "onResume",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_0f8828521d8069b57e812a37d6d89cee9f27cb4fa277d45a739bee82ffc28991",
+    "elapsedMs": 30
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymExerciseActivity",
+        "method_name": "onSaveInstanceState",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_b0cf9e259074550bc28c80b5c889361f5d3b372fcd2045ae804df21417e8b86d",
+    "elapsedMs": 27
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.history.HistoryDetailActivity",
+        "method_name": "D",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_6cc9f6a8f4260206a37cc76f1c5ff135b61c315c5576f25e34045ecac93495b4",
+    "elapsedMs": 91
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.history.HistoryDetailActivity",
+        "method_name": "H",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_3584e4153dc746185fcc395e3c37e984609c176531aa8febcaac25097cfc6088",
+    "elapsedMs": 25
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.history.HistoryDetailActivity",
+        "method_name": "I",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_e7edfa0211756dbccd8aa6b86c1d091903f82a21255cf4f5c0a9de565e1b3e26",
+    "elapsedMs": 28
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.history.HistoryDetailActivity",
+        "method_name": "J",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_b9ef25c2d4b9270c798ab96cb7a41cb9a070c59aa1e810dab723e0ddbcd1f3b5",
+    "elapsedMs": 26
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.history.HistoryDetailActivity",
+        "method_name": "onBackPressed",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_99ea8caad506e869aea4ead87282a4b2b21729b52838a8527b4e7044e13c9120",
+    "elapsedMs": 30
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymPauseActivity",
+        "method_name": "D",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_6949f49d070facdd3f7b6ea652ca24c0bfd3cb6c0cb8bd76b975e3206e086a1d",
+    "elapsedMs": 93
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymPauseActivity",
+        "method_name": "E",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_44016bf956ee9af300d0cb3748c86e99046524aeae200f64da45d800ea647fc1",
+    "elapsedMs": 28
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymPauseActivity",
+        "method_name": "F",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_ace592e44609eed45e255c012e6a6a53408b666e78c3342ede9d51e6dbe86b80",
+    "elapsedMs": 29
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymPauseActivity",
+        "method_name": "G",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_23a92b5edcd83ecd3ce03309274485d95ce8e771267367b07c42770862c80669",
+    "elapsedMs": 25
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymPauseActivity",
+        "method_name": "H",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_056c5f78e36da71313838113664cda7fba3152a37f5382e824f4d36490b1067e",
+    "elapsedMs": 29
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymPauseActivity",
+        "method_name": "I",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_718dd40a8be31244087fb7caac8fceb3860cc90b440c575b95b0e1dc9dd67f98",
+    "elapsedMs": 26
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymPauseActivity",
+        "method_name": "finish",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_8e0357b3709a25ea37acaaea6ba2b094253aa9fa94af54ff84cdbd2b853d4a45",
+    "elapsedMs": 27
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymPauseActivity",
+        "method_name": "onBackPressed",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_f59557fef07dadcb361081df79f5b3379e7fc9fb1030585a0ef228d6be828b8c",
+    "elapsedMs": 26
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymPauseActivity",
+        "method_name": "onResume",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_a673f96e716e5922a47f23a9ea64d06b7a1b23d20645c270e23b8358f9a28abf",
+    "elapsedMs": 29
+  },
+  {
+    "request": {
+      "name": "inspect_android_class",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "defpackage.b01",
+        "detail": "summary",
+        "view": {
+          "kind": "android-class",
+          "facet": "methods",
+          "limit": 200
+        }
+      }
+    },
+    "evidenceId": "ev_2420baac3985e1c96aebbf2cc575fc4ca0ce4949bf5a83d47645c757cde8ea4b",
+    "elapsedMs": 7154
+  },
+  {
+    "request": {
+      "name": "inspect_android_class",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "defpackage.by2",
+        "detail": "summary",
+        "view": {
+          "kind": "android-class",
+          "facet": "methods",
+          "limit": 200
+        }
+      }
+    },
+    "evidenceId": "ev_f4432e92b47ec4de35c244b1f34e62cc9b2a06a3f9ddd13b1ff27e8efb23293e",
+    "elapsedMs": 70
+  },
+  {
+    "request": {
+      "name": "inspect_android_class",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "defpackage.ju2",
+        "detail": "summary",
+        "view": {
+          "kind": "android-class",
+          "facet": "methods",
+          "limit": 200
+        }
+      }
+    },
+    "evidenceId": "ev_708ac0ad580f2ba312d4ecdad37b5aa2ec7fa8094cf700eb5cbe6529dcabef2e",
+    "elapsedMs": 103
+  },
+  {
+    "request": {
+      "name": "inspect_android_class",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "defpackage.pc4",
+        "detail": "summary",
+        "view": {
+          "kind": "android-class",
+          "facet": "methods",
+          "limit": 200
+        }
+      }
+    },
+    "evidenceId": "ev_e836e0cb3ae5adffe2954d95df5cac58e145011d97fa94fa56a8065e1e96fd1f",
+    "elapsedMs": 57
+  },
+  {
+    "request": {
+      "name": "inspect_android_class",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "defpackage.v5",
+        "detail": "summary",
+        "view": {
+          "kind": "android-class",
+          "facet": "methods",
+          "limit": 200
+        }
+      }
+    },
+    "evidenceId": "ev_1b4f1a19f7492005ae736c14b94b0d3ca99e020d4640157646b9d618c6c05b65",
+    "elapsedMs": 44
+  },
+  {
+    "request": {
+      "name": "inspect_android_class",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "defpackage.jj",
+        "detail": "summary",
+        "view": {
+          "kind": "android-class",
+          "facet": "methods",
+          "limit": 200
+        }
+      }
+    },
+    "evidenceId": "ev_cc24b9957685526e11adcfd5ff9ec2fab66890e42fb81f0ecaaad185e574e1be",
+    "elapsedMs": 38
+  },
+  {
+    "request": {
+      "name": "search_android_classes",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "query": "GymExerciseVm",
+        "limit": 10
+      }
+    },
+    "evidenceId": "ev_23b0e6eba6f8b3895114895e559aaa67418b1a611624229c865644e5119c923e",
+    "elapsedMs": 88
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "defpackage.pc4",
+        "method_name": "invokeSuspend",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_5f8ef2c9c37d78657ff8de51e09bfaf9ab89d722476f649e2fcf61312a62429c",
+    "elapsedMs": 6169
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "defpackage.b01",
+        "method_name": "invokeSuspend",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_2034be8826d0bb1213f05b317eb7c17a6bc9193a811a2348cd22c4846cca89e7",
+    "elapsedMs": 361
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "defpackage.by2",
+        "method_name": "invokeSuspend",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_b691501779f0b39471962187ea839f01dc553a63fb89f3c7b74dc7cef6403138",
+    "elapsedMs": 122
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "defpackage.ju2",
+        "method_name": "invokeSuspend",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_71e99bff84436c938b658e7a0e62406cdb67d51f5a25e35d44b98bb8030e9326",
+    "elapsedMs": 163
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "defpackage.v5",
+        "method_name": "invokeSuspend",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_f4495221ee5d8b8ffe9c61fa3fcbdcaae9aebe1476abf36fc39c79ea21a39fbb",
+    "elapsedMs": 472
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "defpackage.jj",
+        "method_name": "a",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_355091df5497c9a28c65138eaa704a6e0e7a6ccd123b9cb8e1a5d77252f64374",
+    "elapsedMs": 155
+  },
+  {
+    "request": {
+      "name": "inspect_android_class",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymExerciseVm",
+        "detail": "summary",
+        "view": {
+          "kind": "android-class",
+          "facet": "methods",
+          "limit": 250
+        }
+      }
+    },
+    "evidenceId": "ev_15b54400449912f3a9edd9203b6ec837fc1832b213ba7e90c21b64915ece0696",
+    "elapsedMs": 32
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymExerciseVm",
+        "method_name": "B",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_2a10544b09a72725237e19e536102089f4efb82e5333df316407a67586739ff8",
+    "elapsedMs": 7736
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymExerciseVm",
+        "method_name": "C",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_e4ffc9a274151e1d806ae8527baf8024b0d50a5f76482be0f1188eb26d5253a3",
+    "elapsedMs": 32
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymExerciseVm",
+        "method_name": "D",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_5b881994092e51ab63b7027425cde962220ddc224937c8e0b44b1d8693ec86bc",
+    "elapsedMs": 30
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymExerciseVm",
+        "method_name": "E",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_685fd4fb3248d56181f914624885c52622e03b40135f4eb371e2f4228e44ba3f",
+    "elapsedMs": 33
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymExerciseVm",
+        "method_name": "F",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_eddfd023709aa696324c0ec9b017160938c77cd9689df1013f0174e3d6092169",
+    "elapsedMs": 29
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymExerciseVm",
+        "method_name": "j",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_4502562afa5f97649dd85bbd26d24c9d3071a889c74875f1c34a61b82e9e8a6d",
+    "elapsedMs": 30
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymExerciseVm",
+        "method_name": "k",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_5b50d72d737df969f706cb0414dcdb81baa8db7c1aeb578d8f3d5bb12474721c",
+    "elapsedMs": 27
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymExerciseVm",
+        "method_name": "n",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_f9b2fa5cdd8acb639ed67785a64807c5e7b996f3ed2aa25d3ecb3064cf037030",
+    "elapsedMs": 27
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymExerciseVm",
+        "method_name": "r",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_20d518ff5930310664b414ec30a1f12be81c5333caf5742420d04d43aff40152",
+    "elapsedMs": 29
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymExerciseVm",
+        "method_name": "s",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_707214bb60bc3f3035e92ed29cf857932b6b281e02c3735c2735e173b35a2c85",
+    "elapsedMs": 27
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymExerciseVm",
+        "method_name": "u",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_1a0aa21dbe191b5d3f03e25b417b45513e2fac0ff3d84655a857c7a8b3f5bed0",
+    "elapsedMs": 32
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymExerciseVm",
+        "method_name": "v",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_b7dfad17e251017037b6309afd4b62ceb45b5c8dca185a6bc4037c9546ed384b",
+    "elapsedMs": 27
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymExerciseVm",
+        "method_name": "w",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_c34302e0d35ea2c1d939d76937796c5111b2a25b4c8a89716ea6dc7e2aabed38",
+    "elapsedMs": 28
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymExerciseVm",
+        "method_name": "x",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_ef9654d89e3c078f61c50f59de399c0f71ea067d88de9da21873890f27b17c56",
+    "elapsedMs": 27
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymExerciseVm",
+        "method_name": "y",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_1f586f4a58c043cbd2f376bac961d95cf9d0bea316678bf901ca2eb93fa6610f",
+    "elapsedMs": 48
+  },
+  {
+    "request": {
+      "name": "inspect_android_method",
+      "arguments": {
+        "path": "/Users/harshal/ATDS/Gym Workout Tracker/reference/Gym_Workout-1.6.5.apk",
+        "class_name": "gymworkout.gym.gymlog.gymtrainer.feature.logger.GymExerciseVm",
+        "method_name": "z",
+        "overload_index": 0,
+        "detail": "summary"
+      }
+    },
+    "evidenceId": "ev_051d19dbac7084d6e8961a7cab1a178d5e5343a550ceaa50cbd53f6ba9c1b3db",
+    "elapsedMs": 29
+  }
+]

@@ -2,9 +2,9 @@
 
 ## Status
 
-The handoff folder and portable REA client exist. A pinned REA installation has already made successful MCP calls against the APK. The factual catalog contains 510 exercises. The application and Firebase resources are not implemented.
+M0 tooling and M2 local workout flow are implemented. M1 has explicit contracts and expanded static evidence; device-only questions remain open in research/core-contracts.md. No production Firebase resources or deployment were created. See docs/validation.md for executed checks.
 
-## M0: establish the destination environment
+## M0: complete locally — establish the destination environment
 
 - Confirm the APK checksum and catalog ID uniqueness.
 - Load the requested skills from the pinned sources.
@@ -15,13 +15,13 @@ The handoff folder and portable REA client exist. A pinned REA installation has 
 
 Exit: local app and emulators run; the REA connection works; input hashes match.
 
-## M1: trace routine and session behavior
+## M1: contracts specified; runtime gaps open — trace routine and session behavior
 
 Trace routine creation, duplication, exercise ordering, set targets, rest settings, and saving. Inspect session start, previous-set values, completion, pause/resume, finish/discard, history persistence, and routine snapshots. Inspect relevant assets and configuration alongside code. Link method and caller evidence to every implementation decision.
 
 Exit: routine/session field contracts, user flows, and recovery cases are specified. Unknowns are explicit; selected runtime observations are requested only when necessary.
 
-## M2: build a complete workout loop
+## M2: implemented locally — build a complete workout loop
 
 Build Google-login integration, the catalog, an editable routine, a real session logger, the timer, session recovery, and history. Use Firestore UID-scoped paths and owner rules from the beginning. Build usable mobile inputs, not a dashboard full of placeholder totals.
 

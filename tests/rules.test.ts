@@ -45,6 +45,7 @@ const session = {
   pausedMs: 0,
   restEndsAt: null,
   deviceId: "device-a",
+  writerVersion: 0,
 };
 const loggedSet = {
   id: "e_0",
@@ -54,6 +55,7 @@ const loggedSet = {
   reps: 10,
   completed: true,
   deviceId: "device-a",
+  writerVersion: 0,
 };
 beforeAll(async () => {
   environment = await initializeTestEnvironment({
@@ -206,10 +208,35 @@ describe("private workout rules", () => {
     const db = owner(),
       ref = doc(db, "users/alice/sessions/s");
     await setDoc(ref, session);
-    await assertSucceeds(updateDoc(ref, { deviceId: "device-b" }));
-    await assertFails(updateDoc(ref, { deviceId: "device-a", pausedAt: 2000 }));
     await assertSucceeds(
-      updateDoc(ref, { deviceId: "device-b", pausedAt: 2000 }),
+      updateDoc(ref, { deviceId: "device-b", writerVersion: 1 }),
+    );
+    await assertFails(
+      updateDoc(ref, {
+        deviceId: "device-a",
+        writerVersion: 0,
+        pausedAt: 2000,
+      }),
+    );
+    await assertSucceeds(
+      updateDoc(ref, {
+        deviceId: "device-b",
+        writerVersion: 1,
+        pausedAt: 2000,
+      }),
+    );
+  });
+  it("does not interpret a stale no-op control as a deliberate takeover", async () => {
+    const db = owner(),
+      ref = doc(db, "users/alice/sessions/s");
+    await setDoc(ref, session);
+    await updateDoc(ref, { deviceId: "device-b", writerVersion: 1 });
+    await assertFails(
+      updateDoc(ref, {
+        deviceId: "device-a",
+        writerVersion: 0,
+        restEndsAt: null,
+      }),
     );
   });
 });

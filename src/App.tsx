@@ -8,6 +8,7 @@ import { Routines } from "./features/routines/Routines";
 import { RoutineEditor } from "./features/routines/RoutineEditor";
 import { Workout } from "./features/session/Workout";
 import { History } from "./features/history/History";
+import { RecoveryPanel } from "./components/RecoveryPanel";
 import styles from "./App.module.css";
 export function App() {
   const [user, setUser] = useState<User | null | undefined>(undefined),
@@ -96,27 +97,34 @@ export function App() {
                 {error}
               </p>
             )}
-            <Routes>
-              <Route path="/" element={<Routines uid={user.uid} />} />
-              <Route
-                path="/routines/new"
-                element={<RoutineEditor uid={user.uid} />}
-              />
-              <Route
-                path="/routines/:id/edit"
-                element={<RoutineEditor uid={user.uid} />}
-              />
-              <Route path="/session/:id" element={<Workout uid={user.uid} />} />
-              <Route path="/history" element={<History uid={user.uid} />} />
-              <Route
-                path="*"
-                element={
-                  <p>
-                    Page not found. Choose Routines to return to your workouts.
-                  </p>
-                }
-              />
-            </Routes>
+            <RecoveryPanel uid={user.uid} />
+            <fieldset disabled={signingOut} className="workoutFields">
+              <Routes>
+                <Route path="/" element={<Routines uid={user.uid} />} />
+                <Route
+                  path="/routines/new"
+                  element={<RoutineEditor uid={user.uid} />}
+                />
+                <Route
+                  path="/routines/:id/edit"
+                  element={<RoutineEditor uid={user.uid} />}
+                />
+                <Route
+                  path="/session/:id"
+                  element={<Workout uid={user.uid} />}
+                />
+                <Route path="/history" element={<History uid={user.uid} />} />
+                <Route
+                  path="*"
+                  element={
+                    <p>
+                      Page not found. Choose Routines to return to your
+                      workouts.
+                    </p>
+                  }
+                />
+              </Routes>
+            </fieldset>
           </main>
         </div>
       </div>

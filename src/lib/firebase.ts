@@ -12,6 +12,13 @@ import {
   type Firestore,
 } from "firebase/firestore";
 
+import {
+  blockWrites,
+  clearRecovery,
+  reconcileRecovery,
+  recoveryValues,
+} from "./recovery";
+
 export const emulatorMode = import.meta.env.VITE_USE_EMULATORS !== "false";
 const config = emulatorMode
   ? {
@@ -52,36 +59,52 @@ export function getDatabase(): Firestore {
   return database;
 }
 export async function signOutAndClear(): Promise<void> {
-  if (!navigator.onLine)
-    throw new Error(
-      "Reconnect before signing out so queued workout changes can be saved.",
-    );
-  if (database) {
-    let timeout: ReturnType<typeof setTimeout> | undefined;
-    try {
-      await Promise.race([
-        waitForPendingWrites(database),
-        new Promise<never>((_, reject) => {
-          timeout = setTimeout(
-            () =>
-              reject(
-                new Error(
-                  "Changes are still waiting for the cloud. Reconnect and try signing out again.",
+  blockWrites(true);
+  try {
+    if (!navigator.onLine)
+      throw new Error(
+        "Reconnect before signing out so queued workout changes can be saved.",
+      );
+    const uid = auth.currentUser?.uid;
+    if (database) {
+      let timeout: ReturnType<typeof setTimeout> | undefined;
+      try {
+        await Promise.race([
+          (async () => {
+            await waitForPendingWrites(database!);
+            if (uid) await reconcileRecovery(uid);
+            if (uid && recoveryValues(uid).length)
+              throw new Error(
+                "Review unsaved changes before signing out. Their submitted values are available below.",
+              );
+          })(),
+          new Promise<never>((_, reject) => {
+            timeout = setTimeout(
+              () =>
+                reject(
+                  new Error(
+                    "Changes are still waiting for the cloud. Reconnect and try signing out again.",
+                  ),
                 ),
-              ),
-            8000,
-          );
-        }),
-      ]);
-    } finally {
-      clearTimeout(timeout);
+              8000,
+            );
+          }),
+        ]);
+      } finally {
+        clearTimeout(timeout);
+      }
+      await terminate(database);
+      await clearIndexedDbPersistence(database);
     }
-    await terminate(database);
-    await clearIndexedDbPersistence(database);
+    if (uid) clearRecovery(uid);
+    await signOut(auth);
+    location.assign("/");
+  } catch (error) {
+    blockWrites(false);
+    throw error;
   }
-  await signOut(auth);
-  location.assign("/");
 }
+
 export const deviceId =
   sessionStorage.getItem("gym.device") ?? crypto.randomUUID();
 sessionStorage.setItem("gym.device", deviceId);

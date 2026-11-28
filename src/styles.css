@@ -699,3 +699,27 @@ small {
     scroll-behavior: auto !important;
   }
 }
+
+.workoutFields {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.recovery {
+  background: #fff0dc;
+  padding: 20px;
+  border-radius: 12px;
+  margin: 16px 0 28px;
+}
+.recovery pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 240px;
+  overflow: auto;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.recovery .actions {
+  flex-wrap: wrap;
+}

@@ -27,6 +27,7 @@ export interface Session {
   pausedMs: number;
   restEndsAt: number | null;
   deviceId: string;
+  writerVersion: number;
 }
 export interface LoggedSet {
   id: string;
@@ -36,6 +37,7 @@ export interface LoggedSet {
   reps: number;
   completed: boolean;
   deviceId: string;
+  writerVersion: number;
 }
 export interface Exercise {
   id: string;
@@ -96,6 +98,7 @@ export function startSession(
       pausedMs: 0,
       restEndsAt: null,
       deviceId,
+      writerVersion: 0,
     },
     exercises: structuredClone(exercises),
   };

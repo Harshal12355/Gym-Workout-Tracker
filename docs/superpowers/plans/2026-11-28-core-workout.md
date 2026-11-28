@@ -20,29 +20,29 @@ Offline completion before set acknowledgments; editing a routine after session s
 
 ### Task 1: Environment and behavior contracts
 
-- [ ] Verify catalog uniqueness and APK hash; restore pinned REA with its engine; discover schemas, import evidence, inspect routine/session/history method inventories and bodies.
-- [ ] Record precise static facts, evidence IDs, runtime gaps and independent design decisions in research/core-contracts.md.
-- [ ] Configure strict build, checks, emulator commands, and test runners.
+- [x] Verify catalog uniqueness and APK hash; restore pinned REA with its engine; discover schemas, import evidence, inspect routine/session/history method inventories and bodies.
+- [x] Record precise static facts, evidence IDs, runtime gaps and independent design decisions in research/core-contracts.md.
+- [x] Configure strict build, checks, emulator commands, and test runners.
 
 ### Task 2: Domain and ownership
 
 Files: src/domain/workout.ts, tests/workout.test.ts, firestore.rules, tests/rules.test.ts.
 Interfaces: RoutineExercise targets; Session snapshots and timing; LoggedSet canonical kilograms; UID-scoped validated records.
 
-- [ ] Write domain tests for snapshots, bounds, canonical units and paused/rest timer recovery; run RED; implement; run GREEN.
-- [ ] Write emulator tests for owner CRUD, denied cross-user/anonymous operations, schema corruption and terminal session states; run RED against deny-all; implement rules; run GREEN.
+- [x] Write domain tests for snapshots, bounds, canonical units and paused/rest timer recovery; run RED; implement; run GREEN.
+- [x] Write emulator tests for owner CRUD, denied cross-user/anonymous operations, schema corruption and terminal session states; run RED against deny-all; implement rules; run GREEN.
 
 ### Task 3: Working mobile flow
 
 Files: src/lib/firebase.ts; feature-owned API/UI modules; src/App.tsx; CSS Modules; tests/workout.spec.ts.
 Interfaces: routine/session APIs use domain types and Firestore listeners including metadata. All asynchronous write failures remain visible.
 
-- [ ] Write Playwright tests for authentication, catalog/routine creation/editing, stable set logging, refresh/resume, pause/rest timing, finish/history and snapshot isolation.
-- [ ] Run RED then implement route-based screens, auth, trusted-device selection, direct Firestore persistence and honest sync states. Run GREEN.
-- [ ] Test offline reload/reconnect, empty and invalid inputs, and account switching; fix failures.
+- [x] Write Playwright tests for authentication, catalog/routine creation/editing, stable set logging, refresh/resume, pause/rest timing, finish/history and snapshot isolation.
+- [x] Run RED then implement route-based screens, auth, trusted-device selection, direct Firestore persistence and honest sync states. Run GREEN.
+- [x] Test offline reload/reconnect, empty and invalid inputs, and account switching; fix failures.
 
 ### Task 4: Verification and review
 
-- [ ] Run typecheck, lint, format check, unit tests, real emulator rules tests, Playwright, production build and mobile/desktop visual inspection.
-- [ ] Fresh-context correctness/security review; fix findings and rerun affected checks.
-- [ ] Update feature ledger, roadmap, setup instructions and exact limits. Preserve evidence and review output.
+- [x] Run typecheck, lint, format check, unit tests, real emulator rules tests, Playwright, production build and mobile/desktop visual inspection.
+- [x] Fresh-context correctness/security review; fix findings and rerun affected checks.
+- [x] Update feature ledger, roadmap, setup instructions and exact limits. Preserve evidence and review output.

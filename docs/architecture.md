@@ -47,6 +47,8 @@ Use SDK metadata to display pending writes and cache-derived reads. A successful
 
 Firestore uses last-write-wins for multiple updates to the same document. Batched writes can be queued offline; transactions need a network connection. Keep active-workout flows compatible with those constraints. Test retries, reconnects, account switching, and the configured cache mode on the actual Pixel.
 
+Trusted-device submission receipts in tab session storage retain intended values only to expose rejected or replaced queued writes after reload. They never replay writes, merge state, or synchronize devices; Firestore still owns the queue. Receipts are verified against server documents before sign-out and can be downloaded for manual recovery. They are ephemeral and do not replace backups.
+
 Persistent cache and the PWA shell cache are different. Verify both. A new browser cannot use data it never downloaded. Maintain versioned JSON export/restore so cloud synchronization is not the only recovery path.
 
 ## Timer behavior

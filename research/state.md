@@ -47,3 +47,10 @@ A new REA pass listed the routine-save method selector and all 121 reported meth
 The new observations are saved in `research/evidence/Routine_Session_Inventory.json` and `research/evidence/Routine_Save_Trace.json`. The method-body summary has evidence ID `ev_7b30c34a8829325b43f711db92e0025706df411b09c7236e2ae75bdb489b6ac3`; its incoming-reference view has ID `ev_da59e4c332d9530579c33c1faa199552b532577572a29189b32d0a35304f3d33`. Parent records are in the checkpoint.
 
 Portable request files can use paths relative to this project; the local client resolves the `path` argument before calling REA. Other path fields should be supplied as absolute paths.
+
+
+## Destination M0–M2 pass (2026-11-28)
+
+The Mac destination verified the APK checksum and 510 unique catalog IDs, restored the pinned REA build using Node 24.22.1 and JDK 21, discovered 274 live tools, imported eight original records, and expanded routine/caller/lifecycle/session-VM evidence. All returned IDs and accumulated evidence are preserved in `evidence/Core_Workout_Index.json` and `evidence/Core_Workout_Evidence.json`.
+
+`core-contracts.md` separates static findings, implementation choices and runtime gaps. The React app now implements the M2 loop against Auth/Firestore emulators, including cached offline recovery, frozen history and rejected-write receipts. Validation results are in `../docs/validation.md`. Device behavior and real Google OAuth remain unverified.

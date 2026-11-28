@@ -85,6 +85,7 @@ export function RoutineEditor({ uid }: { uid: string }) {
       saving.current = true;
       setBusy(true);
       setError("");
+      const savingPath = window.location.pathname;
       const pending = saveRoutine(
         uid,
         { ...routine, updatedAt: Date.now() },
@@ -93,7 +94,9 @@ export function RoutineEditor({ uid }: { uid: string }) {
       );
       // Stay here until server acknowledgment; session set logging itself remains available offline.
       void pending
-        .then(() => navigate("/"))
+        .then(() => {
+          if (window.location.pathname === savingPath) navigate("/");
+        })
         .catch((cause: Error) =>
           setError(`Could not save routine: ${cause.message}`),
         )
