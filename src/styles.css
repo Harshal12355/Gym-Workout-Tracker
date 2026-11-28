@@ -1035,3 +1035,11 @@ button.previousSet:hover:not(:disabled) {
   margin-top: 40px;
   max-width: 560px;
 }
+.updatePrompt {
+  position: fixed;
+  inset: auto 16px calc(16px + env(safe-area-inset-bottom));
+  z-index: 10;
+  margin: 0;
+  max-width: 420px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+}
