@@ -482,3 +482,78 @@ test("records page shows heaviest set, estimated one-rep max and session volume"
   await expect(stat("Best estimated 1RM")).toHaveText("66 kg");
   await expect(stat("Best session volume")).toHaveText("430 kg");
 });
+
+test("muscle frequency counts completed sets for each body part of the exercise", async ({
+  page,
+}) => {
+  await login(page, `frequency-${Date.now()}`);
+  await createRoutine(page, "Glute day");
+  await page
+    .getByRole("button", { name: "Start Glute day", exact: true })
+    .click();
+  for (const set of [1, 2]) {
+    await page.getByLabel(`Weight for set ${set}`).fill("0");
+    await page.getByLabel(`Reps for set ${set}`).fill("10");
+    await page
+      .getByRole("button", { name: `Log set ${set}`, exact: true })
+      .click();
+    await expect(
+      page.getByRole("button", { name: `Edit set ${set}`, exact: true }),
+    ).toBeVisible();
+  }
+  await page.getByRole("button", { name: "Finish workout" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Workout complete" }),
+  ).toBeVisible();
+  await page.getByRole("link", { name: "Muscles", exact: true }).click();
+  await expect(
+    page.getByRole("heading", { name: "Muscle frequency", exact: true }),
+  ).toBeVisible();
+  for (const bodyPart of ["glutes", "legs"]) {
+    await expect(
+      page
+        .getByRole("row", { name: new RegExp(`^${bodyPart}\\b`) })
+        .getByRole("cell")
+        .first(),
+    ).toHaveText("2");
+  }
+});
+
+test("rest end vibrates once and skipping rest stays silent", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const calls: unknown[] = [];
+    Object.defineProperty(window, "vibrations", { value: calls });
+    Object.defineProperty(navigator, "vibrate", {
+      value: (pattern: unknown) => calls.push(pattern) > 0,
+    });
+  });
+  await login(page, `rest-alert-${Date.now()}`);
+  await page.getByRole("link", { name: "Create routine" }).click();
+  await page.getByLabel("Routine name").fill("Short rest");
+  await page.getByLabel("Search exercises").fill("Fire Hydrant");
+  await page
+    .getByRole("button", { name: "Add Fire Hydrant", exact: true })
+    .click();
+  await page.getByLabel("Rest seconds for Fire Hydrant 1").fill("2");
+  await page.getByRole("button", { name: "Save routine", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Start Short rest", exact: true })
+    .click();
+  const vibrations = () =>
+    page.evaluate(
+      () => (window as unknown as { vibrations: unknown[] }).vibrations.length,
+    );
+  await page.getByLabel("Weight for set 1").fill("10");
+  await page.getByRole("button", { name: "Log set 1", exact: true }).click();
+  await expect(page.getByText("Ready when you are")).toBeVisible({
+    timeout: 10000,
+  });
+  await expect.poll(vibrations).toBe(1);
+  await page.getByLabel("Weight for set 2").fill("10");
+  await page.getByRole("button", { name: "Log set 2", exact: true }).click();
+  await page.getByRole("button", { name: "Skip rest" }).click();
+  await page.waitForTimeout(2500);
+  expect(await vibrations()).toBe(1);
+});

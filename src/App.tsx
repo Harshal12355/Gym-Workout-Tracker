@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { onAuthStateChanged, type User } from "firebase/auth";
 import { BrowserRouter, NavLink, Route, Routes } from "react-router-dom";
 import {
+  Activity,
   Calculator,
   Dumbbell,
   History as HistoryIcon,
@@ -15,6 +16,7 @@ import { RoutineEditor } from "./features/routines/RoutineEditor";
 import { Workout } from "./features/session/Workout";
 import { History } from "./features/history/History";
 import { Records } from "./features/records/Records";
+import { Frequency } from "./features/frequency/Frequency";
 import { Tools } from "./features/tools/Tools";
 import { RecoveryPanel } from "./components/RecoveryPanel";
 import styles from "./App.module.css";
@@ -77,6 +79,10 @@ export function App() {
               <Trophy size={19} />
               Records
             </NavLink>
+            <NavLink to="/frequency">
+              <Activity size={19} />
+              Muscles
+            </NavLink>
             <NavLink to="/tools">
               <Calculator size={19} />
               Tools
@@ -131,6 +137,10 @@ export function App() {
                 />
                 <Route path="/history" element={<History uid={user.uid} />} />
                 <Route path="/records" element={<Records uid={user.uid} />} />
+                <Route
+                  path="/frequency"
+                  element={<Frequency uid={user.uid} />}
+                />
                 <Route path="/tools" element={<Tools />} />
                 <Route
                   path="*"

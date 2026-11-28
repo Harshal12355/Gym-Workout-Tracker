@@ -9,6 +9,13 @@ import { SetRow } from "./SetRow";
 import { usePreviousSets } from "./usePreviousSets";
 import { saveSet, updateSession, takeOverSession } from "./api";
 import {
+  playRestAlert,
+  primeRestSound,
+  readRestAlertSettings,
+  saveRestAlertSettings,
+  type RestAlertSettings,
+} from "./restAlert";
+import {
   clockText,
   displayWeight,
   elapsedSeconds,
@@ -27,8 +34,10 @@ export function Workout({ uid }: { uid: string }) {
     sets = useRows<LoggedSet>(`users/${uid}/sessions/${id}/sets`);
   const [now, setNow] = useState(() => Date.now()),
     [error, setError] = useState(""),
-    [discarding, setDiscarding] = useState(false);
+    [discarding, setDiscarding] = useState(false),
+    [restAlert, setRestAlert] = useState(readRestAlertSettings);
   const session = sessions.rows.find((row) => row.id === id);
+  const rest = restSecondsRemaining(session?.restEndsAt ?? null, now);
   const catalogIds = [
     ...new Set(exercises.rows.map((exercise) => exercise.catalogId)),
   ];
@@ -42,6 +51,23 @@ export function Workout({ uid }: { uid: string }) {
       document.removeEventListener("visibilitychange", refresh);
     };
   }, []);
+  const restEndsAt = session?.restEndsAt ?? null,
+    alertable =
+      session?.status === "active" &&
+      session.pausedAt === null &&
+      session.deviceId === deviceId;
+  // Armed on the absolute deadline, so skipping, a new set, pausing or a takeover cancels it.
+  useEffect(() => {
+    if (!alertable || restEndsAt === null || restEndsAt <= Date.now()) return;
+    const timer = setTimeout(() => {
+      if (document.visibilityState === "visible") playRestAlert(restAlert);
+    }, restEndsAt - Date.now());
+    return () => clearTimeout(timer);
+  }, [alertable, restEndsAt, restAlert]);
+  function changeRestAlert(next: RestAlertSettings) {
+    setRestAlert(next);
+    saveRestAlertSettings(next);
+  }
   function write(action: () => Promise<void>) {
     try {
       setError("");
@@ -72,8 +98,8 @@ export function Workout({ uid }: { uid: string }) {
     total = exercises.rows.reduce(
       (sum, exercise) => sum + exercise.targetSets,
       0,
-    ),
-    rest = restSecondsRemaining(session.restEndsAt, now);
+    );
+  const canVibrate = "vibrate" in navigator;
   function finish(status: "completed" | "discarded") {
     if (!session || foreign) return;
     if (status === "completed" && !completed.length) {
@@ -194,6 +220,36 @@ export function Workout({ uid }: { uid: string }) {
               Skip rest
             </button>
           )}
+          <div className="restAlertToggles">
+            <label className="restAlertToggle">
+              <input
+                type="checkbox"
+                checked={canVibrate && restAlert.vibrate}
+                disabled={!canVibrate}
+                onChange={(event) =>
+                  changeRestAlert({
+                    ...restAlert,
+                    vibrate: event.target.checked,
+                  })
+                }
+              />
+              {canVibrate ? "Vibrate" : "Vibrate (not supported)"}
+            </label>
+            <label className="restAlertToggle">
+              <input
+                type="checkbox"
+                checked={restAlert.sound}
+                onChange={(event) => {
+                  if (event.target.checked) primeRestSound();
+                  changeRestAlert({
+                    ...restAlert,
+                    sound: event.target.checked,
+                  });
+                }}
+              />
+              Sound
+            </label>
+          </div>
         </div>
       )}
       {exercises.rows.map((exercise) => (
@@ -246,7 +302,8 @@ export function Workout({ uid }: { uid: string }) {
                   saved={sets.rows.find(
                     (set) => set.id === `${exercise.id}_${index}`,
                   )}
-                  onSave={(weightKg, reps) =>
+                  onSave={(weightKg, reps) => {
+                    if (restAlert.sound) primeRestSound();
                     write(() =>
                       saveSet(uid, session, exercise, {
                         id: `${exercise.id}_${index}`,
@@ -258,8 +315,8 @@ export function Workout({ uid }: { uid: string }) {
                         deviceId,
                         writerVersion: session.writerVersion,
                       }),
-                    )
-                  }
+                    );
+                  }}
                 />
               ))}
             </>
