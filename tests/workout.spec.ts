@@ -377,3 +377,50 @@ test("offline start and set reconcile together without a false recovery conflict
     page.getByRole("heading", { name: "Make every set count." }),
   ).toBeVisible();
 });
+
+test("previous set values from the last completed workout fill the inputs", async ({
+  page,
+}) => {
+  await login(page, `previous-${Date.now()}`);
+  await createRoutine(page, "Repeat day");
+  await page
+    .getByRole("button", { name: "Start Repeat day", exact: true })
+    .click();
+  await page.getByLabel("Weight for set 1").fill("20");
+  await page.getByLabel("Reps for set 1").fill("12");
+  await page.getByRole("button", { name: "Log set 1", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Edit set 1", exact: true }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Finish workout" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Workout complete" }),
+  ).toBeVisible();
+  await page.getByRole("link", { name: "Routines", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Start Repeat day", exact: true })
+    .click();
+  await expect(
+    page.getByRole("button", {
+      name: "Previous set 1: 20 × 12",
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: /^Previous set 2/ }),
+  ).toHaveCount(0);
+  await page
+    .getByRole("button", {
+      name: "Previous set 1: 20 × 12",
+      exact: true,
+    })
+    .click();
+  await expect(page.getByLabel("Weight for set 1")).toHaveValue("20");
+  await expect(page.getByLabel("Reps for set 1", { exact: true })).toHaveValue(
+    "12",
+  );
+  await page.getByRole("button", { name: "Log set 1", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Edit set 1", exact: true }),
+  ).toBeVisible();
+});

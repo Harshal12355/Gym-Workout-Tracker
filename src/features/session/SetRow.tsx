@@ -12,6 +12,7 @@ export function SetRow({
   targetReps,
   unit,
   saved,
+  previous,
   disabled,
   onSave,
 }: {
@@ -19,6 +20,7 @@ export function SetRow({
   targetReps: number;
   unit: Unit;
   saved?: LoggedSet;
+  previous?: LoggedSet;
   disabled: boolean;
   onSave: (weightKg: number, reps: number) => void;
 }) {
@@ -50,6 +52,26 @@ export function SetRow({
   return (
     <div className={done ? "setRow done" : "setRow"}>
       <span className="setNumber">{index + 1}</span>
+      {previous ? (
+        <button
+          type="button"
+          className="previousSet"
+          disabled={disabled || Boolean(done)}
+          aria-label={`Previous set ${index + 1}: ${displayWeight(previous.weightKg, unit)} × ${previous.reps}`}
+          title={`Use ${displayWeight(previous.weightKg, unit)} ${unit} × ${previous.reps} reps`}
+          onClick={() => {
+            setWeight(String(displayWeight(previous.weightKg, unit)));
+            setReps(String(previous.reps));
+            setError("");
+          }}
+        >
+          {displayWeight(previous.weightKg, unit)} × {previous.reps}
+        </button>
+      ) : (
+        <span className="previousSet empty" aria-hidden="true">
+          —
+        </span>
+      )}
       <input
         aria-label={`Weight for set ${index + 1}`}
         inputMode="decimal"

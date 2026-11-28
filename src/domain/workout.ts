@@ -134,3 +134,54 @@ export function displayWeight(weightKg: number, unit: Unit): number {
 export function clockText(seconds: number): string {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 }
+export interface PastSession {
+  session: Pick<Session, "status" | "startedAt">;
+  exercises: RoutineExercise[];
+  sets: LoggedSet[];
+}
+export function previousSessionCandidates(
+  sessions: Session[],
+  current: Session,
+  limit = 20,
+): Session[] {
+  return sessions
+    .filter(
+      (session) =>
+        session.id !== current.id &&
+        session.status === "completed" &&
+        session.startedAt < current.startedAt,
+    )
+    .sort((a, b) => b.startedAt - a.startedAt)
+    .slice(0, limit);
+}
+export function previousSetsByCatalog(
+  history: PastSession[],
+  catalogIds: string[],
+): Map<string, LoggedSet[]> {
+  const newestFirst = history
+    .filter((past) => past.session.status === "completed")
+    .sort((a, b) => b.session.startedAt - a.session.startedAt);
+  const found = new Map<string, LoggedSet[]>();
+  for (const catalogId of catalogIds) {
+    const sets = findCompletedSets(newestFirst, catalogId);
+    if (sets) found.set(catalogId, sets);
+  }
+  return found;
+}
+function findCompletedSets(
+  newestFirst: PastSession[],
+  catalogId: string,
+): LoggedSet[] | undefined {
+  for (const past of newestFirst) {
+    const exercises = past.exercises
+      .filter((exercise) => exercise.catalogId === catalogId)
+      .sort((a, b) => a.order - b.order);
+    for (const exercise of exercises) {
+      const sets = past.sets
+        .filter((set) => set.exerciseId === exercise.id && set.completed)
+        .sort((a, b) => a.index - b.index);
+      if (sets.length) return sets;
+    }
+  }
+  return undefined;
+}

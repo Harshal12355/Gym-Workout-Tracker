@@ -6,6 +6,7 @@ import { useRows } from "../../lib/data";
 import { deviceId } from "../../lib/firebase";
 import { SyncStatus } from "../../components/SyncStatus";
 import { SetRow } from "./SetRow";
+import { usePreviousSets } from "./usePreviousSets";
 import { saveSet, updateSession, takeOverSession } from "./api";
 import {
   clockText,
@@ -28,6 +29,10 @@ export function Workout({ uid }: { uid: string }) {
     [error, setError] = useState(""),
     [discarding, setDiscarding] = useState(false);
   const session = sessions.rows.find((row) => row.id === id);
+  const catalogIds = [
+    ...new Set(exercises.rows.map((exercise) => exercise.catalogId)),
+  ];
+  const previousSets = usePreviousSets(uid, session, sessions.rows, catalogIds);
   useEffect(() => {
     const interval = setInterval(() => setNow(Date.now()), 1000);
     const refresh = () => setNow(Date.now());
@@ -221,6 +226,7 @@ export function Workout({ uid }: { uid: string }) {
             <>
               <div className="setLabels">
                 <span>Set</span>
+                <span>Previous</span>
                 <span>Weight ({session.unit})</span>
                 <span>Reps</span>
                 <span>Log</span>
@@ -231,6 +237,9 @@ export function Workout({ uid }: { uid: string }) {
                   index={index}
                   targetReps={exercise.targetReps}
                   unit={session.unit}
+                  previous={previousSets
+                    .get(exercise.catalogId)
+                    ?.find((set) => set.index === index)}
                   disabled={
                     foreign || session.pausedAt !== null || sets.loading
                   }

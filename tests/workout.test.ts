@@ -7,6 +7,12 @@ import {
   displayWeight,
   validateExercise,
   validateSet,
+  previousSessionCandidates,
+  previousSetsByCatalog,
+  type LoggedSet,
+  type PastSession,
+  type RoutineExercise,
+  type Session,
 } from "../src/domain/workout";
 const exercise = {
   id: "row-1",
@@ -61,5 +67,149 @@ describe("workout contracts", () => {
     expect(() => validateSet(NaN, 10)).toThrow();
     expect(() => validateSet(10, 1.5)).toThrow();
     expect(() => validateSet(0, 10)).not.toThrow();
+  });
+});
+
+function sessionAt(
+  id: string,
+  startedAt: number,
+  status: Session["status"] = "completed",
+): Session {
+  return {
+    id,
+    routineId: "routine",
+    name: "Leg day",
+    unit: "kg",
+    status,
+    startedAt,
+    endedAt: null,
+    pausedAt: null,
+    pausedMs: 0,
+    restEndsAt: null,
+    deviceId: "device",
+    writerVersion: 0,
+  };
+}
+function exerciseIn(id: string, catalogId: string, order = 0): RoutineExercise {
+  return {
+    id,
+    catalogId,
+    name: "Fire Hydrant",
+    order,
+    targetSets: 3,
+    targetReps: 10,
+    restSeconds: 90,
+  };
+}
+function setIn(
+  exerciseId: string,
+  index: number,
+  reps: number,
+  completed = true,
+): LoggedSet {
+  return {
+    id: `${exerciseId}_${index}`,
+    exerciseId,
+    index,
+    weightKg: 20,
+    reps,
+    completed,
+    deviceId: "device",
+    writerVersion: 0,
+  };
+}
+function pastWorkout(
+  session: Session,
+  exercises: RoutineExercise[],
+  sets: LoggedSet[],
+): PastSession {
+  return { session, exercises, sets };
+}
+describe("previous set values", () => {
+  it("picks the newest completed session that has completed sets", () => {
+    const older = pastWorkout(
+      sessionAt("older", 100),
+      [exerciseIn("a", "10000")],
+      [setIn("a", 0, 8)],
+    );
+    const newer = pastWorkout(
+      sessionAt("newer", 200),
+      [exerciseIn("b", "10000")],
+      [setIn("b", 0, 12)],
+    );
+    const found = previousSetsByCatalog([older, newer], ["10000"]);
+    expect(found.get("10000")?.map((set) => set.reps)).toEqual([12]);
+  });
+  it("ignores discarded and active sessions", () => {
+    const discarded = pastWorkout(
+      sessionAt("discarded", 300, "discarded"),
+      [exerciseIn("a", "10000")],
+      [setIn("a", 0, 15)],
+    );
+    const active = pastWorkout(
+      sessionAt("active", 400, "active"),
+      [exerciseIn("b", "10000")],
+      [setIn("b", 0, 14)],
+    );
+    const completed = pastWorkout(
+      sessionAt("completed", 100),
+      [exerciseIn("c", "10000")],
+      [setIn("c", 0, 9)],
+    );
+    const found = previousSetsByCatalog(
+      [discarded, active, completed],
+      ["10000"],
+    );
+    expect(found.get("10000")?.map((set) => set.reps)).toEqual([9]);
+  });
+  it("skips an exercise whose sets were never completed and uses an older session", () => {
+    const newerUnfinished = pastWorkout(
+      sessionAt("newer", 200),
+      [exerciseIn("a", "10000")],
+      [setIn("a", 0, 12, false)],
+    );
+    const older = pastWorkout(
+      sessionAt("older", 100),
+      [exerciseIn("b", "10000")],
+      [setIn("b", 0, 8)],
+    );
+    const found = previousSetsByCatalog([newerUnfinished, older], ["10000"]);
+    expect(found.get("10000")?.map((set) => set.reps)).toEqual([8]);
+  });
+  it("matches by catalog id across different session exercise ids", () => {
+    const past = pastWorkout(
+      sessionAt("past", 100),
+      [exerciseIn("row-from-old-routine", "10000")],
+      [setIn("row-from-old-routine", 0, 11)],
+    );
+    const found = previousSetsByCatalog([past], ["10000", "20000"]);
+    expect(found.has("10000")).toBe(true);
+    expect(found.has("20000")).toBe(false);
+  });
+  it("returns the completed sets sorted by index", () => {
+    const past = pastWorkout(
+      sessionAt("past", 100),
+      [exerciseIn("a", "10000")],
+      [setIn("a", 2, 3), setIn("a", 0, 1), setIn("a", 1, 2)],
+    );
+    const sets = previousSetsByCatalog([past], ["10000"]).get("10000");
+    expect(sets?.map((set) => set.index)).toEqual([0, 1, 2]);
+  });
+  it("lists only completed sessions before the current one, newest first, up to the limit", () => {
+    const current = sessionAt("current", 500);
+    const sessions = [
+      sessionAt("older", 100),
+      sessionAt("current", 500),
+      sessionAt("later", 600),
+      sessionAt("discarded", 200, "discarded"),
+      sessionAt("newer", 400),
+      sessionAt("active", 300, "active"),
+    ];
+    expect(
+      previousSessionCandidates(sessions, current).map((row) => row.id),
+    ).toEqual(["newer", "older"]);
+    expect(
+      previousSessionCandidates(sessions, current, 1).map((row) => row.id),
+    ).toEqual(["newer"]);
   });
 });

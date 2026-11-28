@@ -447,9 +447,36 @@ small {
 .setLabels,
 .setRow {
   display: grid;
-  grid-template-columns: 32px 1fr 1fr 48px;
+  grid-template-columns:
+    32px minmax(0, 0.9fr) minmax(0, 1fr) minmax(0, 1fr)
+    48px;
   gap: 12px;
   align-items: center;
+}
+.previousSet {
+  text-align: center;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  min-height: 44px;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  padding: 0 2px;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+button.previousSet:hover:not(:disabled) {
+  background: var(--accent-light);
+  color: var(--accent);
+}
+.previousSet.empty {
+  text-decoration: none;
+  display: grid;
+  place-items: center;
 }
 .setLabels {
   padding: 18px 0 8px;
@@ -671,8 +698,10 @@ small {
   }
   .setLabels,
   .setRow {
-    gap: 10px;
-    grid-template-columns: 28px minmax(0, 1fr) minmax(0, 1fr) 48px;
+    gap: 8px;
+    grid-template-columns:
+      28px minmax(0, 0.9fr) minmax(0, 1fr) minmax(0, 1fr)
+      48px;
   }
   .restTimer {
     padding: 16px;
