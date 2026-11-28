@@ -29,6 +29,37 @@ export function personalRecords(history: PastSession[]): ExerciseRecord[] {
   );
 }
 
+export interface ProgressPoint {
+  startedAt: number;
+  bestOneRepMaxKg: number;
+}
+
+export function oneRepMaxHistory(
+  history: PastSession[],
+  catalogId: string,
+): ProgressPoint[] {
+  const points: ProgressPoint[] = [];
+  for (const past of history) {
+    if (past.session.status !== "completed") continue;
+    const exerciseIds = new Set(
+      past.exercises
+        .filter((exercise) => exercise.catalogId === catalogId)
+        .map((exercise) => exercise.id),
+    );
+    const sets = past.sets.filter(
+      (set) => set.completed && exerciseIds.has(set.exerciseId),
+    );
+    if (!sets.length) continue;
+    points.push({
+      startedAt: past.session.startedAt,
+      bestOneRepMaxKg: Math.max(
+        ...sets.map((set) => estimateOneRepMax(set.weightKg, set.reps)),
+      ),
+    });
+  }
+  return points.sort((a, b) => a.startedAt - b.startedAt);
+}
+
 function sessionRecords(past: PastSession): ExerciseRecord[] {
   const groups = new Map<string, { name: string; sets: LoggedSet[] }>();
   for (const exercise of [...past.exercises].sort(

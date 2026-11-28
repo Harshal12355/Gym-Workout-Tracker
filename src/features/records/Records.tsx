@@ -4,7 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { useRows } from "../../lib/data";
 import { SyncStatus } from "../../components/SyncStatus";
 import { loadPastSessions } from "../history/pastSessions";
-import { personalRecords } from "../../domain/records";
+import { oneRepMaxHistory, personalRecords } from "../../domain/records";
 import {
   displayWeight,
   toUnit,
@@ -12,6 +12,7 @@ import {
   type Session,
   type Unit,
 } from "../../domain/workout";
+import { ProgressChart } from "./ProgressChart";
 
 interface Loaded {
   key: string;
@@ -57,7 +58,8 @@ export function Records({ uid }: { uid: string }) {
 
   const current = loaded?.key === key ? loaded : undefined;
   const loading = sessions.loading || !current;
-  const records = current ? personalRecords(current.history) : [];
+  const history = current?.history ?? [];
+  const records = personalRecords(history);
 
   return (
     <>
@@ -122,6 +124,11 @@ export function Records({ uid }: { uid: string }) {
                 </dd>
               </div>
             </dl>
+            <ProgressChart
+              points={oneRepMaxHistory(history, record.catalogId)}
+              unit={unit}
+              name={record.name}
+            />
           </article>
         ))}
       </div>

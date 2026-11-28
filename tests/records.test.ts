@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { personalRecords } from "../src/domain/records";
+import { oneRepMaxHistory, personalRecords } from "../src/domain/records";
 import type {
   LoggedSet,
   PastSession,
@@ -215,5 +215,113 @@ describe("personal records", () => {
       bestOneRepMaxKg: 0,
       bestSessionVolumeKg: 0,
     });
+  });
+});
+
+describe("one-rep max history", () => {
+  it("orders one point per session by start time", () => {
+    const points = oneRepMaxHistory(
+      [
+        workout(
+          sessionAt(300),
+          [exerciseIn("c", "10000")],
+          [setIn("c", 0, 70, 5)],
+        ),
+        workout(
+          sessionAt(100),
+          [exerciseIn("a", "10000")],
+          [setIn("a", 0, 50, 5)],
+        ),
+      ],
+      "10000",
+    );
+    expect(points.map((point) => point.startedAt)).toEqual([100, 300]);
+    expect(points[0].bestOneRepMaxKg).toBeCloseTo(58.333, 3);
+    expect(points[1].bestOneRepMaxKg).toBeCloseTo(81.667, 3);
+  });
+
+  it("keeps the best estimated one-rep max among a session's sets", () => {
+    const [point] = oneRepMaxHistory(
+      [
+        workout(
+          sessionAt(100),
+          [exerciseIn("a", "10000")],
+          [setIn("a", 0, 50, 5), setIn("a", 1, 60, 3), setIn("a", 2, 40, 10)],
+        ),
+      ],
+      "10000",
+    );
+    expect(point.bestOneRepMaxKg).toBeCloseTo(66, 6);
+  });
+
+  it("ignores discarded sessions and uncompleted sets", () => {
+    const points = oneRepMaxHistory(
+      [
+        workout(
+          sessionAt(100, "discarded"),
+          [exerciseIn("a", "10000")],
+          [setIn("a", 0, 200, 1)],
+        ),
+        workout(
+          sessionAt(200),
+          [exerciseIn("b", "10000")],
+          [setIn("b", 0, 150, 1, false)],
+        ),
+        workout(
+          sessionAt(300),
+          [exerciseIn("c", "10000")],
+          [setIn("c", 0, 50, 5)],
+        ),
+      ],
+      "10000",
+    );
+    expect(points).toEqual([
+      { startedAt: 300, bestOneRepMaxKg: 50 * (1 + 5 / 30) },
+    ]);
+  });
+
+  it("merges duplicate rows for one exercise in a session and skips other exercises", () => {
+    const [point] = oneRepMaxHistory(
+      [
+        workout(
+          sessionAt(100),
+          [
+            exerciseIn("b", "10000", "Fire Hydrant", 0),
+            exerciseIn("c", "10000", "Fire Hydrant", 1),
+            exerciseIn("d", "20000", "Glute Bridge", 2),
+          ],
+          [setIn("b", 0, 50, 5), setIn("c", 0, 60, 3), setIn("d", 0, 500, 1)],
+        ),
+      ],
+      "10000",
+    );
+    expect(point.bestOneRepMaxKg).toBeCloseTo(66, 6);
+    expect(
+      oneRepMaxHistory(
+        [
+          workout(
+            sessionAt(100),
+            [exerciseIn("b", "10000", "Fire Hydrant", 0)],
+            [setIn("b", 0, 50, 5)],
+          ),
+        ],
+        "20000",
+      ),
+    ).toEqual([]);
+  });
+
+  it("is empty for an unknown catalog id", () => {
+    expect(
+      oneRepMaxHistory(
+        [
+          workout(
+            sessionAt(100),
+            [exerciseIn("a", "10000")],
+            [setIn("a", 0, 50, 5)],
+          ),
+        ],
+        "99999",
+      ),
+    ).toEqual([]);
   });
 });
