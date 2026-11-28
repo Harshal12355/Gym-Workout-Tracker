@@ -108,7 +108,8 @@
   }
   .sidebar nav {
     display: flex;
-    gap: 20px;
+    flex-wrap: wrap;
+    gap: 0 16px;
     border-bottom: 1px solid var(--line);
   }
   .sidebar nav a {

@@ -444,3 +444,41 @@ test("tools page loads plates and estimates a one-rep max", async ({
     page.getByText("Estimated 1RM: 116.7 kg", { exact: true }),
   ).toBeVisible();
 });
+
+test("records page shows heaviest set, estimated one-rep max and session volume", async ({
+  page,
+}) => {
+  await login(page, `records-${Date.now()}`);
+  await createRoutine(page, "Record day");
+  await page
+    .getByRole("button", { name: "Start Record day", exact: true })
+    .click();
+  await page.getByLabel("Weight for set 1").fill("50");
+  await page.getByLabel("Reps for set 1").fill("5");
+  await page.getByRole("button", { name: "Log set 1", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Edit set 1", exact: true }),
+  ).toBeVisible();
+  await page.getByLabel("Weight for set 2").fill("60");
+  await page.getByLabel("Reps for set 2").fill("3");
+  await page.getByRole("button", { name: "Log set 2", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Edit set 2", exact: true }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Finish workout" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Workout complete" }),
+  ).toBeVisible();
+  await page.getByRole("link", { name: "Records", exact: true }).click();
+  await expect(
+    page.getByRole("heading", { name: "Fire Hydrant", exact: true }),
+  ).toBeVisible();
+  const record = page.getByRole("article");
+  const stat = (label: string) =>
+    record
+      .locator("div", { has: page.getByText(label, { exact: true }) })
+      .locator("dd");
+  await expect(stat("Heaviest set")).toHaveText("60 kg");
+  await expect(stat("Best estimated 1RM")).toHaveText("66 kg");
+  await expect(stat("Best session volume")).toHaveText("430 kg");
+});

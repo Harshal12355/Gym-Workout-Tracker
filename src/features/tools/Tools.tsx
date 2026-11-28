@@ -6,13 +6,9 @@ import {
   loadBar,
   type BarLoad,
 } from "../../domain/calculators";
-import type { Unit } from "../../domain/workout";
+import { toUnit, type Unit } from "../../domain/workout";
 
 type Attempt<T> = { value: T } | { error: string };
-
-function toUnit(value: string): Unit {
-  return value === "lb" ? "lb" : "kg";
-}
 
 function attempt<T>(run: () => T): Attempt<T> {
   try {

@@ -1,4 +1,7 @@
 export type Unit = "kg" | "lb";
+export function toUnit(value: string): Unit {
+  return value === "lb" ? "lb" : "kg";
+}
 export interface Routine {
   id: string;
   name: string;

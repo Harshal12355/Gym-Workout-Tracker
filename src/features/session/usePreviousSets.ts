@@ -1,12 +1,9 @@
 import { useEffect, useState } from "react";
-import { collection, getDocs } from "firebase/firestore";
-import { getDatabase } from "../../lib/firebase";
+import { loadPastSessions } from "../history/pastSessions";
 import {
   previousSessionCandidates,
   previousSetsByCatalog,
   type LoggedSet,
-  type PastSession,
-  type RoutineExercise,
   type Session,
 } from "../../domain/workout";
 interface Result {
@@ -55,29 +52,8 @@ async function loadPreviousSets(
   catalogIds: string[],
 ): Promise<Map<string, LoggedSet[]>> {
   if (!candidates.length || !catalogIds.length) return noSets;
-  const read = <T>(sessionId: string, name: "exercises" | "sets") =>
-    getDocs(
-      collection(getDatabase(), "users", uid, "sessions", sessionId, name),
-    ).then((snapshot) => snapshot.docs.map((doc) => doc.data() as T));
   try {
-    const exerciseLists = await Promise.all(
-      candidates.map(({ id }) => read<RoutineExercise>(id, "exercises")),
-    );
-    const matches = candidates.flatMap((session, position) =>
-      exerciseLists[position].some((exercise) =>
-        catalogIds.includes(exercise.catalogId),
-      )
-        ? [{ session, exercises: exerciseLists[position] }]
-        : [],
-    );
-    const setLists = await Promise.all(
-      matches.map(({ session }) => read<LoggedSet>(session.id, "sets")),
-    );
-    const history: PastSession[] = matches.map((match, position) => ({
-      session: { status: "completed", startedAt: match.session.startedAt },
-      exercises: match.exercises,
-      sets: setLists[position],
-    }));
+    const history = await loadPastSessions(uid, candidates, catalogIds);
     return previousSetsByCatalog(history, catalogIds);
   } catch {
     // Previous values are a display aid; without cached history (offline, memory cache) rows show none.
