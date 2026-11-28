@@ -3,6 +3,7 @@ dist/
 .tools/
 .env*
 !.env.example
+!.env.firebase
 .codex/config.toml
 .codex/config.toml.bak
 research/runs/

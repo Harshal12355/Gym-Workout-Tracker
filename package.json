@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "tsc --noEmit && vite build",
+    "build:firebase": "tsc --noEmit && vite build --mode firebase",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src tests *.ts",
     "format": "prettier --write src tests *.ts *.json *.html *.rules --ignore-unknown",
@@ -14,7 +15,8 @@
     "test:rules": "vitest run tests/rules.test.ts",
     "test:e2e": "playwright test",
     "emulators": "node tools/firebase.mjs emulators:start --project demo-gym-tracker --only auth,firestore",
-    "verify:emulators": "node tools/firebase.mjs emulators:exec --project demo-gym-tracker --only auth,firestore 'npm run test:rules && npm run test:e2e'"
+    "verify:emulators": "node tools/firebase.mjs emulators:exec --project demo-gym-tracker --only auth,firestore 'npm run test:rules && npm run test:e2e'",
+    "deploy": "npm run build:firebase && node tools/firebase.mjs deploy --only firestore,hosting --project gym-workout-tracker-hts"
   },
   "dependencies": {
     "firebase": "^13.4.0",
