@@ -17,6 +17,8 @@ export interface RoutineExercise {
   targetSets: number;
   targetReps: number;
   restSeconds: number;
+  /** True groups this exercise with the next one in `order`. Absent means false. */
+  supersetWithNext?: boolean;
 }
 export interface Session {
   id: string;
@@ -187,4 +189,27 @@ function findCompletedSets(
     }
   }
   return undefined;
+}
+export function supersetGroups(
+  exercises: RoutineExercise[],
+): RoutineExercise[][] {
+  const groups: RoutineExercise[][] = [];
+  let open = false;
+  for (const exercise of [...exercises].sort((a, b) => a.order - b.order)) {
+    if (open) groups[groups.length - 1].push(exercise);
+    else groups.push([exercise]);
+    open = exercise.supersetWithNext === true;
+  }
+  return groups;
+}
+/** The last exercise has no next one to link to, so its flag is cleared before saving. */
+export function normalizeSupersets(
+  exercises: RoutineExercise[],
+): RoutineExercise[] {
+  const last = supersetGroups(exercises).flat().at(-1);
+  return exercises.map((exercise) =>
+    exercise === last && exercise.supersetWithNext
+      ? { ...exercise, supersetWithNext: false }
+      : exercise,
+  );
 }

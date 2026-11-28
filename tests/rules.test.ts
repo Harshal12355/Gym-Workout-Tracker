@@ -140,6 +140,31 @@ describe("private workout rules", () => {
       }),
     );
   });
+  it("accepts a boolean supersetWithNext on routine and session exercises and rejects other types", async () => {
+    const db = owner(),
+      linked = { ...exercise, supersetWithNext: true };
+    await setDoc(doc(db, "users/alice/routines/r"), routine);
+    await assertSucceeds(
+      setDoc(doc(db, "users/alice/routines/r/exercises/e"), linked),
+    );
+    await assertFails(
+      setDoc(doc(db, "users/alice/routines/r/exercises/e"), {
+        ...exercise,
+        supersetWithNext: "yes",
+      }),
+    );
+    const batch = writeBatch(db);
+    batch.set(doc(db, "users/alice/sessions/s"), session);
+    batch.set(doc(db, "users/alice/sessions/s/exercises/e"), linked);
+    await assertSucceeds(batch.commit());
+    const bad = writeBatch(db);
+    bad.set(doc(db, "users/alice/sessions/t"), { ...session, id: "t" });
+    bad.set(doc(db, "users/alice/sessions/t/exercises/e"), {
+      ...exercise,
+      supersetWithNext: 1,
+    });
+    await assertFails(bad.commit());
+  });
   it("starts session with immutable snapshots and stable validated sets, then seals history", async () => {
     const db = owner(),
       batch = writeBatch(db);

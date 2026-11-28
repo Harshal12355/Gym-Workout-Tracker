@@ -48,6 +48,7 @@ export function saveSet(
   session: Session,
   exercise: RoutineExercise,
   set: LoggedSet,
+  startsRest: boolean,
 ): Promise<void> {
   validateSet(set.weightKg, set.reps);
   if (
@@ -59,7 +60,9 @@ export function saveSet(
   const db = getDatabase(),
     batch = writeBatch(db);
   batch.set(doc(db, "users", uid, "sessions", session.id, "sets", set.id), set);
-  const restEndsAt = Date.now() + exercise.restSeconds * 1000;
+  const restEndsAt = startsRest
+    ? Date.now() + exercise.restSeconds * 1000
+    : null;
   batch.update(doc(db, "users", uid, "sessions", session.id), { restEndsAt });
   return trackWrite(
     uid,

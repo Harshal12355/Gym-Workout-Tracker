@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Pause, Play, Timer, ArrowRight } from "lucide-react";
 import { reportWriteError } from "../../lib/errors";
@@ -20,6 +20,7 @@ import {
   displayWeight,
   elapsedSeconds,
   restSecondsRemaining,
+  supersetGroups,
   type Session,
   type RoutineExercise,
   type LoggedSet,
@@ -252,77 +253,102 @@ export function Workout({ uid }: { uid: string }) {
           </div>
         </div>
       )}
-      {exercises.rows.map((exercise) => (
-        <section className="sessionExercise" key={exercise.id}>
-          <h2>{exercise.name}</h2>
-          <p className="hint">
-            {exercise.targetSets} sets · {exercise.targetReps} reps ·{" "}
-            {exercise.restSeconds}s rest
-          </p>
-          {finished ? (
-            <ul className="historySets">
-              {completed
-                .filter((set) => set.exerciseId === exercise.id)
-                .sort((a, b) => a.index - b.index)
-                .map((set) => (
-                  <li key={set.id}>
-                    <span>Set {set.index + 1}</span>
-                    <strong>
-                      {displayWeight(set.weightKg, session.unit)} {session.unit}{" "}
-                      × {set.reps} reps
-                    </strong>
-                    <CheckMark />
-                  </li>
-                ))}
-              {!completed.some((set) => set.exerciseId === exercise.id) && (
-                <li>No sets logged</li>
-              )}
-            </ul>
-          ) : (
-            <>
-              <div className="setLabels">
-                <span>Set</span>
-                <span>Previous</span>
-                <span>Weight ({session.unit})</span>
-                <span>Reps</span>
-                <span>Log</span>
-              </div>
-              {Array.from({ length: exercise.targetSets }, (_, index) => (
-                <SetRow
-                  key={`${exercise.id}_${index}`}
-                  index={index}
-                  targetReps={exercise.targetReps}
-                  unit={session.unit}
-                  previous={previousSets
-                    .get(exercise.catalogId)
-                    ?.find((set) => set.index === index)}
-                  disabled={
-                    foreign || session.pausedAt !== null || sets.loading
-                  }
-                  saved={sets.rows.find(
-                    (set) => set.id === `${exercise.id}_${index}`,
+      {supersetGroups(exercises.rows).map((group) => {
+        const items = group.map((exercise, position) => {
+          const next = group[position + 1];
+          return (
+            <section className="sessionExercise" key={exercise.id}>
+              <h2>{exercise.name}</h2>
+              <p className="hint">
+                {exercise.targetSets} sets · {exercise.targetReps} reps ·{" "}
+                {next
+                  ? `No rest — next: ${next.name}`
+                  : `${exercise.restSeconds}s rest`}
+              </p>
+              {finished ? (
+                <ul className="historySets">
+                  {completed
+                    .filter((set) => set.exerciseId === exercise.id)
+                    .sort((a, b) => a.index - b.index)
+                    .map((set) => (
+                      <li key={set.id}>
+                        <span>Set {set.index + 1}</span>
+                        <strong>
+                          {displayWeight(set.weightKg, session.unit)}{" "}
+                          {session.unit} × {set.reps} reps
+                        </strong>
+                        <CheckMark />
+                      </li>
+                    ))}
+                  {!completed.some((set) => set.exerciseId === exercise.id) && (
+                    <li>No sets logged</li>
                   )}
-                  onSave={(weightKg, reps) => {
-                    if (restAlert.sound) primeRestSound();
-                    write(() =>
-                      saveSet(uid, session, exercise, {
-                        id: `${exercise.id}_${index}`,
-                        exerciseId: exercise.id,
-                        index,
-                        weightKg,
-                        reps,
-                        completed: true,
-                        deviceId,
-                        writerVersion: session.writerVersion,
-                      }),
-                    );
-                  }}
-                />
-              ))}
-            </>
-          )}
-        </section>
-      ))}
+                </ul>
+              ) : (
+                <>
+                  <div className="setLabels">
+                    <span>Set</span>
+                    <span>Previous</span>
+                    <span>Weight ({session.unit})</span>
+                    <span>Reps</span>
+                    <span>Log</span>
+                  </div>
+                  {Array.from({ length: exercise.targetSets }, (_, index) => (
+                    <SetRow
+                      key={`${exercise.id}_${index}`}
+                      index={index}
+                      targetReps={exercise.targetReps}
+                      unit={session.unit}
+                      previous={previousSets
+                        .get(exercise.catalogId)
+                        ?.find((set) => set.index === index)}
+                      disabled={
+                        foreign || session.pausedAt !== null || sets.loading
+                      }
+                      saved={sets.rows.find(
+                        (set) => set.id === `${exercise.id}_${index}`,
+                      )}
+                      onSave={(weightKg, reps) => {
+                        if (restAlert.sound) primeRestSound();
+                        write(() =>
+                          saveSet(
+                            uid,
+                            session,
+                            exercise,
+                            {
+                              id: `${exercise.id}_${index}`,
+                              exerciseId: exercise.id,
+                              index,
+                              weightKg,
+                              reps,
+                              completed: true,
+                              deviceId,
+                              writerVersion: session.writerVersion,
+                            },
+                            !next || index >= next.targetSets,
+                          ),
+                        );
+                      }}
+                    />
+                  ))}
+                </>
+              )}
+            </section>
+          );
+        });
+        if (group.length === 1)
+          return <Fragment key={group[0].id}>{items}</Fragment>;
+        return (
+          <section
+            className="supersetGroup"
+            key={group[0].id}
+            aria-label={`Superset: ${group.map((exercise) => exercise.name).join(", ")}`}
+          >
+            <p className="supersetBadge">Superset</p>
+            {items}
+          </section>
+        );
+      })}
       {!finished && (
         <div className="finishActions">
           <button

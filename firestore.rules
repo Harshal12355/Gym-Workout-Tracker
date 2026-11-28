@@ -15,9 +15,10 @@ service cloud.firestore {
         && text(data.name, 160) && data.unit in ['kg','lb'] && time(data.createdAt) && time(data.updatedAt) && data.updatedAt >= data.createdAt;
     }
     function exercise(data, id) {
-      return data.keys().hasOnly(['id','catalogId','name','order','targetSets','targetReps','restSeconds'])
+      return data.keys().hasOnly(['id','catalogId','name','order','targetSets','targetReps','restSeconds','supersetWithNext'])
         && data.id == id && text(data.id, 128) && text(data.catalogId, 128) && text(data.name, 160)
-        && integer(data.order, 0, 49) && integer(data.targetSets, 1, 20) && integer(data.targetReps, 1, 1000) && integer(data.restSeconds, 0, 3600);
+        && integer(data.order, 0, 49) && integer(data.targetSets, 1, 20) && integer(data.targetReps, 1, 1000) && integer(data.restSeconds, 0, 3600)
+        && (!('supersetWithNext' in data) || data.supersetWithNext is bool);
     }
     function session(data, id) {
       return data.keys().hasOnly(['id','routineId','name','unit','status','startedAt','endedAt','pausedAt','pausedMs','restEndsAt','deviceId','writerVersion'])

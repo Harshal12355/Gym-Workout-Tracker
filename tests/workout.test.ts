@@ -7,6 +7,8 @@ import {
   displayWeight,
   validateExercise,
   validateSet,
+  supersetGroups,
+  normalizeSupersets,
   previousSessionCandidates,
   previousSetsByCatalog,
   type LoggedSet,
@@ -211,5 +213,53 @@ describe("previous set values", () => {
     expect(
       previousSessionCandidates(sessions, current, 1).map((row) => row.id),
     ).toEqual(["newer"]);
+  });
+});
+describe("supersets", () => {
+  const row = (id: string, order: number, link?: boolean): RoutineExercise => ({
+    ...exercise,
+    id,
+    order,
+    supersetWithNext: link,
+  });
+  const ids = (groups: RoutineExercise[][]) =>
+    groups.map((group) => group.map((item) => item.id));
+  it("groups consecutive linked exercises and keeps singles alone", () => {
+    expect(supersetGroups([])).toEqual([]);
+    expect(ids(supersetGroups([row("a", 0), row("b", 1, false)]))).toEqual([
+      ["a"],
+      ["b"],
+    ]);
+    expect(ids(supersetGroups([row("a", 0, true), row("b", 1)]))).toEqual([
+      ["a", "b"],
+    ]);
+    expect(
+      ids(
+        supersetGroups([
+          row("a", 0, true),
+          row("b", 1),
+          row("c", 2, true),
+          row("d", 3, true),
+          row("e", 4),
+        ]),
+      ),
+    ).toEqual([
+      ["a", "b"],
+      ["c", "d", "e"],
+    ]);
+  });
+  it("sorts by order and ends a group at a trailing flag", () => {
+    expect(ids(supersetGroups([row("b", 1, true), row("a", 0, true)]))).toEqual(
+      [["a", "b"]],
+    );
+  });
+  it("clears only the last exercise's link when normalising", () => {
+    const rows = [row("a", 0, true), row("b", 1, true)];
+    const normal = normalizeSupersets(rows);
+    expect(normal.map((item) => item.supersetWithNext)).toEqual([true, false]);
+    expect(rows[1].supersetWithNext).toBe(true);
+    const unflagged = [row("a", 0), row("b", 1)];
+    expect(normalizeSupersets(unflagged)).toEqual(unflagged);
+    expect("supersetWithNext" in normalizeSupersets([exercise])[0]).toBe(false);
   });
 });

@@ -343,6 +343,33 @@ small {
 .targetHeading .actions {
   gap: 0;
 }
+.supersetToggle {
+  margin: 8px 0;
+  min-height: 44px;
+  padding: 8px 14px;
+  font-size: 13px;
+}
+.supersetToggle[aria-pressed="true"] {
+  background: var(--accent-light);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.supersetGroup {
+  margin: 32px 0 40px;
+  padding-left: 14px;
+  border-left: 4px solid var(--accent);
+}
+.supersetGroup .sessionExercise:first-of-type {
+  margin-top: 8px;
+}
+.supersetBadge {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
 .targets {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

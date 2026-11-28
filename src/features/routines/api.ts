@@ -2,6 +2,7 @@ import { collection, doc, writeBatch } from "firebase/firestore";
 import { trackWrite } from "../../lib/recovery";
 import { getDatabase } from "../../lib/firebase";
 import {
+  normalizeSupersets,
   validateExercise,
   type Routine,
   type RoutineExercise,
@@ -9,13 +10,14 @@ import {
 export function saveRoutine(
   uid: string,
   routine: Routine,
-  exercises: RoutineExercise[],
+  routineExercises: RoutineExercise[],
   removed: string[],
 ): Promise<void> {
   if (!routine.name.trim() || routine.name.length > 160)
     throw new Error("Give this routine a name of 1–160 characters.");
-  if (!exercises.length || exercises.length > 50)
+  if (!routineExercises.length || routineExercises.length > 50)
     throw new Error("Choose 1–50 exercises.");
+  const exercises = normalizeSupersets(routineExercises);
   exercises.forEach(validateExercise);
   const db = getDatabase(),
     batch = writeBatch(db),

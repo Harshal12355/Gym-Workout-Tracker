@@ -1,6 +1,12 @@
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { ArrowDown, ArrowUp, Trash2 } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUp,
+  Link as LinkIcon,
+  Trash2,
+  Unlink,
+} from "lucide-react";
 import {
   doc,
   getDoc,
@@ -72,11 +78,20 @@ export function RoutineEditor({ uid }: { uid: string }) {
       rows.map((row, i) => (i === index ? { ...row, [field]: value } : row)),
     );
   }
+  function toggleSuperset(index: number) {
+    setExercises((rows) =>
+      rows.map((row, i) =>
+        i === index ? { ...row, supersetWithNext: !row.supersetWithNext } : row,
+      ),
+    );
+  }
+  // Links belong to neighbouring pairs, so moving or removing an exercise unlinks the pairs it touched.
   function move(index: number, offset: number) {
     setExercises((rows) => {
       const copy = [...rows];
       [copy[index], copy[index + offset]] = [copy[index + offset], copy[index]];
-      return copy;
+      const first = Math.min(index, index + offset);
+      return unlink(copy, [first - 1, first, first + 1]);
     });
   }
   function save() {
@@ -159,75 +174,95 @@ export function RoutineEditor({ uid }: { uid: string }) {
             <p className="hint">Add an exercise from the library to begin.</p>
           )}
           {exercises.map((exercise, index) => (
-            <article className="target" key={exercise.id}>
-              <div className="targetHeading">
-                <h3>{exercise.name}</h3>
-                <div className="actions">
-                  <button
-                    className="iconButton"
-                    aria-label={`Move ${exercise.name} up`}
-                    disabled={index === 0}
-                    onClick={() => move(index, -1)}
-                  >
-                    <ArrowUp size={16} />
-                  </button>
-                  <button
-                    className="iconButton"
-                    aria-label={`Move ${exercise.name} down`}
-                    disabled={index === exercises.length - 1}
-                    onClick={() => move(index, 1)}
-                  >
-                    <ArrowDown size={16} />
-                  </button>
-                  <button
-                    className="iconButton"
-                    aria-label={`Remove ${exercise.name}`}
-                    onClick={() => {
-                      setRemoved([...removed, exercise.id]);
-                      setExercises(
-                        exercises.filter((row) => row.id !== exercise.id),
-                      );
-                    }}
-                  >
-                    <Trash2 size={16} />
-                  </button>
+            <Fragment key={exercise.id}>
+              <article className="target">
+                <div className="targetHeading">
+                  <h3>{exercise.name}</h3>
+                  <div className="actions">
+                    <button
+                      className="iconButton"
+                      aria-label={`Move ${exercise.name} up`}
+                      disabled={index === 0}
+                      onClick={() => move(index, -1)}
+                    >
+                      <ArrowUp size={16} />
+                    </button>
+                    <button
+                      className="iconButton"
+                      aria-label={`Move ${exercise.name} down`}
+                      disabled={index === exercises.length - 1}
+                      onClick={() => move(index, 1)}
+                    >
+                      <ArrowDown size={16} />
+                    </button>
+                    <button
+                      className="iconButton"
+                      aria-label={`Remove ${exercise.name}`}
+                      onClick={() => {
+                        setRemoved([...removed, exercise.id]);
+                        setExercises(
+                          unlink(
+                            exercises.filter((row) => row.id !== exercise.id),
+                            [index - 1],
+                          ),
+                        );
+                      }}
+                    >
+                      <Trash2 size={16} />
+                    </button>
+                  </div>
                 </div>
-              </div>
-              <div className="targets">
-                {(["targetSets", "targetReps", "restSeconds"] as const).map(
-                  (field, i) => (
-                    <label key={field}>
-                      {["Sets", "Reps", "Rest (sec)"][i]}
-                      <input
-                        aria-label={`${["Sets", "Reps", "Rest seconds"][i]} for ${exercise.name} ${index + 1}`}
-                        type="number"
-                        inputMode="numeric"
-                        min={field === "restSeconds" ? 0 : 1}
-                        max={
-                          field === "targetSets"
-                            ? 20
-                            : field === "targetReps"
-                              ? 1000
-                              : 3600
-                        }
-                        value={
-                          Number.isNaN(exercise[field]) ? "" : exercise[field]
-                        }
-                        onChange={(event) =>
-                          change(
-                            index,
-                            field,
-                            event.target.value === ""
-                              ? NaN
-                              : Number(event.target.value),
-                          )
-                        }
-                      />
-                    </label>
-                  ),
-                )}
-              </div>
-            </article>
+                <div className="targets">
+                  {(["targetSets", "targetReps", "restSeconds"] as const).map(
+                    (field, i) => (
+                      <label key={field}>
+                        {["Sets", "Reps", "Rest (sec)"][i]}
+                        <input
+                          aria-label={`${["Sets", "Reps", "Rest seconds"][i]} for ${exercise.name} ${index + 1}`}
+                          type="number"
+                          inputMode="numeric"
+                          min={field === "restSeconds" ? 0 : 1}
+                          max={
+                            field === "targetSets"
+                              ? 20
+                              : field === "targetReps"
+                                ? 1000
+                                : 3600
+                          }
+                          value={
+                            Number.isNaN(exercise[field]) ? "" : exercise[field]
+                          }
+                          onChange={(event) =>
+                            change(
+                              index,
+                              field,
+                              event.target.value === ""
+                                ? NaN
+                                : Number(event.target.value),
+                            )
+                          }
+                        />
+                      </label>
+                    ),
+                  )}
+                </div>
+              </article>
+              {index < exercises.length - 1 && (
+                <button
+                  className="secondary supersetToggle"
+                  aria-pressed={Boolean(exercise.supersetWithNext)}
+                  aria-label={`Superset ${exercise.name} with ${exercises[index + 1].name}`}
+                  onClick={() => toggleSuperset(index)}
+                >
+                  {exercise.supersetWithNext ? (
+                    <LinkIcon size={16} />
+                  ) : (
+                    <Unlink size={16} />
+                  )}
+                  Superset
+                </button>
+              )}
+            </Fragment>
           ))}
           <button
             className="saveRoutine"
@@ -264,5 +299,16 @@ export function RoutineEditor({ uid }: { uid: string }) {
         />
       </div>
     </>
+  );
+}
+
+function unlink(
+  rows: RoutineExercise[],
+  positions: number[],
+): RoutineExercise[] {
+  return rows.map((row, position) =>
+    positions.includes(position) && row.supersetWithNext
+      ? { ...row, supersetWithNext: false }
+      : row,
   );
 }

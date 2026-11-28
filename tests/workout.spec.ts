@@ -557,3 +557,52 @@ test("rest end vibrates once and skipping rest stays silent", async ({
   await page.waitForTimeout(2500);
   expect(await vibrations()).toBe(1);
 });
+test("superset skips rest after the first exercise and groups the history view", async ({
+  page,
+}) => {
+  await login(page, `superset-${Date.now()}`);
+  await page.getByRole("link", { name: "Create routine" }).click();
+  await page.getByLabel("Routine name").fill("Paired day");
+  for (const name of ["Fire Hydrant", "Glute Bridge Abduction"]) {
+    await page.getByLabel("Search exercises").fill(name);
+    await page
+      .getByRole("button", { name: `Add ${name}`, exact: true })
+      .click();
+  }
+  const link = page.getByRole("button", {
+    name: "Superset Fire Hydrant with Glute Bridge Abduction",
+  });
+  await expect(link).toHaveAttribute("aria-pressed", "false");
+  await link.click();
+  await expect(link).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Save routine", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Start Paired day", exact: true })
+    .click();
+  const group = page.getByRole("region", {
+    name: "Superset: Fire Hydrant, Glute Bridge Abduction",
+  });
+  await expect(group).toBeVisible();
+  await expect(
+    group.getByText("No rest — next: Glute Bridge Abduction"),
+  ).toBeVisible();
+  const [first, second] = [
+    group.locator("section.sessionExercise").nth(0),
+    group.locator("section.sessionExercise").nth(1),
+  ];
+  await first.getByLabel("Weight for set 1").fill("10");
+  await first.getByRole("button", { name: "Log set 1", exact: true }).click();
+  await expect(
+    first.getByRole("button", { name: "Edit set 1", exact: true }),
+  ).toBeVisible();
+  await expect(page.getByText("Ready when you are")).toBeVisible();
+  await second.getByLabel("Weight for set 1").fill("10");
+  await second.getByRole("button", { name: "Log set 1", exact: true }).click();
+  await expect(page.getByText("Rest between sets")).toBeVisible();
+  await page.getByRole("button", { name: "Finish workout" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Workout complete" }),
+  ).toBeVisible();
+  await expect(group).toBeVisible();
+  await expect(group.getByText("10 kg × 10 reps")).toHaveCount(2);
+});
