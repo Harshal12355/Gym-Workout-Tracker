@@ -1,0 +1,26 @@
+id,feature,reference_evidence,investigation_status,runtime_status,implementation_status,acceptance_requirement
+F01,Exercise library,zq2.f(); yc.c; assets/workout/hot_actions.json,Partial static findings,Not observed,Not implemented,Counts assume standard premium gating is enabled.
+F02,Custom routines,Routine_Save_Trace.json; ev_7b30c34a8829325b43f711db92e0025706df411b09c7236e2ae75bdb489b6ac3,REA method body and incoming references observed; caller semantics still open,Not observed,Not implemented,Creating an additional custom routine checks existing count >= 4.
+F03,Designed workout collection,j87.onItemClick(): list position >= 6 triggers premium,Partial static findings,Not observed,Not implemented,Check current ordering and other entry points on device.
+F04,Muscle training frequency map,yc5.invoke(); ad5; resources.arsc,Partial static findings,Not observed,Not implemented,Non-premium path shows fixed sample data and an unlock overlay.
+F05,Workout logging,GymExerciseActivity; GymExercise; GymExerciseRound,Partial static findings,Not observed,Not implemented,"Track weights, reps, sets and session state."
+F06,Exercise selection and filters,ExerciseFilterActivity; GymSelectExerciseActivity; v5,Partial static findings,Not observed,Not implemented,Equipment and body-part metadata are bundled.
+F07,Exercise instructions and tips,actionspb/en; WorkoutInstructionActivity,Partial static findings,Not observed,Not implemented,510 records have instructions and tips; prose is not reproduced.
+F08,Rest timer and pause,GymPauseActivity; GymExerciseRound,Partial static findings,Not observed,Not implemented,Timing behavior still needs a running session.
+F09,Supersets,GymAddOrCreateSupersetActivity; zq2; fw2,Partial static findings,Not observed,Not implemented,Grouping logic exists; this is not proof of unrestricted free use.
+F10,Plate calculator,GymPlateCalculatorActivity; resources.arsc,Partial static findings,Not observed,Not implemented,Calculator screen is present.
+F11,Workout history,HistoryActivity; HistoryDetailActivity,Partial static findings,Not observed,Not implemented,Retention and export limits need testing.
+F12,1RM setup and estimates,OneRmModifyActivity; resources.arsc,Partial static findings,Not observed,Not implemented,Exact calculation and its edge cases not yet audited.
+F13,Progress charts and body weight,resources.arsc; history/profile components,Partial static findings,Not observed,Not implemented,Do not assume every chart is free.
+F14,Remove Ads purchase,RemoveAdActivity; IAPActivityNew2,Partial static findings,Not observed,Not implemented,Current price and exact bundle terms require the live offer.
+F15,Backup and synchronization,z76 sync UI; backup-related code paths,Partial static findings,Not observed,Not implemented,No account was connected and no personal data accessed.
+F16,Language selection,actionspb/{language}; LanguageSetActivity,Partial static findings,Not observed,Not implemented,16 text catalogs plus one shared attribute catalog.
+F17,Goal and equipment personalization,ModifyGoalActivityNew; ModifyEquipmentActivity; FocusAreasActivity,Partial static findings,Not observed,Not implemented,Recommendation behavior not yet validated.
+F18,Google login and account switching,User requirement or remaining investigation,Queued,Not observed,Not implemented,Real Google OAuth and UID-isolated user data
+F19,Offline logging and sync state,User requirement or remaining investigation,Queued,Not observed,Not implemented,Cached session continues offline and pending writes reconcile
+F20,PWA installation and shell cache,User requirement or remaining investigation,Queued,Not observed,Not implemented,Pixel can open cached application shell
+F21,Backup restore and migration,User requirement or remaining investigation,Queued,Not observed,Not implemented,Versioned export validates and restores without silent loss
+F22,User content and account deletion,User requirement or remaining investigation,Queued,Not observed,Not implemented,Document cleanup and correct cache/account handling
+F23,"Timer options, voice and accessibility",User requirement or remaining investigation,Queued,Not observed,Not implemented,Inventory reference options and test supported web behavior
+F24,Firebase hosting and production rules,User requirement or remaining investigation,Queued,Not observed,Not implemented,"Verified hosting URL, real Google sign-in and isolation"
+F25,Workout programming and progression,User requirement or remaining investigation,Queued,Not observed,Not implemented,Observed/reference rules distinguished from our design

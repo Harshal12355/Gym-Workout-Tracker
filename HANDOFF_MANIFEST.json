@@ -1,0 +1,126 @@
+{
+  "project_folder": "gym workout tracker",
+  "status": "Research and Codex handoff; app implementation pending",
+  "files": [
+    {
+      "path": ".env.example",
+      "bytes": 98,
+      "sha256": "d2533a505298bf0cdc9c905f8cd15286d470abc41907b6c32d6b5c989ed5af20"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 140,
+      "sha256": "bdb95816aabc38d9cac04dad0254023a3e8e90f4cae1e4d82235b149afb3cdb5"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 4214,
+      "sha256": "8fe9eb89ee663486878bc0a7cdf9747650064056d2dc166f37802409120a6740"
+    },
+    {
+      "path": "CODEX_START.md",
+      "bytes": 2144,
+      "sha256": "702de68de50d79fade2f12aae872455625b95172b9127dca4d5751d0ce077d91"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3091,
+      "sha256": "52d671aec035f433354f7b2dfc80742649f5c02acbb64cb56d013ed4d5724334"
+    },
+    {
+      "path": "catalog/exercises.json",
+      "bytes": 109978,
+      "sha256": "779686a43d856b5da87171edb1ff93c9a7f8b7d5dbfdd6874f965738cd9261ec"
+    },
+    {
+      "path": "docs/architecture.md",
+      "bytes": 6700,
+      "sha256": "b1394a12ff3be1752559c6a97ed1fd4528750ff45b55d38b64a33b2456aa97b4"
+    },
+    {
+      "path": "docs/handoff_checks.json",
+      "bytes": 848,
+      "sha256": "4fb8f927c501dc4c79434fa010dacca87eaff6267dde7a2a61388e8e8624a33a"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "bytes": 4914,
+      "sha256": "28cd6f4d793f20e5a5dd196f5abe362f00fe2270cdc63a16f540f83faa25d07d"
+    },
+    {
+      "path": "docs/skills.json",
+      "bytes": 1197,
+      "sha256": "8ce3ff149e96365ed6577868b3c463ddfe7f554ad20f4c0d1731e951c054777e"
+    },
+    {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "bytes": 44245551,
+      "sha256": "be7b675576faedbc73bb042ad9dbecf57eaffcd6bae56072ac563a736f314204"
+    },
+    {
+      "path": "reference/README.md",
+      "bytes": 325,
+      "sha256": "6d3d272b13b5ecc6ef8975419e7f4fadac3f147e25931238f777f2da9fb8d433"
+    },
+    {
+      "path": "research/Gym_Workout_APK_Review.xlsx",
+      "bytes": 46747,
+      "sha256": "cec509a3bf5566b2ac851777965664888000ce02b9652a0d12c200d00425f4c4"
+    },
+    {
+      "path": "research/evidence/REA_MCP_Evidence.json",
+      "bytes": 290502,
+      "sha256": "289a3d5cf63409196d3adc0c59d56a521171b0d41f5f304a3f5515168f6957fe"
+    },
+    {
+      "path": "research/evidence/REA_MCP_Verification.json",
+      "bytes": 4193,
+      "sha256": "191850b686706530d70fe236d1a2537644e40cc3b5d49bb6463585020a4d0e83"
+    },
+    {
+      "path": "research/evidence/Routine_Save_Trace.json",
+      "bytes": 412894,
+      "sha256": "5123fd5e4006e2e7bee90fa87f95fd6b3085d872df683db54ccd69d88a7924bf"
+    },
+    {
+      "path": "research/evidence/Routine_Session_Inventory.json",
+      "bytes": 384300,
+      "sha256": "59c9e1e0ef15f9126e5ed009ad3457ed9c6597d7818fe68921fb615672af74a2"
+    },
+    {
+      "path": "research/exercise_inventory.csv",
+      "bytes": 71243,
+      "sha256": "eb92a3ae63520135cd132b234b50a44cd3f045aae708da5626fd0b21f5c51b64"
+    },
+    {
+      "path": "research/features.csv",
+      "bytes": 4607,
+      "sha256": "c4a74166c625ae6fddadec9d91488423ddeb981ff973d8cb45e1f5a2134a2103"
+    },
+    {
+      "path": "research/requests/routine-save-trace.json",
+      "bytes": 733,
+      "sha256": "4d3c6e0f4705d72a286c176076a3bd6917e7ee2cda4479c3b16355f0033224ee"
+    },
+    {
+      "path": "research/requests/routine-session-inventory.json",
+      "bytes": 779,
+      "sha256": "8c49cb6bb97be2b8998dff6df2bfa3c47b36f4aca970c29fd7bb7ab9528f20b8"
+    },
+    {
+      "path": "research/state.md",
+      "bytes": 4437,
+      "sha256": "69a8fa4e241e3443820cde382c142b3f128477752ddd8253bd93821ef384b7c5"
+    },
+    {
+      "path": "tools/rea_client.mjs",
+      "bytes": 5289,
+      "sha256": "51a5e27e6f68d437d4b73d60f4f3f98e5f057bc776154aa4c4e8ac3ff49b183c"
+    },
+    {
+      "path": "tools/setup_rea.py",
+      "bytes": 4652,
+      "sha256": "47af6bbce430fa690bdfde6ab4fa5289d5961b3bb5625ef6792c762f3375aa9b"
+    }
+  ]
+}

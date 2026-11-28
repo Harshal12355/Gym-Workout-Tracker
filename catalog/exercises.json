@@ -1,0 +1,5805 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "package": "gymworkout.gym.gymlog.gymtrainer",
+    "version": "1.6.5",
+    "sha256": "be7b675576faedbc73bb042ad9dbecf57eaffcd6bae56072ac563a736f314204",
+    "content": "Names and factual metadata only. Instruction prose and media are excluded."
+  },
+  "exercises": [
+    {
+      "id": "10000",
+      "name": "Fire Hydrant",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10001",
+      "name": "Glute Bridge Abduction",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10002",
+      "name": "Hip Abductor \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10003",
+      "name": "Hip Abductor \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10004",
+      "name": "Hip Abductor \u00b7 Machine",
+      "mainEquipment": [
+        "Multi-Hip Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10005",
+      "name": "Seated Hip Abductor \u00b7 Machine",
+      "mainEquipment": [
+        "Seated Hip Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10006",
+      "name": "Seated Hip Internal Rotation \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10007",
+      "name": "Hip Adductor \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "legs"
+      ]
+    },
+    {
+      "id": "10008",
+      "name": "Hip Adductor \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "legs"
+      ]
+    },
+    {
+      "id": "10009",
+      "name": "Hip Adductor \u00b7 Machine",
+      "mainEquipment": [
+        "Multi-Hip Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "legs"
+      ]
+    },
+    {
+      "id": "10010",
+      "name": "Lying Hip Adductor",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "legs"
+      ]
+    },
+    {
+      "id": "10011",
+      "name": "Seated Hip Adductor \u00b7 Machine",
+      "mainEquipment": [
+        "Seated Hip Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "legs"
+      ]
+    },
+    {
+      "id": "10012",
+      "name": "Seated Hip External Rotation \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "legs"
+      ]
+    },
+    {
+      "id": "10013",
+      "name": "Back Extension \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10014",
+      "name": "Back Extension \u00b7 Machine",
+      "mainEquipment": [
+        "Back Extension Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10015",
+      "name": "Back Extension",
+      "mainEquipment": [],
+      "supportEquipment": [
+        "Hyperextension Bench"
+      ],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10016",
+      "name": "Back Extension On Floor",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10017",
+      "name": "Bird Dog",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back",
+        "glutes"
+      ]
+    },
+    {
+      "id": "10018",
+      "name": "Superman",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10019",
+      "name": "Superman Row",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10020",
+      "name": "Standing Side Bend \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10021",
+      "name": "Standing Side Bend \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10022",
+      "name": "Standing Side Bend \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10023",
+      "name": "Standing Side Bend",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10024",
+      "name": "Standing Side Crunch \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10025",
+      "name": "Standing Side Crunch \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10026",
+      "name": "Windmill \u00b7 Kettlebell",
+      "mainEquipment": [
+        "Kettlebell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10027",
+      "name": "Bicep Curl \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10028",
+      "name": "Bicep Curl \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10029",
+      "name": "Bicep Curl \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10030",
+      "name": "Bicep Curl \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10031",
+      "name": "Bicep Curl \u00b7 Machine",
+      "mainEquipment": [
+        "Bicep Curl Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10032",
+      "name": "Bicep Curl \u00b7 Smith Machine",
+      "mainEquipment": [
+        "Smith Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10033",
+      "name": "Bicep Curl",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10034",
+      "name": "Concentration Curl \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10035",
+      "name": "Concentration Curl \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10036",
+      "name": "Concentration Curl \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10037",
+      "name": "Concentration Curl \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10038",
+      "name": "Incline Bicep Curl \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [
+        "Incline Bench"
+      ],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10039",
+      "name": "Leg Bicep Curl",
+      "mainEquipment": [],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10040",
+      "name": "Preacher Curl \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [
+        "Preacher Bench"
+      ],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10041",
+      "name": "Preacher Curl \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [
+        "Preacher Bench"
+      ],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10042",
+      "name": "Preacher Curl \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [
+        "Preacher Bench"
+      ],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10043",
+      "name": "Preacher Curl \u00b7 Machine",
+      "mainEquipment": [
+        "Preacher Curl Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10044",
+      "name": "Side Lying Bicep Curl",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10045",
+      "name": "Seated Calf Press \u00b7 Machine",
+      "mainEquipment": [
+        "leg press machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "legs"
+      ]
+    },
+    {
+      "id": "10046",
+      "name": "Sled Calf Press \u00b7 Machine",
+      "mainEquipment": [
+        "leg press machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "legs"
+      ]
+    },
+    {
+      "id": "10047",
+      "name": "Squat Calf Press \u00b7 Machine",
+      "mainEquipment": [
+        "leg press machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "legs"
+      ]
+    },
+    {
+      "id": "10048",
+      "name": "Seated Calf Raise \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "legs"
+      ]
+    },
+    {
+      "id": "10049",
+      "name": "Seated Calf Raise \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "legs"
+      ]
+    },
+    {
+      "id": "10050",
+      "name": "Seated Calf Raise \u00b7 Machine",
+      "mainEquipment": [
+        "Calf Raise Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "legs"
+      ]
+    },
+    {
+      "id": "10052",
+      "name": "Standing Calf Raise \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "legs"
+      ]
+    },
+    {
+      "id": "10053",
+      "name": "Standing Calf Raise \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "legs"
+      ]
+    },
+    {
+      "id": "10054",
+      "name": "Standing Calf Raise \u00b7 Machine",
+      "mainEquipment": [
+        "Standing Calf Raise Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "legs"
+      ]
+    },
+    {
+      "id": "10055",
+      "name": "Standing Calf Raise \u00b7 Smith Machine",
+      "mainEquipment": [
+        "Smith Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "legs"
+      ]
+    },
+    {
+      "id": "10056",
+      "name": "Standing Calf Raise",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "legs"
+      ]
+    },
+    {
+      "id": "10057",
+      "name": "Standing Calf Raise On Step \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [
+        "Step"
+      ],
+      "bodyParts": [
+        "legs"
+      ]
+    },
+    {
+      "id": "10058",
+      "name": "Standing Calf Raise On Step \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [
+        "Step"
+      ],
+      "bodyParts": [
+        "legs"
+      ]
+    },
+    {
+      "id": "10059",
+      "name": "Standing Calf Raise On Step \u00b7 Smith Machine",
+      "mainEquipment": [
+        "Smith Machine"
+      ],
+      "supportEquipment": [
+        "Step"
+      ],
+      "bodyParts": [
+        "legs"
+      ]
+    },
+    {
+      "id": "10060",
+      "name": "Standing Single Leg Calf Raise \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "legs"
+      ]
+    },
+    {
+      "id": "10061",
+      "name": "Standing Single Leg Calf Raise",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "legs"
+      ]
+    },
+    {
+      "id": "10062",
+      "name": "Zercher Carry \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "full body"
+      ]
+    },
+    {
+      "id": "10063",
+      "name": "Bench Fly \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "chest"
+      ]
+    },
+    {
+      "id": "10064",
+      "name": "Bench Fly \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "chest"
+      ]
+    },
+    {
+      "id": "10065",
+      "name": "Decline Bench Fly \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [
+        "Decline Bench"
+      ],
+      "bodyParts": [
+        "chest"
+      ]
+    },
+    {
+      "id": "10066",
+      "name": "Decline Bench Fly \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [
+        "Decline Bench"
+      ],
+      "bodyParts": [
+        "chest"
+      ]
+    },
+    {
+      "id": "10067",
+      "name": "Incline Bench Fly \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [
+        "Incline Bench"
+      ],
+      "bodyParts": [
+        "chest"
+      ]
+    },
+    {
+      "id": "10068",
+      "name": "Incline Bench Fly \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [
+        "Incline Bench"
+      ],
+      "bodyParts": [
+        "chest"
+      ]
+    },
+    {
+      "id": "10069",
+      "name": "Pec Deck Fly \u00b7 Machine",
+      "mainEquipment": [
+        "Pec Deck Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "chest"
+      ]
+    },
+    {
+      "id": "10070",
+      "name": "Seated Chest Fly \u00b7 Machine",
+      "mainEquipment": [
+        "Pec Deck Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "chest"
+      ]
+    },
+    {
+      "id": "10071",
+      "name": "Standing Chest Fly \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "chest"
+      ]
+    },
+    {
+      "id": "10072",
+      "name": "Standing Chest Fly \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "chest"
+      ]
+    },
+    {
+      "id": "10073",
+      "name": "Standing Decline Fly \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "chest"
+      ]
+    },
+    {
+      "id": "10074",
+      "name": "Standing Decline Fly \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "chest"
+      ]
+    },
+    {
+      "id": "10075",
+      "name": "Standing Incline Fly \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "chest"
+      ]
+    },
+    {
+      "id": "10076",
+      "name": "Standing Incline Fly \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "chest"
+      ]
+    },
+    {
+      "id": "10077",
+      "name": "Standing Incline Fly \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "chest"
+      ]
+    },
+    {
+      "id": "10078",
+      "name": "Bench Press \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "chest"
+      ]
+    },
+    {
+      "id": "10079",
+      "name": "Bench Press \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "chest"
+      ]
+    },
+    {
+      "id": "10080",
+      "name": "Bench Press \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "chest"
+      ]
+    },
+    {
+      "id": "10081",
+      "name": "Bench Press \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "chest"
+      ]
+    },
+    {
+      "id": "10082",
+      "name": "Bench Press \u00b7 Smith Machine",
+      "mainEquipment": [
+        "Smith Machine"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "chest"
+      ]
+    },
+    {
+      "id": "10083",
+      "name": "Bench Press (Close Grip) \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "arms",
+        "chest"
+      ]
+    },
+    {
+      "id": "10084",
+      "name": "Bench Press (Close Grip) \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "arms",
+        "chest"
+      ]
+    },
+    {
+      "id": "10085",
+      "name": "Bench Press (Wide Grip) \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "chest"
+      ]
+    },
+    {
+      "id": "10086",
+      "name": "Bench Press (Wide Grip) \u00b7 Smith Machine",
+      "mainEquipment": [
+        "Smith Machine"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "chest"
+      ]
+    },
+    {
+      "id": "10087",
+      "name": "Decline Bench Press \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [
+        "Decline Bench"
+      ],
+      "bodyParts": [
+        "chest"
+      ]
+    },
+    {
+      "id": "10088",
+      "name": "Decline Bench Press \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [
+        "Decline Bench"
+      ],
+      "bodyParts": [
+        "chest"
+      ]
+    },
+    {
+      "id": "10089",
+      "name": "Decline Bench Press \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [
+        "Decline Bench"
+      ],
+      "bodyParts": [
+        "chest"
+      ]
+    },
+    {
+      "id": "10090",
+      "name": "Decline Bench Press \u00b7 Smith Machine",
+      "mainEquipment": [
+        "Smith Machine"
+      ],
+      "supportEquipment": [
+        "Decline Bench"
+      ],
+      "bodyParts": [
+        "chest"
+      ]
+    },
+    {
+      "id": "10091",
+      "name": "Decline Bench Press (Wide Grip) \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [
+        "Decline Bench"
+      ],
+      "bodyParts": [
+        "chest"
+      ]
+    },
+    {
+      "id": "10092",
+      "name": "Floor Press \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "chest"
+      ]
+    },
+    {
+      "id": "10093",
+      "name": "Incline Bench Press \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [
+        "Incline Bench"
+      ],
+      "bodyParts": [
+        "chest"
+      ]
+    },
+    {
+      "id": "10094",
+      "name": "Incline Bench Press \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [
+        "Incline Bench"
+      ],
+      "bodyParts": [
+        "chest"
+      ]
+    },
+    {
+      "id": "10095",
+      "name": "Incline Bench Press \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [
+        "Incline Bench"
+      ],
+      "bodyParts": [
+        "chest"
+      ]
+    },
+    {
+      "id": "10096",
+      "name": "Incline Bench Press \u00b7 Smith Machine",
+      "mainEquipment": [
+        "Smith Machine"
+      ],
+      "supportEquipment": [
+        "Incline Bench"
+      ],
+      "bodyParts": [
+        "chest"
+      ]
+    },
+    {
+      "id": "10097",
+      "name": "Incline Bench Press (Close Grip) \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [
+        "Incline Bench"
+      ],
+      "bodyParts": [
+        "arms",
+        "chest"
+      ]
+    },
+    {
+      "id": "10098",
+      "name": "Incline Chest Press \u00b7 Machine",
+      "mainEquipment": [
+        "Incline Chest Press Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "chest"
+      ]
+    },
+    {
+      "id": "10099",
+      "name": "Seated Chest Press \u00b7 Machine",
+      "mainEquipment": [
+        "Chest Press Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "chest"
+      ]
+    },
+    {
+      "id": "10100",
+      "name": "Standing Chest Press \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "chest"
+      ]
+    },
+    {
+      "id": "10101",
+      "name": "Standing Chest Press \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "chest"
+      ]
+    },
+    {
+      "id": "10102",
+      "name": "Standing Decline Press \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "chest"
+      ]
+    },
+    {
+      "id": "10103",
+      "name": "Standing Incline Press \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "chest"
+      ]
+    },
+    {
+      "id": "10104",
+      "name": "Alternating V Up \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10105",
+      "name": "Bent-Knee Bicycle Crunch",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10106",
+      "name": "Bicycle Crunch \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10107",
+      "name": "Bicycle Crunch",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10108",
+      "name": "Crossbody Crunch",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10109",
+      "name": "Crunch \u00b7 Machine",
+      "mainEquipment": [
+        "Crunch Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10110",
+      "name": "Crunch",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10111",
+      "name": "Crunch Legs On Stability Ball",
+      "mainEquipment": [],
+      "supportEquipment": [
+        "Stability Ball"
+      ],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10112",
+      "name": "Decline Crunch",
+      "mainEquipment": [],
+      "supportEquipment": [
+        "Decline Bench"
+      ],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10113",
+      "name": "Decline Reverse Crunch",
+      "mainEquipment": [],
+      "supportEquipment": [
+        "Decline Bench"
+      ],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10114",
+      "name": "Gorilla Chin Crunch",
+      "mainEquipment": [],
+      "supportEquipment": [
+        "Pull-up Bar"
+      ],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10115",
+      "name": "Hanging Knee Raise",
+      "mainEquipment": [],
+      "supportEquipment": [
+        "Pull-up Bar"
+      ],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10116",
+      "name": "Hanging Leg Raise",
+      "mainEquipment": [],
+      "supportEquipment": [
+        "Pull-up Bar"
+      ],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10117",
+      "name": "Hanging Leg Raise Twist",
+      "mainEquipment": [],
+      "supportEquipment": [
+        "Pull-up Bar"
+      ],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10118",
+      "name": "Heel Touch",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10119",
+      "name": "Knee Raise",
+      "mainEquipment": [],
+      "supportEquipment": [
+        "Captain's Chair"
+      ],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10120",
+      "name": "Knee Raise Twist",
+      "mainEquipment": [],
+      "supportEquipment": [
+        "Captain's Chair"
+      ],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10121",
+      "name": "Kneeling Crunch \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10122",
+      "name": "Kneeling Crunch \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10123",
+      "name": "Long Arm Crunch",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10124",
+      "name": "Lying Knee Raise",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10125",
+      "name": "Lying Hip Raise \u00b7 Smith Machine",
+      "mainEquipment": [
+        "Smith Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10126",
+      "name": "Lying Leg Raise",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10127",
+      "name": "Oblique Crunch",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10128",
+      "name": "Oblique V Up",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10129",
+      "name": "Reverse Crunch \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10130",
+      "name": "Reverse Crunch \u00b7 Machine",
+      "mainEquipment": [
+        "Crunch Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10131",
+      "name": "Reverse Crunch",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10132",
+      "name": "Seated Crunch \u00b7 Machine",
+      "mainEquipment": [
+        "Crunch Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10133",
+      "name": "Seated In-And-Out \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10134",
+      "name": "Seated In-And-Out",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10135",
+      "name": "Sit-Up \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10136",
+      "name": "Sit-Up \u00b7 Kettlebell",
+      "mainEquipment": [
+        "Kettlebell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10137",
+      "name": "Sit-Up",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10138",
+      "name": "Sit-Up Twist",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10139",
+      "name": "Toes To Bar",
+      "mainEquipment": [],
+      "supportEquipment": [
+        "Pull-up Bar"
+      ],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10140",
+      "name": "Tuck Crunch \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10141",
+      "name": "V Up \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10142",
+      "name": "V Up \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10143",
+      "name": "V Up",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10144",
+      "name": "Band Pull Through",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back",
+        "glutes"
+      ]
+    },
+    {
+      "id": "10145",
+      "name": "Cable Pull Through",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back",
+        "glutes"
+      ]
+    },
+    {
+      "id": "10146",
+      "name": "Deadlift \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back",
+        "glutes"
+      ]
+    },
+    {
+      "id": "10147",
+      "name": "Deadlift \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back",
+        "glutes"
+      ]
+    },
+    {
+      "id": "10148",
+      "name": "Deadlift \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back",
+        "glutes"
+      ]
+    },
+    {
+      "id": "10149",
+      "name": "Deadlift \u00b7 Kettlebell",
+      "mainEquipment": [
+        "Kettlebell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back",
+        "glutes"
+      ]
+    },
+    {
+      "id": "10150",
+      "name": "Deadlift \u00b7 Smith Machine",
+      "mainEquipment": [
+        "Smith Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back",
+        "glutes"
+      ]
+    },
+    {
+      "id": "10151",
+      "name": "Good Morning \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back",
+        "glutes"
+      ]
+    },
+    {
+      "id": "10152",
+      "name": "Good Morning \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back",
+        "glutes"
+      ]
+    },
+    {
+      "id": "10153",
+      "name": "Good Morning \u00b7 Smith Machine",
+      "mainEquipment": [
+        "Smith Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back",
+        "glutes"
+      ]
+    },
+    {
+      "id": "10154",
+      "name": "Rack Pull \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back",
+        "glutes"
+      ]
+    },
+    {
+      "id": "10155",
+      "name": "Romanian Deadlift \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back",
+        "glutes"
+      ]
+    },
+    {
+      "id": "10156",
+      "name": "Romanian Deadlift \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back",
+        "glutes"
+      ]
+    },
+    {
+      "id": "10157",
+      "name": "Single Leg Deadlift \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back",
+        "glutes"
+      ]
+    },
+    {
+      "id": "10158",
+      "name": "Single Leg Deadlift \u00b7 Kettlebell",
+      "mainEquipment": [
+        "Kettlebell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back",
+        "glutes"
+      ]
+    },
+    {
+      "id": "10159",
+      "name": "Single Leg Deadlift",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back",
+        "glutes"
+      ]
+    },
+    {
+      "id": "10160",
+      "name": "Stiff Leg Deadlift \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back",
+        "legs"
+      ]
+    },
+    {
+      "id": "10161",
+      "name": "Stiff Leg Deadlift \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back",
+        "legs"
+      ]
+    },
+    {
+      "id": "10162",
+      "name": "Stiff Leg Deadlift \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back",
+        "legs"
+      ]
+    },
+    {
+      "id": "10163",
+      "name": "Stiff Leg Deadlift \u00b7 Kettlebell",
+      "mainEquipment": [
+        "Kettlebell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back",
+        "legs"
+      ]
+    },
+    {
+      "id": "10164",
+      "name": "Stiff Leg Deadlift \u00b7 Smith Machine",
+      "mainEquipment": [
+        "Smith Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back",
+        "legs"
+      ]
+    },
+    {
+      "id": "10165",
+      "name": "Sumo Deadlift \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10166",
+      "name": "Bent-over Rear Delt Row \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10167",
+      "name": "Bent-over Rear Delt Row \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10168",
+      "name": "Bent-over Rear Delt Row \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10169",
+      "name": "Bent-over Rear Delt Row \u00b7 Kettlebell",
+      "mainEquipment": [
+        "Kettlebell"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10170",
+      "name": "Bent-over Rear Delt Row \u00b7 Smith Machine",
+      "mainEquipment": [
+        "Smith Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10171",
+      "name": "Seated Rear Delt Row \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10172",
+      "name": "Standing Rear Delt Row \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10173",
+      "name": "Standing Rear Delt Row \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10174",
+      "name": "Chest Dip",
+      "mainEquipment": [],
+      "supportEquipment": [
+        "Dip Machine"
+      ],
+      "bodyParts": [
+        "chest"
+      ]
+    },
+    {
+      "id": "10175",
+      "name": "Chest Dip (Assisted)",
+      "mainEquipment": [],
+      "supportEquipment": [
+        "Dip Machine-Assisted"
+      ],
+      "bodyParts": [
+        "chest"
+      ]
+    },
+    {
+      "id": "10176",
+      "name": "Triceps Dip",
+      "mainEquipment": [],
+      "supportEquipment": [
+        "Dip Machine"
+      ],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10177",
+      "name": "Triceps Dip (Assisted)",
+      "mainEquipment": [],
+      "supportEquipment": [
+        "Dip Machine-Assisted"
+      ],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10178",
+      "name": "Triceps Dip On Bench",
+      "mainEquipment": [],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10179",
+      "name": "Triceps Dip On Floor",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10180",
+      "name": "Drag Curl \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10181",
+      "name": "Drag Curl \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10182",
+      "name": "Drag Curl \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10183",
+      "name": "Face Pull \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10184",
+      "name": "Face Pull \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10185",
+      "name": "Pull Apart \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10186",
+      "name": "Front Raise \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10187",
+      "name": "Front Raise \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10188",
+      "name": "Front Raise \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10189",
+      "name": "Front Raise \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10190",
+      "name": "Front Raise \u00b7 Plate",
+      "mainEquipment": [
+        "Plate"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10191",
+      "name": "Front Raise",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10192",
+      "name": "Incline Around the World \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [
+        "Incline Bench"
+      ],
+      "bodyParts": [
+        "chest",
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10193",
+      "name": "Crossbody Hammer Curl \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10194",
+      "name": "Hammer Curl \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10195",
+      "name": "Hammer Curl \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10196",
+      "name": "Hammer Curl \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10197",
+      "name": "Lying Leg Curl \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "legs"
+      ]
+    },
+    {
+      "id": "10198",
+      "name": "Lying Leg Curl \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "legs"
+      ]
+    },
+    {
+      "id": "10199",
+      "name": "Lying Leg Curl \u00b7 Machine",
+      "mainEquipment": [
+        "leg curl machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "legs"
+      ]
+    },
+    {
+      "id": "10200",
+      "name": "Seated Leg Curl \u00b7 Machine",
+      "mainEquipment": [
+        "leg curl machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "legs"
+      ]
+    },
+    {
+      "id": "10201",
+      "name": "Standing Single Leg Curl \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "legs"
+      ]
+    },
+    {
+      "id": "10202",
+      "name": "Standing Single Leg Curl \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "legs"
+      ]
+    },
+    {
+      "id": "10203",
+      "name": "Standing Single Leg Curl \u00b7 Machine",
+      "mainEquipment": [
+        "leg curl machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "legs"
+      ]
+    },
+    {
+      "id": "10204",
+      "name": "Standing Single Leg Curl",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "legs"
+      ]
+    },
+    {
+      "id": "10205",
+      "name": "Donkey Kick \u00b7 Machine",
+      "mainEquipment": [
+        "leg extension machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10206",
+      "name": "Donkey Kick",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10207",
+      "name": "Glute Bridge \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10208",
+      "name": "Glute Bridge",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10209",
+      "name": "Glute Bridge Feet On Bench \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10210",
+      "name": "Glute Bridge Feet On Bench",
+      "mainEquipment": [],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10211",
+      "name": "Glute Frog Bridge",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10212",
+      "name": "Glute Ham Raise",
+      "mainEquipment": [],
+      "supportEquipment": [
+        "Glute Ham Raise Bench"
+      ],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10213",
+      "name": "Glute Kickback \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10214",
+      "name": "Glute Kickback",
+      "mainEquipment": [],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10215",
+      "name": "Hip Extension \u00b7 Machine",
+      "mainEquipment": [
+        "Reverse Hyperextension Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back",
+        "glutes"
+      ]
+    },
+    {
+      "id": "10216",
+      "name": "Hip Frog Extension \u00b7 Smith Machine",
+      "mainEquipment": [
+        "Smith Machine"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "back",
+        "glutes"
+      ]
+    },
+    {
+      "id": "10217",
+      "name": "Hip Frog Extension",
+      "mainEquipment": [],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "back",
+        "glutes"
+      ]
+    },
+    {
+      "id": "10218",
+      "name": "Hip Thrust \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10219",
+      "name": "Hip Thrust \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10220",
+      "name": "Hip Thrust \u00b7 Smith Machine",
+      "mainEquipment": [
+        "Smith Machine"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10221",
+      "name": "Hip Thrust",
+      "mainEquipment": [],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10222",
+      "name": "Prone Flutter Kicks",
+      "mainEquipment": [],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10223",
+      "name": "Single Leg Hip Thrust \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10224",
+      "name": "Single Leg Plank",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10225",
+      "name": "Standing Glute Kickback \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10226",
+      "name": "Standing Glute Kickback \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10227",
+      "name": "Standing Glute Kickback \u00b7 Machine",
+      "mainEquipment": [
+        "Multi-Hip Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10228",
+      "name": "Hip Flexion \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "legs"
+      ]
+    },
+    {
+      "id": "10229",
+      "name": "Hip Flexion \u00b7 Machine",
+      "mainEquipment": [
+        "Multi-Hip Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "legs"
+      ]
+    },
+    {
+      "id": "10230",
+      "name": "Flat Around the World \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "chest",
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10231",
+      "name": "Lateral Raise \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10232",
+      "name": "Lateral Raise \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10233",
+      "name": "Lateral Raise \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10234",
+      "name": "Lateral Raise \u00b7 Kettlebell",
+      "mainEquipment": [
+        "Kettlebell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10235",
+      "name": "Lateral Raise \u00b7 Machine",
+      "mainEquipment": [
+        "Lateral Raise Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10236",
+      "name": "Lateral Raise",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10237",
+      "name": "Single Arm Lateral Raise \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10238",
+      "name": "Standing Around the World \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [
+        "Incline Bench"
+      ],
+      "bodyParts": [
+        "chest",
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10239",
+      "name": "Leg Extension \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "legs"
+      ]
+    },
+    {
+      "id": "10240",
+      "name": "Leg Extension \u00b7 Machine",
+      "mainEquipment": [
+        "leg extension machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "legs"
+      ]
+    },
+    {
+      "id": "10241",
+      "name": "Standing Leg Extension \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "legs"
+      ]
+    },
+    {
+      "id": "10242",
+      "name": "Leg Press \u00b7 Machine",
+      "mainEquipment": [
+        "leg press machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "legs"
+      ]
+    },
+    {
+      "id": "10243",
+      "name": "Leg Press \u00b7 Smith Machine",
+      "mainEquipment": [
+        "Smith Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "legs"
+      ]
+    },
+    {
+      "id": "10244",
+      "name": "Seated Leg Press \u00b7 Machine",
+      "mainEquipment": [
+        "leg press machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "legs"
+      ]
+    },
+    {
+      "id": "10245",
+      "name": "Backward Lunge \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10246",
+      "name": "Backward Lunge \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10247",
+      "name": "Backward Lunge \u00b7 Kettlebell",
+      "mainEquipment": [
+        "Kettlebell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10248",
+      "name": "Backward Lunge \u00b7 Smith Machine",
+      "mainEquipment": [
+        "Smith Machine"
+      ],
+      "supportEquipment": [
+        "Step"
+      ],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10249",
+      "name": "Backward Lunge",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10250",
+      "name": "Backward Lunge with Leg Lift",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10251",
+      "name": "Bulgarian Split Squat \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10252",
+      "name": "Bulgarian Split Squat \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10253",
+      "name": "Bulgarian Split Squat",
+      "mainEquipment": [],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10254",
+      "name": "Curtsey Lunge \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10255",
+      "name": "Curtsey Lunge \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10256",
+      "name": "Curtsey Lunge \u00b7 Kettlebell",
+      "mainEquipment": [
+        "Kettlebell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10257",
+      "name": "Curtsey Lunge",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10258",
+      "name": "Lunge \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10259",
+      "name": "Lunge \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10260",
+      "name": "Lunge \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10261",
+      "name": "Lunge \u00b7 Kettlebell",
+      "mainEquipment": [
+        "Kettlebell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10262",
+      "name": "Lunge",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10263",
+      "name": "Side Lunge \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10264",
+      "name": "Side Lunge \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10265",
+      "name": "Side Lunge \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10266",
+      "name": "Side Lunge \u00b7 Kettlebell",
+      "mainEquipment": [
+        "Kettlebell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10267",
+      "name": "Side Lunge",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10268",
+      "name": "Split Squat \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10269",
+      "name": "Split Squat \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10270",
+      "name": "Split Squat \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10271",
+      "name": "Split Squat \u00b7 Smith Machine",
+      "mainEquipment": [
+        "Smith Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10272",
+      "name": "Split Squat",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10273",
+      "name": "Step-up \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10274",
+      "name": "Step-up \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10275",
+      "name": "Lateral Step-up \u00b7 Smith Machine",
+      "mainEquipment": [
+        "Smith Machine"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10276",
+      "name": "Step-up",
+      "mainEquipment": [],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10277",
+      "name": "Reverse Wrist Curl \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10278",
+      "name": "Reverse Wrist Curl \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10279",
+      "name": "Reverse Wrist Curl \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10280",
+      "name": "Reverse Wrist Curl \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10281",
+      "name": "Wrist Roller \u00b7 Plate",
+      "mainEquipment": [
+        "Plate"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10282",
+      "name": "Wrist Curl \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10283",
+      "name": "Wrist Curl \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10284",
+      "name": "Wrist Curl \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10285",
+      "name": "Wrist Curl \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10286",
+      "name": "Ab Wheel",
+      "mainEquipment": [
+        "Wheel Roller"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10287",
+      "name": "Bent-Knee Side Plank",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10288",
+      "name": "Crossbody Mountain Climber",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10289",
+      "name": "Kneeling Plank",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10290",
+      "name": "Mountain Climber",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10291",
+      "name": "Plank",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10292",
+      "name": "Reverse Plank",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10293",
+      "name": "Side Bridge",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10294",
+      "name": "Side Plank",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10295",
+      "name": "Glute Bridge \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10296",
+      "name": "Straight Arm Plank",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10297",
+      "name": "Bench Jump",
+      "mainEquipment": [],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10298",
+      "name": "Burpee",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "full body"
+      ]
+    },
+    {
+      "id": "10300",
+      "name": "Jump Squat \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10301",
+      "name": "Jump Squat \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10302",
+      "name": "Jump Squat",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10303",
+      "name": "Lateral Bench Jump",
+      "mainEquipment": [],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10304",
+      "name": "Kneeling Pull-down \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10305",
+      "name": "Lat Pulldown \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10306",
+      "name": "Lat Pulldown \u00b7 Machine",
+      "mainEquipment": [
+        "Lat Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10307",
+      "name": "Lat Pulldown (Close Grip) \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10308",
+      "name": "Lat Pulldown (Close Grip) \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10309",
+      "name": "Lat Pulldown (Reverse Grip) \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10310",
+      "name": "Lat Pulldown (Reverse Grip) \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10311",
+      "name": "Lat Pulldown (Straight Arm) \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10312",
+      "name": "Lat Pulldown (Straight Arm) \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10313",
+      "name": "Lat Pulldown (Wide Grip) \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10314",
+      "name": "Lat Pulldown With Twist \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10315",
+      "name": "Single Arm Lat Pulldown \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10316",
+      "name": "Bent-Arm Pullover \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "arms",
+        "back"
+      ]
+    },
+    {
+      "id": "10317",
+      "name": "Decline Bench Pullover \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [
+        "Decline Bench"
+      ],
+      "bodyParts": [
+        "back",
+        "chest"
+      ]
+    },
+    {
+      "id": "10318",
+      "name": "Decline Bent-Arm Pullover \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [
+        "Decline Bench"
+      ],
+      "bodyParts": [
+        "arms",
+        "back"
+      ]
+    },
+    {
+      "id": "10319",
+      "name": "Floor Bent-Arm Pullover \u00b7 Kettlebell",
+      "mainEquipment": [
+        "Kettlebell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "arms",
+        "back"
+      ]
+    },
+    {
+      "id": "10320",
+      "name": "Pullover \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "back",
+        "chest"
+      ]
+    },
+    {
+      "id": "10321",
+      "name": "Pullover \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "back",
+        "chest"
+      ]
+    },
+    {
+      "id": "10322",
+      "name": "Pullover \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "back",
+        "chest"
+      ]
+    },
+    {
+      "id": "10323",
+      "name": "Pullover \u00b7 Machine",
+      "mainEquipment": [
+        "Pullover Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back",
+        "chest"
+      ]
+    },
+    {
+      "id": "10324",
+      "name": "Chin Up",
+      "mainEquipment": [],
+      "supportEquipment": [
+        "Pull-up Bar"
+      ],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10325",
+      "name": "Chin Up (Assisted)",
+      "mainEquipment": [],
+      "supportEquipment": [
+        "Pull-up Bar-Assisted"
+      ],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10326",
+      "name": "Muscle Up",
+      "mainEquipment": [],
+      "supportEquipment": [
+        "Pull-up Bar"
+      ],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10327",
+      "name": "Pull Up \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [
+        "Pull-up Bar"
+      ],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10328",
+      "name": "Pull Up \u00b7 Plate",
+      "mainEquipment": [
+        "Plate"
+      ],
+      "supportEquipment": [
+        "Pull-up Bar"
+      ],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10329",
+      "name": "Pull Up",
+      "mainEquipment": [],
+      "supportEquipment": [
+        "Pull-up Bar"
+      ],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10330",
+      "name": "Pull Up (Assisted)",
+      "mainEquipment": [],
+      "supportEquipment": [
+        "Pull-up Bar-Assisted"
+      ],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10331",
+      "name": "Pull Up (Close Grip)",
+      "mainEquipment": [],
+      "supportEquipment": [
+        "Pull-up Bar"
+      ],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10332",
+      "name": "Pull Up (Reverse Grip)",
+      "mainEquipment": [],
+      "supportEquipment": [
+        "Pull-up Bar"
+      ],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10333",
+      "name": "Pull Up (Wide Grip)",
+      "mainEquipment": [],
+      "supportEquipment": [
+        "Pull-up Bar"
+      ],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10334",
+      "name": "Triceps Pushdown \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10335",
+      "name": "Triceps Pushdown \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10336",
+      "name": "Close-Grip Push-up",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "chest",
+        "arms"
+      ]
+    },
+    {
+      "id": "10337",
+      "name": "Decline Push-Up",
+      "mainEquipment": [],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "chest"
+      ]
+    },
+    {
+      "id": "10338",
+      "name": "Diamond Push-up",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "chest",
+        "arms"
+      ]
+    },
+    {
+      "id": "10339",
+      "name": "Incline Push-Up",
+      "mainEquipment": [],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "chest"
+      ]
+    },
+    {
+      "id": "10340",
+      "name": "Knee Push-up",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "chest"
+      ]
+    },
+    {
+      "id": "10341",
+      "name": "Pike Push-up",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "arms",
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10342",
+      "name": "Pike Push-up Feet On Bench",
+      "mainEquipment": [],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "arms",
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10343",
+      "name": "Power Push Away",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "chest",
+        "back"
+      ]
+    },
+    {
+      "id": "10344",
+      "name": "Push-Up \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "chest"
+      ]
+    },
+    {
+      "id": "10345",
+      "name": "Push-Up",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "chest",
+        "arms"
+      ]
+    },
+    {
+      "id": "10346",
+      "name": "Push-Up to Side Plank",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "arms",
+        "shoulders",
+        "chest"
+      ]
+    },
+    {
+      "id": "10347",
+      "name": "Spiderman Push-up",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "chest",
+        "glutes"
+      ]
+    },
+    {
+      "id": "10348",
+      "name": "Wall Push-up",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "chest"
+      ]
+    },
+    {
+      "id": "10349",
+      "name": "Wide Arm Push-up",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "chest"
+      ]
+    },
+    {
+      "id": "10350",
+      "name": "Push-Up Row \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back",
+        "chest"
+      ]
+    },
+    {
+      "id": "10351",
+      "name": "Renegade Row \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back",
+        "core"
+      ]
+    },
+    {
+      "id": "10352",
+      "name": "Renegade Row \u00b7 Kettlebell",
+      "mainEquipment": [
+        "Kettlebell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back",
+        "core"
+      ]
+    },
+    {
+      "id": "10353",
+      "name": "Reverse Concentration Curl \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10354",
+      "name": "Reverse Curl \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10355",
+      "name": "Reverse Curl \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10356",
+      "name": "Reverse Curl \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10357",
+      "name": "Reverse Curl \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10358",
+      "name": "Bent-over Reverse Fly \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10359",
+      "name": "Bent-over Reverse Fly \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10360",
+      "name": "Bent-over Reverse Fly \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10361",
+      "name": "Incline Reverse Fly \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [
+        "Incline Bench"
+      ],
+      "bodyParts": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10362",
+      "name": "Lying Reverse Fly",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10363",
+      "name": "Seated Reverse Fly \u00b7 Machine",
+      "mainEquipment": [
+        "Pec Deck Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10364",
+      "name": "Standing Backhand Raise",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10365",
+      "name": "Standing Reverse Fly \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10366",
+      "name": "Cuban Rotation \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10367",
+      "name": "Cuban Rotation \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10368",
+      "name": "Cuban Rotation",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10369",
+      "name": "External Rotation \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back",
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10370",
+      "name": "External Rotation \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back",
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10371",
+      "name": "External Rotation \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back",
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10372",
+      "name": "Internal Rotation \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back",
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10373",
+      "name": "Internal Rotation \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back",
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10374",
+      "name": "Bent-over Row \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10375",
+      "name": "Bent-over Row \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10376",
+      "name": "Bent-over Row \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10377",
+      "name": "Bent-over Row \u00b7 Kettlebell",
+      "mainEquipment": [
+        "Kettlebell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10378",
+      "name": "Bent-over Row \u00b7 Smith Machine",
+      "mainEquipment": [
+        "Smith Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10379",
+      "name": "Bent-over Row (Reverse Grip) \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10380",
+      "name": "Bent-over Row (Reverse Grip) \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10381",
+      "name": "Bent-over Row With Twist \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10382",
+      "name": "Incline Row \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [
+        "Incline Bench"
+      ],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10383",
+      "name": "Incline Row \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [
+        "Incline Bench"
+      ],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10384",
+      "name": "Incline Row \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [
+        "Incline Bench"
+      ],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10385",
+      "name": "Inverted Row",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10386",
+      "name": "Inverted Row (Reverse Grip)",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10387",
+      "name": "Pendlay Row \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10388",
+      "name": "Row in Doorway",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10389",
+      "name": "Seated Row \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10390",
+      "name": "Seated Row \u00b7 Machine",
+      "mainEquipment": [
+        "Seated Row Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10391",
+      "name": "Seated Row (Close Grip) \u00b7 Machine",
+      "mainEquipment": [
+        "Seated Row Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10392",
+      "name": "Seated Row (Wide Grip) \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10393",
+      "name": "Seated Row With Twist \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10394",
+      "name": "Single Arm Bent-over Row \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10395",
+      "name": "Single Arm Bent-over Row \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10396",
+      "name": "Single Arm Bent-over Row \u00b7 Kettlebell",
+      "mainEquipment": [
+        "Kettlebell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10397",
+      "name": "Standing Row \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10398",
+      "name": "Standing Row",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10399",
+      "name": "Supine Floor Row",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10400",
+      "name": "Arnold Press \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10401",
+      "name": "Overhead Press \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10402",
+      "name": "Overhead Press \u00b7 Kettlebell",
+      "mainEquipment": [
+        "Kettlebell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10403",
+      "name": "Overhead Press (Close Grip) \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10404",
+      "name": "Overhead Press (Wide Grip) \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10405",
+      "name": "Overhead Press \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10406",
+      "name": "Overhead Press \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10407",
+      "name": "Overhead Press \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10408",
+      "name": "Overhead Press \u00b7 Smith Machine",
+      "mainEquipment": [
+        "Smith Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10409",
+      "name": "Overhead Press",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10411",
+      "name": "Seated Overhead Press \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10412",
+      "name": "Seated Overhead Press \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10413",
+      "name": "Seated Overhead Press \u00b7 Machine",
+      "mainEquipment": [
+        "Shoulder Press Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10414",
+      "name": "Seated Overhead Press \u00b7 Smith Machine",
+      "mainEquipment": [
+        "Smith Machine"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10415",
+      "name": "Twisting Overhead Press \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10416",
+      "name": "Twisting Overhead Press \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10417",
+      "name": "Shrug \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10418",
+      "name": "Shrug \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10419",
+      "name": "Shrug \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10420",
+      "name": "Shrug \u00b7 Machine",
+      "mainEquipment": [
+        "Lever Shrug Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10421",
+      "name": "Shrug \u00b7 Smith Machine",
+      "mainEquipment": [
+        "Smith Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10422",
+      "name": "Shrug",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back"
+      ]
+    },
+    {
+      "id": "10423",
+      "name": "Bench Pistol Squat",
+      "mainEquipment": [],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10424",
+      "name": "Bench Squat \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10425",
+      "name": "Bench Squat \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10426",
+      "name": "Bench Squat",
+      "mainEquipment": [],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10427",
+      "name": "Front Squat \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10428",
+      "name": "Front Squat \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10429",
+      "name": "Front Squat \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10430",
+      "name": "Front Squat \u00b7 Kettlebell",
+      "mainEquipment": [
+        "Kettlebell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10431",
+      "name": "Front Squat \u00b7 Smith Machine",
+      "mainEquipment": [
+        "Smith Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10432",
+      "name": "Hack Squat \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10433",
+      "name": "Hack Squat \u00b7 Machine",
+      "mainEquipment": [
+        "Hack Squat Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10434",
+      "name": "Pistol Squat",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10435",
+      "name": "Squat \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10436",
+      "name": "Squat \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10437",
+      "name": "Squat \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10438",
+      "name": "Squat \u00b7 Machine",
+      "mainEquipment": [
+        "Lever Squat Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10439",
+      "name": "Squat \u00b7 Smith Machine",
+      "mainEquipment": [
+        "Smith Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10440",
+      "name": "Squat",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10441",
+      "name": "Squat Pulse",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10442",
+      "name": "Squat Row \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back",
+        "glutes"
+      ]
+    },
+    {
+      "id": "10443",
+      "name": "Sumo Squat \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10444",
+      "name": "Sumo Squat \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10445",
+      "name": "Sumo Squat \u00b7 Kettlebell",
+      "mainEquipment": [
+        "Kettlebell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10446",
+      "name": "Sumo Squat \u00b7 Smith Machine",
+      "mainEquipment": [
+        "Smith Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10447",
+      "name": "Sumo Squat",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    },
+    {
+      "id": "10448",
+      "name": "Kneeling Triceps Extension",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10449",
+      "name": "Overhead Triceps Extension \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10450",
+      "name": "Overhead Triceps Extension \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10451",
+      "name": "Overhead Triceps Extension \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10452",
+      "name": "Overhead Triceps Extension \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10453",
+      "name": "Skull Crusher \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10454",
+      "name": "Skull Crusher \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10455",
+      "name": "Skull Crusher \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10456",
+      "name": "Skull Crusher \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10457",
+      "name": "Triceps Extension \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10458",
+      "name": "Triceps Extension \u00b7 Machine",
+      "mainEquipment": [
+        "Tricep Extension Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10459",
+      "name": "Triceps Kickback \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10460",
+      "name": "Triceps Kickback \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10461",
+      "name": "Triceps Kickback \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [
+        "Flat Bench"
+      ],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10462",
+      "name": "Bent-Knee Wipers",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10463",
+      "name": "Down-Up Twist \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10464",
+      "name": "Down-Up Twist \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10465",
+      "name": "Kneeling Torso Rotation \u00b7 Machine",
+      "mainEquipment": [
+        "Torso Rotation Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10466",
+      "name": "Russian Twist \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10467",
+      "name": "Russian Twist",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10468",
+      "name": "Seated Torso Rotation \u00b7 Machine",
+      "mainEquipment": [
+        "Torso Rotation Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10469",
+      "name": "Standing Torso Rotation \u00b7 Machine",
+      "mainEquipment": [
+        "Torso Rotation Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10470",
+      "name": "Standing Twist \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10471",
+      "name": "Standing Twist \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10472",
+      "name": "Up-Down Twist \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10473",
+      "name": "Up-Down Twist \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10474",
+      "name": "Up-Down Twist \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10475",
+      "name": "Wipers",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "core"
+      ]
+    },
+    {
+      "id": "10476",
+      "name": "Upright Row \u00b7 Band",
+      "mainEquipment": [
+        "Handle Band"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "shoulders",
+        "back"
+      ]
+    },
+    {
+      "id": "10477",
+      "name": "Upright Row \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back",
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10478",
+      "name": "Upright Row \u00b7 Cable",
+      "mainEquipment": [
+        "Cable Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back",
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10479",
+      "name": "Upright Row \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "shoulders",
+        "back"
+      ]
+    },
+    {
+      "id": "10480",
+      "name": "Upright Row \u00b7 Smith Machine",
+      "mainEquipment": [
+        "Smith Machine"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "back",
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10481",
+      "name": "Alternating Punch",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "arms",
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10482",
+      "name": "Arm Circles",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10483",
+      "name": "Ball Slams",
+      "mainEquipment": [],
+      "supportEquipment": [
+        "Medicine Ball"
+      ],
+      "bodyParts": [
+        "full body"
+      ]
+    },
+    {
+      "id": "10484",
+      "name": "Boxer Shuffle",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "legs"
+      ]
+    },
+    {
+      "id": "10485",
+      "name": "Butt Kicks",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "legs"
+      ]
+    },
+    {
+      "id": "10486",
+      "name": "Elbow Arm Circles",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "shoulders"
+      ]
+    },
+    {
+      "id": "10487",
+      "name": "High Knee Skips",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "full body"
+      ]
+    },
+    {
+      "id": "10488",
+      "name": "Jumping Jack",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "full body"
+      ]
+    },
+    {
+      "id": "10489",
+      "name": "Prayer Push",
+      "mainEquipment": [],
+      "supportEquipment": [],
+      "bodyParts": [
+        "shoulders",
+        "chest"
+      ]
+    },
+    {
+      "id": "10490",
+      "name": "Clean \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "olympic"
+      ]
+    },
+    {
+      "id": "10491",
+      "name": "Clean and Press \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "olympic"
+      ]
+    },
+    {
+      "id": "10492",
+      "name": "Clean and Press \u00b7 Kettlebell",
+      "mainEquipment": [
+        "Kettlebell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "olympic"
+      ]
+    },
+    {
+      "id": "10493",
+      "name": "Deadlift High Pull \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "olympic"
+      ]
+    },
+    {
+      "id": "10494",
+      "name": "Farmer's Carry \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "full body"
+      ]
+    },
+    {
+      "id": "10495",
+      "name": "Farmer's Carry \u00b7 Kettlebell",
+      "mainEquipment": [
+        "Kettlebell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "full body"
+      ]
+    },
+    {
+      "id": "10496",
+      "name": "Hang Clean \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "olympic"
+      ]
+    },
+    {
+      "id": "10497",
+      "name": "Hang Snatch \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "olympic"
+      ]
+    },
+    {
+      "id": "10498",
+      "name": "Overhead Squat \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "olympic"
+      ]
+    },
+    {
+      "id": "10499",
+      "name": "Power Clean \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "olympic"
+      ]
+    },
+    {
+      "id": "10500",
+      "name": "Power Snatch \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "olympic"
+      ]
+    },
+    {
+      "id": "10501",
+      "name": "Push Press \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "olympic"
+      ]
+    },
+    {
+      "id": "10502",
+      "name": "Snatch \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "olympic"
+      ]
+    },
+    {
+      "id": "10503",
+      "name": "Snatch Press Under \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "olympic"
+      ]
+    },
+    {
+      "id": "10504",
+      "name": "Snatch Pull \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "olympic"
+      ]
+    },
+    {
+      "id": "10505",
+      "name": "Split Jerk \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "olympic"
+      ]
+    },
+    {
+      "id": "10507",
+      "name": "Dumbbell Swing",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "full body"
+      ]
+    },
+    {
+      "id": "10508",
+      "name": "Kettlebell Swing",
+      "mainEquipment": [
+        "Kettlebell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "full body"
+      ]
+    },
+    {
+      "id": "10509",
+      "name": "Thruster \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "olympic"
+      ]
+    },
+    {
+      "id": "10510",
+      "name": "Thruster \u00b7 Kettlebell",
+      "mainEquipment": [
+        "Kettlebell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "olympic"
+      ]
+    },
+    {
+      "id": "10511",
+      "name": "Turkish Get Up \u00b7 Kettlebell",
+      "mainEquipment": [
+        "Kettlebell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "olympic"
+      ]
+    },
+    {
+      "id": "10512",
+      "name": "Wide Curl \u00b7 Barbell",
+      "mainEquipment": [
+        "barbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "arms"
+      ]
+    },
+    {
+      "id": "10513",
+      "name": "Backward Lunge \u00b7 Dumbbell",
+      "mainEquipment": [
+        "dumbbell"
+      ],
+      "supportEquipment": [],
+      "bodyParts": [
+        "glutes",
+        "legs"
+      ]
+    }
+  ]
+}

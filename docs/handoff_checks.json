@@ -1,0 +1,23 @@
+{
+  "passed": [
+    "APK SHA-256 matches original",
+    "510 unique catalog IDs",
+    "Portable REA checker validates source revision, build and engine hash",
+    "Project Codex MCP config generation and idempotence",
+    "Local MCP handshake and 274-tool discovery",
+    "Relative input path and evidence import",
+    "Routine-save method and reference inspection",
+    "Evidence checkpoint export",
+    "JavaScript syntax check",
+    "Python compilation check"
+  ],
+  "not_tested": [
+    "Fresh full dependency installation in a new operating system",
+    "React app build: app not scaffolded",
+    "Firebase emulator rules: rules not implemented",
+    "Real Google OAuth",
+    "Cloud deployment",
+    "Reference-app runtime on a device"
+  ],
+  "scope": "Project handoff with working research tooling; application work remains in the roadmap."
+}

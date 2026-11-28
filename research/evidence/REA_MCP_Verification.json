@@ -1,0 +1,121 @@
+{
+  "status": "verified",
+  "source_repository": "https://github.com/morluto/rea",
+  "source_commit": "21cfc809bc9465b4c39d0f14874bdbbd58159f44",
+  "source_tree_changes": [],
+  "server": {
+    "name": "rea",
+    "version": "6.10.1"
+  },
+  "advertised_tool_count": 274,
+  "client_route": "local stdio MCP client; not a hot-added ChatGPT tool namespace",
+  "build": "npm run build:cached: 3 tasks successful",
+  "android_engine": {
+    "name": "jadx-headless-mcp",
+    "version": "0.8.0",
+    "sha256": "4b9a01c23845c123c217840182d2b5f2c26a7ca20dec3d08810b310fc80a2372"
+  },
+  "target": {
+    "filename": "Gym Workout-1.6.5.apk",
+    "sha256": "be7b675576faedbc73bb042ad9dbecf57eaffcd6bae56072ac563a736f314204",
+    "executed": false
+  },
+  "checks": [
+    {
+      "operation": "inspect_android_class",
+      "arguments": {
+        "path": "/workspace/scratch/de1b1bfde7f4/upload/Gym Workout-1.6.5.apk",
+        "class_name": "com.gymworkout.model.GymExercise",
+        "detail": "summary",
+        "view": {
+          "kind": "android-class",
+          "facet": "methods",
+          "names": [
+            "isFree"
+          ],
+          "limit": 10
+        }
+      },
+      "passed": true,
+      "elapsed_ms": 12509,
+      "evidence_id": "ev_7add6ee7aed3b8fb734f8ce899dd6450ed48b541d151efc0764bb2b3aa3cef4f",
+      "parent_evidence_id": "ev_02a093ed416fe38d5cb3ffc509919a5d7bd24621389f1231e6efe8ddd3302e4a",
+      "result_summary": null
+    },
+    {
+      "operation": "inspect_android_method",
+      "arguments": {
+        "path": "/workspace/scratch/de1b1bfde7f4/upload/Gym Workout-1.6.5.apk",
+        "class_name": "com.gymworkout.model.GymExercise",
+        "method_name": "isFree",
+        "detail": "summary"
+      },
+      "passed": true,
+      "elapsed_ms": 643,
+      "evidence_id": "ev_f009cb05817fa520e266e629069beb2afb311239bd389146e5dfbfc637708941",
+      "parent_evidence_id": "ev_5e2cae6b877c1b83e4f9de6564146dbbdbd17c6cdbfaed8b625e4ce987f786ba",
+      "result_summary": null
+    },
+    {
+      "operation": "search_android_classes",
+      "arguments": {
+        "path": "/workspace/scratch/de1b1bfde7f4/upload/Gym Workout-1.6.5.apk",
+        "query": "jw2",
+        "limit": 10
+      },
+      "passed": true,
+      "elapsed_ms": 99,
+      "evidence_id": "ev_f5f2ff5816a16e40468c88f316393710ac855cfc987927c6eec7b6694cb5c1ff",
+      "parent_evidence_id": null,
+      "result_summary": null
+    },
+    {
+      "operation": "import_evidence_bundle",
+      "arguments": {
+        "path": "/workspace/scratch/de1b1bfde7f4/analysis/rea-mcp/verified/investigation-evidence-1795885962589.json"
+      },
+      "passed": true,
+      "elapsed_ms": 1673,
+      "evidence_id": null,
+      "parent_evidence_id": null,
+      "result_summary": {
+        "imported": 6,
+        "unknowns_added": 0,
+        "total": 6
+      }
+    },
+    {
+      "operation": "inspect_android_package",
+      "arguments": {
+        "path": "/workspace/scratch/de1b1bfde7f4/upload/Gym Workout-1.6.5.apk",
+        "detail": "summary"
+      },
+      "passed": true,
+      "elapsed_ms": 11576,
+      "evidence_id": "ev_45fa7659409492a8fff53e4a599ef10c1fcfd1315bf1e2ce9321c34b3301689e",
+      "parent_evidence_id": "ev_297333b6e878e4b35ab7a11acd4a9b2d4f279aa0cc91982b63817831767ede30",
+      "result_summary": null
+    }
+  ],
+  "checkpoint": {
+    "cleared_evidence_records": 8,
+    "cleared_unknown_revisions": 0,
+    "cleared_unknown_heads": 0,
+    "retained_target": false,
+    "saved_bundle": {
+      "path": "/workspace/scratch/de1b1bfde7f4/analysis/rea-mcp/resumed/investigation-evidence-1795886019962.json",
+      "bytes": 290502,
+      "records": 8,
+      "unknowns": 0
+    }
+  },
+  "bundle_filename": "REA_MCP_Evidence.json",
+  "bundle_sha256": "289a3d5cf63409196d3adc0c59d56a521171b0d41f5f304a3f5515168f6957fe",
+  "cleanup": "reset_investigation saved and cleared evidence; client and stdio transport closed",
+  "limitations": [
+    "Static APK analysis only; no device or emulator connection.",
+    "No APK signature/authenticity verification.",
+    "Advertised tools may require additional providers.",
+    "The original full upstream skill was rejected; the focused Android skill remains installed."
+  ]
+}

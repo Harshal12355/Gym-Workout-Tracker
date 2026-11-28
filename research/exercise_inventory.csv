@@ -1,0 +1,511 @@
+exercise_id,name,main_equipment,support_equipment,body_part_ids,muscle_tag_ids,unit_field,instruction_present,guide_tip_count,in_bundled_free_allowlist,in_bundled_hot_list,baseline_free_by_static_rule,entitlement_note
+10321,Pullover · Cable,Cable Machine,Flat Bench,3 | 4,13 | 17,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10338,Diamond Push-up,,,4 | 1,13 | 20,,True,6,False,False,False,Bundled baseline only; live configuration/account may differ
+10339,Incline Push-Up,,Flat Bench,4,14,,True,5,False,True,True,Bundled baseline only; live configuration/account may differ
+10340,Knee Push-up,,,4,13,,True,5,True,False,True,Bundled baseline only; live configuration/account may differ
+10341,Pike Push-up,,,1 | 2,25 | 20,,True,4,True,False,True,Bundled baseline only; live configuration/account may differ
+10342,Pike Push-up Feet On Bench,,Flat Bench,1 | 2,25 | 20,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10343,Power Push Away,,,4 | 3,17 | 13,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10344,Push-Up · Band,Handle Band,,4,13,,True,5,True,False,True,Bundled baseline only; live configuration/account may differ
+10345,Push-Up,,,4 | 1,13 | 20,,True,5,True,True,True,Bundled baseline only; live configuration/account may differ
+10346,Push-Up to Side Plank,,,1 | 2 | 4,13 | 20 | 25,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10347,Spiderman Push-up,,,4 | 6,13 | 20,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10348,Wall Push-up,,,4,14,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10349,Wide Arm Push-up,,,4,13,,True,5,True,False,True,Bundled baseline only; live configuration/account may differ
+10350,Push-Up Row · Dumbbell,dumbbell,,3 | 4,12 | 13 | 14 | 17 | 20 | 23,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10337,Decline Push-Up,,Flat Bench,4,12,,True,5,True,True,True,Bundled baseline only; live configuration/account may differ
+10336,Close-Grip Push-up,,,4 | 1,20,,True,6,True,False,True,Bundled baseline only; live configuration/account may differ
+10335,Triceps Pushdown · Cable,Cable Machine,,1,20,,True,5,True,True,True,Bundled baseline only; live configuration/account may differ
+10322,Pullover · Dumbbell,dumbbell,Flat Bench,3 | 4,13 | 17,,True,4,True,True,True,Bundled baseline only; live configuration/account may differ
+10323,Pullover · Machine,Pullover Machine,,3 | 4,12 | 17,,True,3,False,False,False,Bundled baseline only; live configuration/account may differ
+10324,Chin Up,,Pull-up Bar,3,17,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10325,Chin Up (Assisted),,Pull-up Bar-Assisted,3,17,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10326,Muscle Up,,Pull-up Bar,3,16 | 17 | 27 | 19 | 20,,True,6,False,False,False,Bundled baseline only; live configuration/account may differ
+10327,Pull Up · Band,Handle Band,Pull-up Bar,3,17,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10328,Pull Up · Plate,Plate,Pull-up Bar,3,17,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10329,Pull Up,,Pull-up Bar,3,17,,True,5,True,True,True,Bundled baseline only; live configuration/account may differ
+10330,Pull Up (Assisted),,Pull-up Bar-Assisted,3,17,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10331,Pull Up (Close Grip),,Pull-up Bar,3,17,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10332,Pull Up (Reverse Grip),,Pull-up Bar,3,17,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10333,Pull Up (Wide Grip),,Pull-up Bar,3,17,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10334,Triceps Pushdown · Band,Handle Band,,1,20,,True,5,True,False,True,Bundled baseline only; live configuration/account may differ
+10351,Renegade Row · Dumbbell,dumbbell,,3 | 5,8 | 16 | 17,,True,5,False,True,True,Bundled baseline only; live configuration/account may differ
+10352,Renegade Row · Kettlebell,Kettlebell,,3 | 5,8 | 16 | 17,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10353,Reverse Concentration Curl · Dumbbell,dumbbell,Flat Bench,1,19,,True,6,False,False,False,Bundled baseline only; live configuration/account may differ
+10370,External Rotation · Cable,Cable Machine,,3 | 2,28 | 27,,True,3,False,True,True,Bundled baseline only; live configuration/account may differ
+10371,External Rotation · Dumbbell,dumbbell,,3 | 2,28 | 27,,True,3,False,False,False,Bundled baseline only; live configuration/account may differ
+10372,Internal Rotation · Band,Handle Band,,3 | 2,28 | 25,,True,3,True,False,True,Bundled baseline only; live configuration/account may differ
+10373,Internal Rotation · Cable,Cable Machine,,3 | 2,28 | 25,,True,3,False,True,True,Bundled baseline only; live configuration/account may differ
+10374,Bent-over Row · Band,Handle Band,,3,16 | 17,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10375,Bent-over Row · Barbell,barbell,,3,16 | 17,,True,4,True,True,True,Bundled baseline only; live configuration/account may differ
+10376,Bent-over Row · Dumbbell,dumbbell,,3,16 | 17,,True,4,True,True,True,Bundled baseline only; live configuration/account may differ
+10377,Bent-over Row · Kettlebell,Kettlebell,,3,16 | 17,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10378,Bent-over Row · Smith Machine,Smith Machine,,3,16 | 17,,True,4,False,True,True,Bundled baseline only; live configuration/account may differ
+10379,Bent-over Row (Reverse Grip) · Barbell,barbell,,3,16 | 17,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10380,Bent-over Row (Reverse Grip) · Dumbbell,dumbbell,,3,16 | 17,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10381,Bent-over Row With Twist · Band,Handle Band,,3,16 | 17 | 28,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10382,Incline Row · Barbell,barbell,Incline Bench,3,16 | 17,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10369,External Rotation · Band,Handle Band,,3 | 2,28 | 27,,True,3,True,False,True,Bundled baseline only; live configuration/account may differ
+10368,Cuban Rotation,,,3,28,,True,4,True,False,True,Bundled baseline only; live configuration/account may differ
+10367,Cuban Rotation · Dumbbell,dumbbell,,3,28,,True,5,True,False,True,Bundled baseline only; live configuration/account may differ
+10354,Reverse Curl · Band,Handle Band,,1,19,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10355,Reverse Curl · Barbell,barbell,,1,19,,True,5,True,True,True,Bundled baseline only; live configuration/account may differ
+10356,Reverse Curl · Cable,Cable Machine,,1,19,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10357,Reverse Curl · Dumbbell,dumbbell,,1,19,,True,5,False,True,True,Bundled baseline only; live configuration/account may differ
+10358,Bent-over Reverse Fly · Band,Handle Band,,2,27,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10359,Bent-over Reverse Fly · Cable,Cable Machine,,2,27,,True,4,False,True,True,Bundled baseline only; live configuration/account may differ
+10360,Bent-over Reverse Fly · Dumbbell,dumbbell,,2,27,,True,4,True,True,True,Bundled baseline only; live configuration/account may differ
+10361,Incline Reverse Fly · Dumbbell,dumbbell,Incline Bench,2,27,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10362,Lying Reverse Fly,,,2,27,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10363,Seated Reverse Fly · Machine,Pec Deck Machine,,2,27,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10364,Standing Backhand Raise,,,2,27,,True,3,False,False,False,Bundled baseline only; live configuration/account may differ
+10365,Standing Reverse Fly · Band,Handle Band,,2,27,,True,3,False,False,False,Bundled baseline only; live configuration/account may differ
+10366,Cuban Rotation · Band,Handle Band,,3,28,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10383,Incline Row · Cable,Cable Machine,Incline Bench,3,16 | 17,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10320,Pullover · Barbell,barbell,Flat Bench,3 | 4,13 | 17,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10256,Curtsey Lunge · Kettlebell,Kettlebell,,6 | 7,1 | 2 | 3 | 6,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10273,Step-up · Barbell,barbell,Flat Bench,6 | 7,1 | 3,,True,4,False,True,True,Bundled baseline only; live configuration/account may differ
+10274,Step-up · Dumbbell,dumbbell,Flat Bench,6 | 7,1 | 3,,True,4,False,True,True,Bundled baseline only; live configuration/account may differ
+10275,Lateral Step-up · Smith Machine,Smith Machine,Flat Bench,6 | 7,1 | 3,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10276,Step-up,,Flat Bench,6 | 7,1 | 3,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10277,Reverse Wrist Curl · Band,Handle Band,Flat Bench,1,21,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10278,Reverse Wrist Curl · Barbell,barbell,Flat Bench,1,21,,True,4,False,True,True,Bundled baseline only; live configuration/account may differ
+10279,Reverse Wrist Curl · Cable,Cable Machine,Flat Bench,1,21,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10280,Reverse Wrist Curl · Dumbbell,dumbbell,Flat Bench,1,21,,True,4,False,True,True,Bundled baseline only; live configuration/account may differ
+10281,Wrist Roller · Plate,Plate,,1,21,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10282,Wrist Curl · Band,Handle Band,Flat Bench,1,21,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10283,Wrist Curl · Barbell,barbell,Flat Bench,1,21,,True,4,False,True,True,Bundled baseline only; live configuration/account may differ
+10284,Wrist Curl · Cable,Cable Machine,Flat Bench,1,21,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10285,Wrist Curl · Dumbbell,dumbbell,Flat Bench,1,21,,True,4,False,True,True,Bundled baseline only; live configuration/account may differ
+10272,Split Squat,,,6 | 7,1 | 3,,True,5,True,False,True,Bundled baseline only; live configuration/account may differ
+10271,Split Squat · Smith Machine,Smith Machine,,6 | 7,1 | 3,,True,5,False,True,True,Bundled baseline only; live configuration/account may differ
+10270,Split Squat · Dumbbell,dumbbell,,6 | 7,1 | 3,,True,5,False,True,True,Bundled baseline only; live configuration/account may differ
+10257,Curtsey Lunge,,,6 | 7,1 | 2 | 3 | 6,,True,5,True,True,True,Bundled baseline only; live configuration/account may differ
+10258,Lunge · Barbell,barbell,,6 | 7,1 | 3,,True,5,False,True,True,Bundled baseline only; live configuration/account may differ
+10259,Lunge · Cable,Cable Machine,,6 | 7,1 | 3,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10260,Lunge · Dumbbell,dumbbell,,6 | 7,1 | 3,,True,5,False,True,True,Bundled baseline only; live configuration/account may differ
+10261,Lunge · Kettlebell,Kettlebell,,6 | 7,1 | 3,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10262,Lunge,,,6 | 7,1 | 3,,True,5,False,True,True,Bundled baseline only; live configuration/account may differ
+10263,Side Lunge · Barbell,barbell,,6 | 7,1 | 2 | 3 | 7,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10264,Side Lunge · Cable,Cable Machine,,6 | 7,1 | 2 | 3 | 7,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10265,Side Lunge · Dumbbell,dumbbell,,6 | 7,1 | 2 | 3 | 7,,True,5,False,True,True,Bundled baseline only; live configuration/account may differ
+10266,Side Lunge · Kettlebell,Kettlebell,,6 | 7,1 | 2 | 3 | 7,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10267,Side Lunge,,,6 | 7,1 | 2 | 3 | 7,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10268,Split Squat · Band,Handle Band,,6 | 7,1 | 3,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10269,Split Squat · Barbell,barbell,,6 | 7,1 | 3,,True,5,False,True,True,Bundled baseline only; live configuration/account may differ
+10286,Ab Wheel,Wheel Roller,,5,8,,True,4,True,True,True,Bundled baseline only; live configuration/account may differ
+10287,Bent-Knee Side Plank,,,5,9,s,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10288,Crossbody Mountain Climber,,,5,3 | 8,s,True,6,False,False,False,Bundled baseline only; live configuration/account may differ
+10306,Lat Pulldown · Machine,Lat Machine,,3,17,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10307,Lat Pulldown (Close Grip) · Band,Handle Band,Flat Bench,3,17,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10308,Lat Pulldown (Close Grip) · Cable,Cable Machine,Flat Bench,3,17,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10309,Lat Pulldown (Reverse Grip) · Band,Handle Band,Flat Bench,3,17,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10310,Lat Pulldown (Reverse Grip) · Cable,Cable Machine,Flat Bench,3,17,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10311,Lat Pulldown (Straight Arm) · Band,Handle Band,Flat Bench,3,17,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10312,Lat Pulldown (Straight Arm) · Cable,Cable Machine,Flat Bench,3,17,,True,5,False,True,True,Bundled baseline only; live configuration/account may differ
+10313,Lat Pulldown (Wide Grip) · Cable,Cable Machine,Flat Bench,3,17,,True,5,False,True,True,Bundled baseline only; live configuration/account may differ
+10314,Lat Pulldown With Twist · Band,Handle Band,,3,17 | 28,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10315,Single Arm Lat Pulldown · Cable,Cable Machine,Flat Bench,3,17,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10316,Bent-Arm Pullover · Barbell,barbell,Flat Bench,1 | 3,17 | 20,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10317,Decline Bench Pullover · Barbell,barbell,Decline Bench,3 | 4,14 | 17,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10318,Decline Bent-Arm Pullover · Barbell,barbell,Decline Bench,1 | 3,17 | 20,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10305,Lat Pulldown · Cable,Cable Machine,Flat Bench,3,17,,True,5,True,True,True,Bundled baseline only; live configuration/account may differ
+10304,Kneeling Pull-down · Band,Handle Band,,3,17,,True,4,True,False,True,Bundled baseline only; live configuration/account may differ
+10303,Lateral Bench Jump,,Flat Bench,6 | 7,3 | 4,,True,6,False,False,False,Bundled baseline only; live configuration/account may differ
+10289,Kneeling Plank,,,5,8,s,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10290,Mountain Climber,,,5,3 | 8,s,True,6,False,True,True,Bundled baseline only; live configuration/account may differ
+10291,Plank,,,5,8,s,True,4,False,True,True,Bundled baseline only; live configuration/account may differ
+10292,Reverse Plank,,,5,8 | 26,s,True,5,True,False,True,Bundled baseline only; live configuration/account may differ
+10293,Side Bridge,,,5,9,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10294,Side Plank,,,5,9,s,True,4,True,True,True,Bundled baseline only; live configuration/account may differ
+10295,Glute Bridge · Dumbbell,dumbbell,,6 | 7,1 | 5,,True,5,True,False,True,Bundled baseline only; live configuration/account may differ
+10296,Straight Arm Plank,,,5,8,s,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10297,Bench Jump,,Flat Bench,6 | 7,1 | 3 | 4,,True,6,False,False,False,Bundled baseline only; live configuration/account may differ
+10298,Burpee,,,8,29,,True,5,True,True,True,Bundled baseline only; live configuration/account may differ
+10300,Jump Squat · Barbell,barbell,,6 | 7,1 | 3 | 4,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10301,Jump Squat · Dumbbell,dumbbell,,6 | 7,1 | 3 | 4,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10302,Jump Squat,,,6 | 7,1 | 3 | 4,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10319,Floor Bent-Arm Pullover · Kettlebell,Kettlebell,,1 | 3,17 | 20,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10384,Incline Row · Dumbbell,dumbbell,Incline Bench,3,16 | 17,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10450,Overhead Triceps Extension · Barbell,barbell,Flat Bench,1,20,,True,6,False,False,False,Bundled baseline only; live configuration/account may differ
+10467,Russian Twist,,,5,8 | 9,s,True,5,True,True,True,Bundled baseline only; live configuration/account may differ
+10468,Seated Torso Rotation · Machine,Torso Rotation Machine,,5,9,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10469,Standing Torso Rotation · Machine,Torso Rotation Machine,,5,9,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10470,Standing Twist · Band,Handle Band,,5,9,,True,4,True,False,True,Bundled baseline only; live configuration/account may differ
+10471,Standing Twist · Barbell,barbell,,5,9,,True,3,False,False,False,Bundled baseline only; live configuration/account may differ
+10472,Up-Down Twist · Band,Handle Band,,5,9,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10473,Up-Down Twist · Cable,Cable Machine,,5,9,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10474,Up-Down Twist · Dumbbell,dumbbell,,5,9 | 3,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10475,Wipers,,,5,9 | 11,,True,6,True,False,True,Bundled baseline only; live configuration/account may differ
+10476,Upright Row · Band,Handle Band,,2 | 3,16 | 23 | 24 | 26,,True,6,False,False,False,Bundled baseline only; live configuration/account may differ
+10477,Upright Row · Barbell,barbell,,3 | 2,26 | 16 | 23 | 24,,True,6,True,True,True,Bundled baseline only; live configuration/account may differ
+10478,Upright Row · Cable,Cable Machine,,3 | 2,26 | 16 | 23 | 24,,True,6,False,False,False,Bundled baseline only; live configuration/account may differ
+10479,Upright Row · Dumbbell,dumbbell,,2 | 3,16 | 23 | 24 | 26,,True,6,True,True,True,Bundled baseline only; live configuration/account may differ
+10466,Russian Twist · Dumbbell,dumbbell,,5,8 | 9,s,True,5,False,True,True,Bundled baseline only; live configuration/account may differ
+10465,Kneeling Torso Rotation · Machine,Torso Rotation Machine,,5,9,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10464,Down-Up Twist · Cable,Cable Machine,,5,9,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10451,Overhead Triceps Extension · Cable,Cable Machine,,1,20,,True,6,False,True,True,Bundled baseline only; live configuration/account may differ
+10452,Overhead Triceps Extension · Dumbbell,dumbbell,,1,20,,True,6,True,False,True,Bundled baseline only; live configuration/account may differ
+10453,Skull Crusher · Band,Handle Band,Flat Bench,1,20,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10454,Skull Crusher · Barbell,barbell,Flat Bench,1,20,,True,5,False,True,True,Bundled baseline only; live configuration/account may differ
+10455,Skull Crusher · Cable,Cable Machine,Flat Bench,1,20,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10456,Skull Crusher · Dumbbell,dumbbell,Flat Bench,1,20,,True,5,False,True,True,Bundled baseline only; live configuration/account may differ
+10457,Triceps Extension · Cable,Cable Machine,,1,20,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10458,Triceps Extension · Machine,Tricep Extension Machine,,1,20,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10459,Triceps Kickback · Band,Handle Band,,1,20,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10460,Triceps Kickback · Cable,Cable Machine,,1,20,,True,5,False,True,True,Bundled baseline only; live configuration/account may differ
+10461,Triceps Kickback · Dumbbell,dumbbell,Flat Bench,1,20,,True,5,True,True,True,Bundled baseline only; live configuration/account may differ
+10462,Bent-Knee Wipers,,,5,9 | 11,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10463,Down-Up Twist · Band,Handle Band,,5,9,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10480,Upright Row · Smith Machine,Smith Machine,,3 | 2,26 | 16 | 23 | 24,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10481,Alternating Punch,,,1 | 2,25 | 20,s,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10482,Arm Circles,,,2,25 | 26 | 27,s,True,3,False,False,False,Bundled baseline only; live configuration/account may differ
+10499,Power Clean · Barbell,barbell,,10,29,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10500,Power Snatch · Barbell,barbell,,10,29,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10501,Push Press · Barbell,barbell,,10,29,,True,6,False,False,False,Bundled baseline only; live configuration/account may differ
+10502,Snatch · Barbell,barbell,,10,29,,True,6,False,False,False,Bundled baseline only; live configuration/account may differ
+10503,Snatch Press Under · Barbell,barbell,,10,29,,True,7,False,False,False,Bundled baseline only; live configuration/account may differ
+10504,Snatch Pull · Barbell,barbell,,10,29,,True,6,False,False,False,Bundled baseline only; live configuration/account may differ
+10505,Split Jerk · Barbell,barbell,,10,29,,True,6,False,False,False,Bundled baseline only; live configuration/account may differ
+10507,Dumbbell Swing,dumbbell,,8,29,,True,5,True,True,True,Bundled baseline only; live configuration/account may differ
+10508,Kettlebell Swing,Kettlebell,,8,29,,True,5,False,True,True,Bundled baseline only; live configuration/account may differ
+10509,Thruster · Barbell,barbell,,10,29,,True,6,False,False,False,Bundled baseline only; live configuration/account may differ
+10510,Thruster · Kettlebell,Kettlebell,,10,29,,True,6,False,False,False,Bundled baseline only; live configuration/account may differ
+10511,Turkish Get Up · Kettlebell,Kettlebell,,10,29,,True,3,False,False,False,Bundled baseline only; live configuration/account may differ
+10512,Wide Curl · Barbell,barbell,,1,19,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10498,Overhead Squat · Barbell,barbell,,10,29,,True,6,False,False,False,Bundled baseline only; live configuration/account may differ
+10497,Hang Snatch · Barbell,barbell,,10,29,,True,6,False,False,False,Bundled baseline only; live configuration/account may differ
+10496,Hang Clean · Barbell,barbell,,10,29,,True,6,False,False,False,Bundled baseline only; live configuration/account may differ
+10483,Ball Slams,,Medicine Ball,8,29,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10484,Boxer Shuffle,,,7,29,s,True,2,False,False,False,Bundled baseline only; live configuration/account may differ
+10485,Butt Kicks,,,7,3 | 4,s,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10486,Elbow Arm Circles,,,2,25 | 26 | 27,s,True,3,False,False,False,Bundled baseline only; live configuration/account may differ
+10487,High Knee Skips,,,8,29,s,True,4,False,True,True,Bundled baseline only; live configuration/account may differ
+10488,Jumping Jack,,,8,29,s,True,5,False,True,True,Bundled baseline only; live configuration/account may differ
+10489,Prayer Push,,,2 | 4,13 | 25 | 26,s,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10490,Clean · Barbell,barbell,,10,29,,True,6,False,True,True,Bundled baseline only; live configuration/account may differ
+10491,Clean and Press · Barbell,barbell,,10,29,,True,5,False,True,True,Bundled baseline only; live configuration/account may differ
+10492,Clean and Press · Kettlebell,Kettlebell,,10,29,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10493,Deadlift High Pull · Barbell,barbell,,10,29,,True,6,False,False,False,Bundled baseline only; live configuration/account may differ
+10494,Farmer's Carry · Dumbbell,dumbbell,,8,29,s,True,3,True,True,True,Bundled baseline only; live configuration/account may differ
+10495,Farmer's Carry · Kettlebell,Kettlebell,,8,29,s,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10513,Backward Lunge · Dumbbell,dumbbell,,6 | 7,1 | 3 | 5,,True,5,True,True,True,Bundled baseline only; live configuration/account may differ
+10449,Overhead Triceps Extension · Band,Handle Band,,1,20,,True,6,False,False,False,Bundled baseline only; live configuration/account may differ
+10385,Inverted Row,,,3,16 | 17,,True,3,False,False,False,Bundled baseline only; live configuration/account may differ
+10402,Overhead Press · Kettlebell,Kettlebell,,2,25,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10403,Overhead Press (Close Grip) · Barbell,barbell,,2,25,,True,6,False,False,False,Bundled baseline only; live configuration/account may differ
+10404,Overhead Press (Wide Grip) · Barbell,barbell,,2,25,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10405,Overhead Press · Band,Handle Band,,2,25,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10406,Overhead Press · Cable,Cable Machine,,2,25,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10407,Overhead Press · Dumbbell,dumbbell,,2,25,,True,5,True,True,True,Bundled baseline only; live configuration/account may differ
+10408,Overhead Press · Smith Machine,Smith Machine,,2,25,,True,6,False,False,False,Bundled baseline only; live configuration/account may differ
+10409,Overhead Press,,,2,25,,True,3,True,False,True,Bundled baseline only; live configuration/account may differ
+10411,Seated Overhead Press · Barbell,barbell,Flat Bench,2,25,,True,5,False,True,True,Bundled baseline only; live configuration/account may differ
+10412,Seated Overhead Press · Dumbbell,dumbbell,Flat Bench,2,25,,True,4,False,True,True,Bundled baseline only; live configuration/account may differ
+10413,Seated Overhead Press · Machine,Shoulder Press Machine,,2,25,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10414,Seated Overhead Press · Smith Machine,Smith Machine,Flat Bench,2,25,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10415,Twisting Overhead Press · Band,Handle Band,,2,25,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10401,Overhead Press · Barbell,barbell,,2,25,,True,6,True,True,True,Bundled baseline only; live configuration/account may differ
+10400,Arnold Press · Dumbbell,dumbbell,Flat Bench,2,25 | 26,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10399,Supine Floor Row,,,3,16 | 27,,True,4,True,False,True,Bundled baseline only; live configuration/account may differ
+10386,Inverted Row (Reverse Grip),,,3,16 | 17,,True,3,False,False,False,Bundled baseline only; live configuration/account may differ
+10387,Pendlay Row · Barbell,barbell,,3,16 | 17,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10388,Row in Doorway,,,3,16 | 17 | 19,,True,3,True,False,True,Bundled baseline only; live configuration/account may differ
+10389,Seated Row · Cable,Cable Machine,Flat Bench,3,16 | 17,,True,5,False,True,True,Bundled baseline only; live configuration/account may differ
+10390,Seated Row · Machine,Seated Row Machine,,3,16 | 17,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10391,Seated Row (Close Grip) · Machine,Seated Row Machine,,3,16 | 17,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10392,Seated Row (Wide Grip) · Cable,Cable Machine,Flat Bench,3,16 | 17,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10393,Seated Row With Twist · Band,Handle Band,,3,16 | 17 | 28,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10394,Single Arm Bent-over Row · Cable,Cable Machine,,3,16 | 17,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10395,Single Arm Bent-over Row · Dumbbell,dumbbell,Flat Bench,3,16 | 17,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10396,Single Arm Bent-over Row · Kettlebell,Kettlebell,,3,16 | 17,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10397,Standing Row · Cable,Cable Machine,,3,16 | 17 | 19,,True,3,False,False,False,Bundled baseline only; live configuration/account may differ
+10398,Standing Row,,,3,16 | 17 | 19,,True,3,True,False,True,Bundled baseline only; live configuration/account may differ
+10416,Twisting Overhead Press · Cable,Cable Machine,,2,25,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10417,Shrug · Barbell,barbell,,3,22 | 16,,True,4,False,True,True,Bundled baseline only; live configuration/account may differ
+10418,Shrug · Cable,Cable Machine,,3,22 | 16,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10435,Squat · Band,Handle Band,,6 | 7,1 | 3,,True,7,False,False,False,Bundled baseline only; live configuration/account may differ
+10436,Squat · Barbell,barbell,,6 | 7,1 | 3,,True,7,True,True,True,Bundled baseline only; live configuration/account may differ
+10437,Squat · Dumbbell,dumbbell,,6 | 7,1 | 3,,True,7,True,True,True,Bundled baseline only; live configuration/account may differ
+10438,Squat · Machine,Lever Squat Machine,,6 | 7,1 | 3,,True,6,False,False,False,Bundled baseline only; live configuration/account may differ
+10439,Squat · Smith Machine,Smith Machine,,6 | 7,1 | 3,,True,7,False,True,True,Bundled baseline only; live configuration/account may differ
+10440,Squat,,,6 | 7,1 | 3,,True,6,True,True,True,Bundled baseline only; live configuration/account may differ
+10441,Squat Pulse,,,6 | 7,1 | 3,s,True,6,False,False,False,Bundled baseline only; live configuration/account may differ
+10442,Squat Row · Band,Handle Band,,3 | 6,16 | 17 | 1 | 3,,True,7,False,False,False,Bundled baseline only; live configuration/account may differ
+10443,Sumo Squat · Barbell,barbell,,6 | 7,1 | 3 | 6,,True,6,False,True,True,Bundled baseline only; live configuration/account may differ
+10444,Sumo Squat · Dumbbell,dumbbell,,6 | 7,1 | 3 | 6,,True,6,False,True,True,Bundled baseline only; live configuration/account may differ
+10445,Sumo Squat · Kettlebell,Kettlebell,,6 | 7,1 | 3 | 6,,True,6,False,False,False,Bundled baseline only; live configuration/account may differ
+10446,Sumo Squat · Smith Machine,Smith Machine,,6 | 7,1 | 3 | 6,,True,6,False,False,False,Bundled baseline only; live configuration/account may differ
+10447,Sumo Squat,,,6 | 7,1 | 3 | 6,,True,6,False,False,False,Bundled baseline only; live configuration/account may differ
+10434,Pistol Squat,,,6 | 7,1 | 3,,True,6,False,False,False,Bundled baseline only; live configuration/account may differ
+10433,Hack Squat · Machine,Hack Squat Machine,,6 | 7,1 | 3,,True,6,False,True,True,Bundled baseline only; live configuration/account may differ
+10432,Hack Squat · Barbell,barbell,,6 | 7,1 | 3,,True,6,False,False,False,Bundled baseline only; live configuration/account may differ
+10419,Shrug · Dumbbell,dumbbell,,3,16 | 22,,True,3,False,True,True,Bundled baseline only; live configuration/account may differ
+10420,Shrug · Machine,Lever Shrug Machine,,3,22 | 16,,True,3,False,False,False,Bundled baseline only; live configuration/account may differ
+10421,Shrug · Smith Machine,Smith Machine,,3,22 | 16,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10422,Shrug,,,3,22 | 16,,True,3,False,False,False,Bundled baseline only; live configuration/account may differ
+10423,Bench Pistol Squat,,Flat Bench,6 | 7,1 | 3,,True,7,False,True,True,Bundled baseline only; live configuration/account may differ
+10424,Bench Squat · Barbell,barbell,Flat Bench,6 | 7,1 | 3,,True,7,False,False,False,Bundled baseline only; live configuration/account may differ
+10425,Bench Squat · Dumbbell,dumbbell,Flat Bench,6 | 7,1 | 3,,True,7,False,False,False,Bundled baseline only; live configuration/account may differ
+10426,Bench Squat,,Flat Bench,6 | 7,1 | 3,,True,7,False,False,False,Bundled baseline only; live configuration/account may differ
+10427,Front Squat · Barbell,barbell,,6 | 7,1 | 3,,True,6,False,True,True,Bundled baseline only; live configuration/account may differ
+10428,Front Squat · Cable,Cable Machine,,6 | 7,1 | 3,,True,6,False,False,False,Bundled baseline only; live configuration/account may differ
+10429,Front Squat · Dumbbell,dumbbell,,6 | 7,1 | 3,,True,6,False,False,False,Bundled baseline only; live configuration/account may differ
+10430,Front Squat · Kettlebell,Kettlebell,,6 | 7,1 | 3,,True,6,False,False,False,Bundled baseline only; live configuration/account may differ
+10431,Front Squat · Smith Machine,Smith Machine,,6 | 7,1 | 3,,True,6,False,False,False,Bundled baseline only; live configuration/account may differ
+10448,Kneeling Triceps Extension,,,1,20,,True,5,True,False,True,Bundled baseline only; live configuration/account may differ
+10065,Decline Bench Fly · Cable,Cable Machine,Decline Bench,4,14 | 15,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10082,Bench Press · Smith Machine,Smith Machine,Flat Bench,4,13,,True,4,False,True,True,Bundled baseline only; live configuration/account may differ
+10083,Bench Press (Close Grip) · Barbell,barbell,Flat Bench,1 | 4,13 | 20,,True,4,False,True,True,Bundled baseline only; live configuration/account may differ
+10084,Bench Press (Close Grip) · Dumbbell,dumbbell,Flat Bench,1 | 4,13 | 20,,True,4,False,True,True,Bundled baseline only; live configuration/account may differ
+10085,Bench Press (Wide Grip) · Barbell,barbell,Flat Bench,4,13,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10086,Bench Press (Wide Grip) · Smith Machine,Smith Machine,Flat Bench,4,13,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10087,Decline Bench Press · Barbell,barbell,Decline Bench,4,14,,True,4,False,True,True,Bundled baseline only; live configuration/account may differ
+10088,Decline Bench Press · Cable,Cable Machine,Decline Bench,4,14,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10089,Decline Bench Press · Dumbbell,dumbbell,Decline Bench,4,14,,True,4,True,True,True,Bundled baseline only; live configuration/account may differ
+10090,Decline Bench Press · Smith Machine,Smith Machine,Decline Bench,4,14,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10091,Decline Bench Press (Wide Grip) · Barbell,barbell,Decline Bench,4,14,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10092,Floor Press · Barbell,barbell,,4,13,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10093,Incline Bench Press · Barbell,barbell,Incline Bench,4,12,,True,4,False,True,True,Bundled baseline only; live configuration/account may differ
+10094,Incline Bench Press · Cable,Cable Machine,Incline Bench,4,12,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10081,Bench Press · Dumbbell,dumbbell,Flat Bench,4,13,,True,4,True,True,True,Bundled baseline only; live configuration/account may differ
+10080,Bench Press · Cable,Cable Machine,Flat Bench,4,13,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10079,Bench Press · Barbell,barbell,Flat Bench,4,13,,True,4,True,True,True,Bundled baseline only; live configuration/account may differ
+10066,Decline Bench Fly · Dumbbell,dumbbell,Decline Bench,4,14 | 15,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10067,Incline Bench Fly · Cable,Cable Machine,Incline Bench,4,12 | 15,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10068,Incline Bench Fly · Dumbbell,dumbbell,Incline Bench,4,12 | 15,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10069,Pec Deck Fly · Machine,Pec Deck Machine,,4,13 | 15,,True,4,False,True,True,Bundled baseline only; live configuration/account may differ
+10070,Seated Chest Fly · Machine,Pec Deck Machine,,4,13 | 15,,True,4,False,True,True,Bundled baseline only; live configuration/account may differ
+10071,Standing Chest Fly · Band,Handle Band,,4,13 | 15,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10072,Standing Chest Fly · Cable,Cable Machine,,4,13 | 15,,True,4,True,True,True,Bundled baseline only; live configuration/account may differ
+10073,Standing Decline Fly · Band,Handle Band,,4,14 | 15,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10074,Standing Decline Fly · Cable,Cable Machine,,4,14 | 15,,True,4,False,True,True,Bundled baseline only; live configuration/account may differ
+10075,Standing Incline Fly · Band,Handle Band,,4,12 | 15,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10076,Standing Incline Fly · Cable,Cable Machine,,4,12 | 15,,True,4,False,True,True,Bundled baseline only; live configuration/account may differ
+10077,Standing Incline Fly · Dumbbell,dumbbell,,4,12 | 15,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10078,Bench Press · Band,Handle Band,Flat Bench,4,13,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10095,Incline Bench Press · Dumbbell,dumbbell,Incline Bench,4,12,,True,4,True,True,True,Bundled baseline only; live configuration/account may differ
+10096,Incline Bench Press · Smith Machine,Smith Machine,Incline Bench,4,12,,True,4,False,True,True,Bundled baseline only; live configuration/account may differ
+10097,Incline Bench Press (Close Grip) · Barbell,barbell,Incline Bench,1 | 4,12 | 20,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10114,Gorilla Chin Crunch,,Pull-up Bar,5,11,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10115,Hanging Knee Raise,,Pull-up Bar,5,11,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10116,Hanging Leg Raise,,Pull-up Bar,5,11,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10117,Hanging Leg Raise Twist,,Pull-up Bar,5,11 | 9,,True,5,True,False,True,Bundled baseline only; live configuration/account may differ
+10118,Heel Touch,,,5,9 | 10,,True,4,True,True,True,Bundled baseline only; live configuration/account may differ
+10119,Knee Raise,,Captain's Chair,5,11,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10120,Knee Raise Twist,,Captain's Chair,5,9 | 11,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10121,Kneeling Crunch · Band,Handle Band,,5,10,,True,4,True,False,True,Bundled baseline only; live configuration/account may differ
+10122,Kneeling Crunch · Cable,Cable Machine,,5,10,,True,5,True,True,True,Bundled baseline only; live configuration/account may differ
+10123,Long Arm Crunch,,,5,10,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10124,Lying Knee Raise,,,5,11,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10125,Lying Hip Raise · Smith Machine,Smith Machine,,5,11,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10126,Lying Leg Raise,,,5,11,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10113,Decline Reverse Crunch,,Decline Bench,5,11,,True,4,False,True,True,Bundled baseline only; live configuration/account may differ
+10112,Decline Crunch,,Decline Bench,5,10,,True,5,False,True,True,Bundled baseline only; live configuration/account may differ
+10111,Crunch Legs On Stability Ball,,Stability Ball,5,10,,True,6,False,False,False,Bundled baseline only; live configuration/account may differ
+10098,Incline Chest Press · Machine,Incline Chest Press Machine,,4,12,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10099,Seated Chest Press · Machine,Chest Press Machine,,4,13,,True,4,False,True,True,Bundled baseline only; live configuration/account may differ
+10100,Standing Chest Press · Band,Handle Band,,4,13,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10101,Standing Chest Press · Cable,Cable Machine,,4,13,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10102,Standing Decline Press · Band,Handle Band,,4,14,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10103,Standing Incline Press · Band,Handle Band,,4,12,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10104,Alternating V Up · Band,Handle Band,,5,8 | 9,,True,3,False,False,False,Bundled baseline only; live configuration/account may differ
+10105,Bent-Knee Bicycle Crunch,,,5,8 | 9,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10106,Bicycle Crunch · Band,Handle Band,,5,8 | 9,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10107,Bicycle Crunch,,,5,8 | 9,,True,5,False,True,True,Bundled baseline only; live configuration/account may differ
+10108,Crossbody Crunch,,,5,8 | 9,,True,3,False,False,False,Bundled baseline only; live configuration/account may differ
+10109,Crunch · Machine,Crunch Machine,,5,10,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10110,Crunch,,,5,10,,True,4,True,False,True,Bundled baseline only; live configuration/account may differ
+10127,Oblique Crunch,,,5,9 | 10,,True,3,False,False,False,Bundled baseline only; live configuration/account may differ
+10064,Bench Fly · Dumbbell,dumbbell,Flat Bench,4,13 | 15,,True,5,True,True,True,Bundled baseline only; live configuration/account may differ
+10000,Fire Hydrant,,,6 | 7,2 | 7,,True,4,True,False,True,Bundled baseline only; live configuration/account may differ
+10017,Bird Dog,,,3 | 6,1 | 18,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10018,Superman,,,3,18,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10019,Superman Row,,,3,17 | 18,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10020,Standing Side Bend · Barbell,barbell,,5,9,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10021,Standing Side Bend · Cable,Cable Machine,,5,9,,True,5,True,False,True,Bundled baseline only; live configuration/account may differ
+10022,Standing Side Bend · Dumbbell,dumbbell,,5,9,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10023,Standing Side Bend,,,5,9,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10024,Standing Side Crunch · Band,Handle Band,,5,9,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10025,Standing Side Crunch · Cable,Cable Machine,,5,9,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10026,Windmill · Kettlebell,Kettlebell,,5,9,,True,4,False,True,True,Bundled baseline only; live configuration/account may differ
+10027,Bicep Curl · Band,Handle Band,,1,19,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10028,Bicep Curl · Barbell,barbell,,1,19,,True,4,True,True,True,Bundled baseline only; live configuration/account may differ
+10029,Bicep Curl · Cable,Cable Machine,,1,19,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10016,Back Extension On Floor,,,3,18,,True,4,True,False,True,Bundled baseline only; live configuration/account may differ
+10015,Back Extension,,Hyperextension Bench,3,18,,True,4,True,True,True,Bundled baseline only; live configuration/account may differ
+10014,Back Extension · Machine,Back Extension Machine,,3,18,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10001,Glute Bridge Abduction,,,6 | 7,1 | 2 | 7,,True,4,True,False,True,Bundled baseline only; live configuration/account may differ
+10002,Hip Abductor · Band,Handle Band,,6 | 7,2 | 7,,True,4,True,False,True,Bundled baseline only; live configuration/account may differ
+10003,Hip Abductor · Cable,Cable Machine,,6 | 7,2 | 7,,True,4,True,False,True,Bundled baseline only; live configuration/account may differ
+10004,Hip Abductor · Machine,Multi-Hip Machine,,6 | 7,2 | 7,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10005,Seated Hip Abductor · Machine,Seated Hip Machine,,6 | 7,2 | 7,,True,4,True,True,True,Bundled baseline only; live configuration/account may differ
+10006,Seated Hip Internal Rotation · Band,Handle Band,Flat Bench,6 | 7,2 | 7,,True,3,True,False,True,Bundled baseline only; live configuration/account may differ
+10007,Hip Adductor · Band,Handle Band,,7,6,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10008,Hip Adductor · Cable,Cable Machine,,7,6,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10009,Hip Adductor · Machine,Multi-Hip Machine,,7,6,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10010,Lying Hip Adductor,,,7,6,,True,3,False,False,False,Bundled baseline only; live configuration/account may differ
+10011,Seated Hip Adductor · Machine,Seated Hip Machine,,7,6,,True,3,True,True,True,Bundled baseline only; live configuration/account may differ
+10012,Seated Hip External Rotation · Band,Handle Band,Flat Bench,7,6,,True,3,True,False,True,Bundled baseline only; live configuration/account may differ
+10013,Back Extension · Band,Handle Band,,3,18,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10030,Bicep Curl · Dumbbell,dumbbell,,1,19,,True,4,True,True,True,Bundled baseline only; live configuration/account may differ
+10031,Bicep Curl · Machine,Bicep Curl Machine,,1,19,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10032,Bicep Curl · Smith Machine,Smith Machine,,1,19,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10049,Seated Calf Raise · Dumbbell,dumbbell,Flat Bench,7,4,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10050,Seated Calf Raise · Machine,Calf Raise Machine,,7,4,,True,3,False,False,False,Bundled baseline only; live configuration/account may differ
+10052,Standing Calf Raise · Band,Handle Band,,7,4,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10053,Standing Calf Raise · Barbell,barbell,,7,4,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10054,Standing Calf Raise · Machine,Standing Calf Raise Machine,,7,4,,True,4,False,True,True,Bundled baseline only; live configuration/account may differ
+10055,Standing Calf Raise · Smith Machine,Smith Machine,,7,4,,True,5,False,True,True,Bundled baseline only; live configuration/account may differ
+10056,Standing Calf Raise,,,7,4,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10057,Standing Calf Raise On Step · Barbell,barbell,Step,7,4,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10058,Standing Calf Raise On Step · Dumbbell,dumbbell,Step,7,4,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10059,Standing Calf Raise On Step · Smith Machine,Smith Machine,Step,7,4,,True,4,True,False,True,Bundled baseline only; live configuration/account may differ
+10060,Standing Single Leg Calf Raise · Dumbbell,dumbbell,,7,4,,True,4,True,False,True,Bundled baseline only; live configuration/account may differ
+10061,Standing Single Leg Calf Raise,,,7,4,,True,4,True,False,True,Bundled baseline only; live configuration/account may differ
+10062,Zercher Carry · Barbell,barbell,,8,29,s,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10048,Seated Calf Raise · Barbell,barbell,Flat Bench,7,4,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10047,Squat Calf Press · Machine,leg press machine,,7,4 | 3,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10046,Sled Calf Press · Machine,leg press machine,,7,4,,True,4,False,True,True,Bundled baseline only; live configuration/account may differ
+10033,Bicep Curl,,,1,19,,True,4,True,False,True,Bundled baseline only; live configuration/account may differ
+10034,Concentration Curl · Band,Handle Band,Flat Bench,1,19,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10035,Concentration Curl · Barbell,barbell,,1,19,,True,3,False,False,False,Bundled baseline only; live configuration/account may differ
+10036,Concentration Curl · Cable,Cable Machine,Flat Bench,1,19,,True,3,False,False,False,Bundled baseline only; live configuration/account may differ
+10037,Concentration Curl · Dumbbell,dumbbell,Flat Bench,1,19,,True,4,True,True,True,Bundled baseline only; live configuration/account may differ
+10038,Incline Bicep Curl · Dumbbell,dumbbell,Incline Bench,1,19,,True,3,False,False,False,Bundled baseline only; live configuration/account may differ
+10039,Leg Bicep Curl,,Flat Bench,1,19,,True,3,True,False,True,Bundled baseline only; live configuration/account may differ
+10040,Preacher Curl · Barbell,barbell,Preacher Bench,1,19,,True,4,False,True,True,Bundled baseline only; live configuration/account may differ
+10041,Preacher Curl · Cable,Cable Machine,Preacher Bench,1,19,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10042,Preacher Curl · Dumbbell,dumbbell,Preacher Bench,1,19,,True,4,False,True,True,Bundled baseline only; live configuration/account may differ
+10043,Preacher Curl · Machine,Preacher Curl Machine,,1,19,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10044,Side Lying Bicep Curl,,,1,19,,True,3,False,False,False,Bundled baseline only; live configuration/account may differ
+10045,Seated Calf Press · Machine,leg press machine,,7,4,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10063,Bench Fly · Cable,Cable Machine,Flat Bench,4,13 | 15,,True,5,False,True,True,Bundled baseline only; live configuration/account may differ
+10128,Oblique V Up,,,5,8 | 9,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10193,Crossbody Hammer Curl · Dumbbell,dumbbell,,1,19 | 21,,True,3,True,True,True,Bundled baseline only; live configuration/account may differ
+10210,Glute Bridge Feet On Bench,,Flat Bench,6 | 7,1 | 5,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10211,Glute Frog Bridge,,,6 | 7,1 | 2 | 5,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10212,Glute Ham Raise,,Glute Ham Raise Bench,6 | 7,1 | 5,,True,4,True,True,True,Bundled baseline only; live configuration/account may differ
+10213,Glute Kickback · Band,Handle Band,,6 | 7,1 | 5,,True,4,True,False,True,Bundled baseline only; live configuration/account may differ
+10214,Glute Kickback,,Flat Bench,6 | 7,1 | 5,,True,6,True,True,True,Bundled baseline only; live configuration/account may differ
+10215,Hip Extension · Machine,Reverse Hyperextension Machine,,3 | 6,1 | 2 | 5 | 18,,True,3,False,False,False,Bundled baseline only; live configuration/account may differ
+10216,Hip Frog Extension · Smith Machine,Smith Machine,Flat Bench,3 | 6,1 | 2 | 5 | 18,,True,3,False,False,False,Bundled baseline only; live configuration/account may differ
+10217,Hip Frog Extension,,Flat Bench,3 | 6,1 | 2 | 5 | 18,,True,3,False,False,False,Bundled baseline only; live configuration/account may differ
+10218,Hip Thrust · Barbell,barbell,Flat Bench,6 | 7,1 | 5,,True,5,True,True,True,Bundled baseline only; live configuration/account may differ
+10219,Hip Thrust · Cable,Cable Machine,,6 | 7,1 | 5,,True,4,True,False,True,Bundled baseline only; live configuration/account may differ
+10220,Hip Thrust · Smith Machine,Smith Machine,Flat Bench,6 | 7,1 | 5,,True,5,False,True,True,Bundled baseline only; live configuration/account may differ
+10221,Hip Thrust,,Flat Bench,6 | 7,1 | 5,,True,4,True,False,True,Bundled baseline only; live configuration/account may differ
+10222,Prone Flutter Kicks,,Flat Bench,6 | 7,1 | 5,,True,4,False,True,True,Bundled baseline only; live configuration/account may differ
+10209,Glute Bridge Feet On Bench · Barbell,barbell,Flat Bench,6 | 7,1 | 5,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10208,Glute Bridge,,,6 | 7,1 | 5,,True,5,True,True,True,Bundled baseline only; live configuration/account may differ
+10207,Glute Bridge · Barbell,barbell,,6 | 7,1 | 5,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10194,Hammer Curl · Band,Handle Band,,1,19 | 21,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10195,Hammer Curl · Cable,Cable Machine,,1,19 | 21,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10196,Hammer Curl · Dumbbell,dumbbell,,1,19 | 21,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10197,Lying Leg Curl · Band,Handle Band,Flat Bench,7,5,,True,3,False,False,False,Bundled baseline only; live configuration/account may differ
+10198,Lying Leg Curl · Dumbbell,dumbbell,Flat Bench,7,5,,True,3,True,False,True,Bundled baseline only; live configuration/account may differ
+10199,Lying Leg Curl · Machine,leg curl machine,,7,5,,True,3,True,True,True,Bundled baseline only; live configuration/account may differ
+10200,Seated Leg Curl · Machine,leg curl machine,,7,5,,True,3,False,True,True,Bundled baseline only; live configuration/account may differ
+10201,Standing Single Leg Curl · Band,Handle Band,,7,5,,True,3,False,False,False,Bundled baseline only; live configuration/account may differ
+10202,Standing Single Leg Curl · Cable,Cable Machine,,7,5,,True,3,False,False,False,Bundled baseline only; live configuration/account may differ
+10203,Standing Single Leg Curl · Machine,leg curl machine,,7,5,,True,3,False,False,False,Bundled baseline only; live configuration/account may differ
+10204,Standing Single Leg Curl,,,7,5,,True,3,True,False,True,Bundled baseline only; live configuration/account may differ
+10205,Donkey Kick · Machine,leg extension machine,,6 | 7,1 | 5,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10206,Donkey Kick,,,6 | 7,1 | 5,,True,6,True,True,True,Bundled baseline only; live configuration/account may differ
+10223,Single Leg Hip Thrust · Barbell,barbell,Flat Bench,6 | 7,1 | 5,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10224,Single Leg Plank,,,5,1 | 8,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10225,Standing Glute Kickback · Band,Handle Band,,6 | 7,1 | 5,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10242,Leg Press · Machine,leg press machine,,7,1 | 3 | 5,,True,5,False,True,True,Bundled baseline only; live configuration/account may differ
+10243,Leg Press · Smith Machine,Smith Machine,,7,1 | 3 | 5,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10244,Seated Leg Press · Machine,leg press machine,,7,1 | 3 | 5,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10245,Backward Lunge · Barbell,barbell,,6 | 7,1 | 3 | 5,,True,5,False,True,True,Bundled baseline only; live configuration/account may differ
+10246,Backward Lunge · Cable,Cable Machine,,6 | 7,1 | 3 | 5,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10247,Backward Lunge · Kettlebell,Kettlebell,,6 | 7,1 | 3 | 5,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10248,Backward Lunge · Smith Machine,Smith Machine,Step,6 | 7,1 | 3 | 5,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10249,Backward Lunge,,,6 | 7,1 | 3 | 5,,True,5,True,False,True,Bundled baseline only; live configuration/account may differ
+10250,Backward Lunge with Leg Lift,,,6 | 7,1 | 3 | 5,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10251,Bulgarian Split Squat · Barbell,barbell,Flat Bench,6 | 7,1 | 3,,True,6,False,True,True,Bundled baseline only; live configuration/account may differ
+10252,Bulgarian Split Squat · Dumbbell,dumbbell,Flat Bench,6 | 7,1 | 3,,True,6,True,True,True,Bundled baseline only; live configuration/account may differ
+10253,Bulgarian Split Squat,,Flat Bench,6 | 7,1 | 3,,True,6,False,False,False,Bundled baseline only; live configuration/account may differ
+10254,Curtsey Lunge · Barbell,barbell,,6 | 7,1 | 2 | 3 | 6,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10241,Standing Leg Extension · Band,Handle Band,,7,3,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10240,Leg Extension · Machine,leg extension machine,,7,3,,True,4,False,True,True,Bundled baseline only; live configuration/account may differ
+10239,Leg Extension · Band,Handle Band,Flat Bench,7,3,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10226,Standing Glute Kickback · Cable,Cable Machine,,6 | 7,1 | 5,,True,5,True,True,True,Bundled baseline only; live configuration/account may differ
+10227,Standing Glute Kickback · Machine,Multi-Hip Machine,,6 | 7,1 | 5,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10228,Hip Flexion · Band,Handle Band,,7,1 | 3,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10229,Hip Flexion · Machine,Multi-Hip Machine,,7,1 | 3,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10230,Flat Around the World · Dumbbell,dumbbell,Flat Bench,4 | 2,12 | 13 | 25,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10231,Lateral Raise · Band,Handle Band,,2,26,,True,5,True,False,True,Bundled baseline only; live configuration/account may differ
+10232,Lateral Raise · Cable,Cable Machine,,2,26,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10233,Lateral Raise · Dumbbell,dumbbell,,2,26,,True,5,True,True,True,Bundled baseline only; live configuration/account may differ
+10234,Lateral Raise · Kettlebell,Kettlebell,,2,26,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10235,Lateral Raise · Machine,Lateral Raise Machine,,2,26,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10236,Lateral Raise,,,2,26,,True,5,True,False,True,Bundled baseline only; live configuration/account may differ
+10237,Single Arm Lateral Raise · Cable,Cable Machine,,2,26,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10238,Standing Around the World · Dumbbell,dumbbell,Incline Bench,4 | 2,12 | 26,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10255,Curtsey Lunge · Dumbbell,dumbbell,,6 | 7,1 | 2 | 3 | 6,,True,5,False,True,True,Bundled baseline only; live configuration/account may differ
+10192,Incline Around the World · Dumbbell,dumbbell,Incline Bench,4 | 2,12 | 25,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10129,Reverse Crunch · Cable,Cable Machine,,5,11,,True,4,True,False,True,Bundled baseline only; live configuration/account may differ
+10146,Deadlift · Band,Handle Band,,3 | 6,1 | 5 | 18,,True,7,False,False,False,Bundled baseline only; live configuration/account may differ
+10147,Deadlift · Barbell,barbell,,3 | 6,1 | 5 | 18,,True,7,True,True,True,Bundled baseline only; live configuration/account may differ
+10148,Deadlift · Dumbbell,dumbbell,,3 | 6,1 | 5 | 18,,True,7,True,False,True,Bundled baseline only; live configuration/account may differ
+10149,Deadlift · Kettlebell,Kettlebell,,3 | 6,1 | 5 | 18,,True,7,False,False,False,Bundled baseline only; live configuration/account may differ
+10150,Deadlift · Smith Machine,Smith Machine,,3 | 6,1 | 5 | 18,,True,7,False,False,False,Bundled baseline only; live configuration/account may differ
+10151,Good Morning · Band,Handle Band,,3 | 6,1 | 5 | 18,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10152,Good Morning · Barbell,barbell,,3 | 6,1 | 5 | 18,,True,4,False,True,True,Bundled baseline only; live configuration/account may differ
+10153,Good Morning · Smith Machine,Smith Machine,,3 | 6,1 | 5 | 18,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10154,Rack Pull · Barbell,barbell,,3 | 6,1 | 5 | 18,,True,7,False,False,False,Bundled baseline only; live configuration/account may differ
+10155,Romanian Deadlift · Barbell,barbell,,3 | 6,1 | 5 | 18,,True,8,False,False,False,Bundled baseline only; live configuration/account may differ
+10156,Romanian Deadlift · Dumbbell,dumbbell,,3 | 6,1 | 5 | 18,,True,8,False,False,False,Bundled baseline only; live configuration/account may differ
+10157,Single Leg Deadlift · Dumbbell,dumbbell,,3 | 6,1 | 5 | 18,,True,6,True,True,True,Bundled baseline only; live configuration/account may differ
+10158,Single Leg Deadlift · Kettlebell,Kettlebell,,3 | 6,1 | 5 | 18,,True,6,False,False,False,Bundled baseline only; live configuration/account may differ
+10145,Cable Pull Through,Cable Machine,,3 | 6,1 | 5 | 18,,True,6,True,True,True,Bundled baseline only; live configuration/account may differ
+10144,Band Pull Through,Handle Band,,3 | 6,1 | 5 | 18,,True,6,True,False,True,Bundled baseline only; live configuration/account may differ
+10143,V Up,,,5,3 | 8,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10130,Reverse Crunch · Machine,Crunch Machine,,5,11,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10131,Reverse Crunch,,,5,11,,True,4,True,False,True,Bundled baseline only; live configuration/account may differ
+10132,Seated Crunch · Machine,Crunch Machine,,5,10,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10133,Seated In-And-Out · Dumbbell,dumbbell,,5,8,,True,4,True,False,True,Bundled baseline only; live configuration/account may differ
+10134,Seated In-And-Out,,,5,8,,True,4,False,True,True,Bundled baseline only; live configuration/account may differ
+10135,Sit-Up · Dumbbell,dumbbell,,5,10,,True,3,False,False,False,Bundled baseline only; live configuration/account may differ
+10136,Sit-Up · Kettlebell,Kettlebell,,5,10,,True,3,False,False,False,Bundled baseline only; live configuration/account may differ
+10137,Sit-Up,,,5,10,,True,3,False,False,False,Bundled baseline only; live configuration/account may differ
+10138,Sit-Up Twist,,,5,9 | 10,,True,3,True,False,True,Bundled baseline only; live configuration/account may differ
+10139,Toes To Bar,,Pull-up Bar,5,11,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10140,Tuck Crunch · Dumbbell,dumbbell,,5,8,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10141,V Up · Band,Handle Band,,5,8 | 3,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10142,V Up · Dumbbell,dumbbell,,5,3 | 8,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10159,Single Leg Deadlift,,,3 | 6,1 | 5 | 18,,True,5,True,False,True,Bundled baseline only; live configuration/account may differ
+10160,Stiff Leg Deadlift · Band,Handle Band,,3 | 7,1 | 5 | 18,,True,7,False,False,False,Bundled baseline only; live configuration/account may differ
+10161,Stiff Leg Deadlift · Barbell,barbell,,3 | 7,1 | 5 | 18,,True,7,False,False,False,Bundled baseline only; live configuration/account may differ
+10178,Triceps Dip On Bench,,Flat Bench,1,20,,True,5,True,True,True,Bundled baseline only; live configuration/account may differ
+10179,Triceps Dip On Floor,,,1,20,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10180,Drag Curl · Barbell,barbell,,1,19,,True,5,False,True,True,Bundled baseline only; live configuration/account may differ
+10181,Drag Curl · Cable,Cable Machine,,1,19,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10182,Drag Curl · Dumbbell,dumbbell,,1,19,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10183,Face Pull · Band,Handle Band,,2,27,,True,3,True,False,True,Bundled baseline only; live configuration/account may differ
+10184,Face Pull · Cable,Cable Machine,,2,27,,True,4,True,False,True,Bundled baseline only; live configuration/account may differ
+10185,Pull Apart · Band,Handle Band,,2,27,,True,4,True,False,True,Bundled baseline only; live configuration/account may differ
+10186,Front Raise · Band,Handle Band,,2,25,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10187,Front Raise · Barbell,barbell,,2,25,,True,4,False,True,True,Bundled baseline only; live configuration/account may differ
+10188,Front Raise · Cable,Cable Machine,,2,25,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10189,Front Raise · Dumbbell,dumbbell,,2,25,,True,4,True,True,True,Bundled baseline only; live configuration/account may differ
+10190,Front Raise · Plate,Plate,,2,25,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10177,Triceps Dip (Assisted),,Dip Machine-Assisted,1,20,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10176,Triceps Dip,,Dip Machine,1,20,,True,4,False,True,True,Bundled baseline only; live configuration/account may differ
+10175,Chest Dip (Assisted),,Dip Machine-Assisted,4,14,,True,5,False,False,False,Bundled baseline only; live configuration/account may differ
+10162,Stiff Leg Deadlift · Dumbbell,dumbbell,,3 | 7,1 | 5 | 18,,True,7,False,False,False,Bundled baseline only; live configuration/account may differ
+10163,Stiff Leg Deadlift · Kettlebell,Kettlebell,,3 | 7,1 | 5 | 18,,True,7,False,False,False,Bundled baseline only; live configuration/account may differ
+10164,Stiff Leg Deadlift · Smith Machine,Smith Machine,,3 | 7,1 | 5 | 18,,True,7,False,False,False,Bundled baseline only; live configuration/account may differ
+10165,Sumo Deadlift · Barbell,barbell,,6 | 7,1 | 3 | 6,,True,7,True,False,True,Bundled baseline only; live configuration/account may differ
+10166,Bent-over Rear Delt Row · Band,Handle Band,,2,27,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10167,Bent-over Rear Delt Row · Barbell,barbell,,2,27,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10168,Bent-over Rear Delt Row · Dumbbell,dumbbell,Flat Bench,2,27,,True,4,False,True,True,Bundled baseline only; live configuration/account may differ
+10169,Bent-over Rear Delt Row · Kettlebell,Kettlebell,Flat Bench,2,27,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10170,Bent-over Rear Delt Row · Smith Machine,Smith Machine,,2,27,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10171,Seated Rear Delt Row · Dumbbell,dumbbell,Flat Bench,2,27,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10172,Standing Rear Delt Row · Band,Handle Band,,2,27,,True,3,True,False,True,Bundled baseline only; live configuration/account may differ
+10173,Standing Rear Delt Row · Cable,Cable Machine,,2,27,,True,4,False,False,False,Bundled baseline only; live configuration/account may differ
+10174,Chest Dip,,Dip Machine,4,14,,True,5,True,False,True,Bundled baseline only; live configuration/account may differ
+10191,Front Raise,,,2,25,,True,4,True,False,True,Bundled baseline only; live configuration/account may differ

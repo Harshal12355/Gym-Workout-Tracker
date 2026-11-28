@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.tools/
+.env*
+!.env.example
+.codex/config.toml
+.codex/config.toml.bak
+research/runs/
+reference/*.apk
+*.log
+__pycache__/

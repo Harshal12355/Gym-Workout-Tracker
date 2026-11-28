@@ -1,0 +1,37 @@
+[
+  {
+    "name": "import_evidence_bundle",
+    "arguments": {
+      "path": "research/evidence/REA_MCP_Evidence.json"
+    }
+  },
+  {
+    "name": "inspect_android_class",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "defpackage.jw2",
+      "detail": "summary",
+      "view": {
+        "kind": "android-class",
+        "facet": "methods",
+        "names": [
+          "f"
+        ],
+        "limit": 10
+      }
+    }
+  },
+  {
+    "name": "inspect_android_class",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "com.gymworkout.model.GymExerciseRound",
+      "detail": "summary",
+      "view": {
+        "kind": "android-class",
+        "facet": "methods",
+        "limit": 200
+      }
+    }
+  }
+]

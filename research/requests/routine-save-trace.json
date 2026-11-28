@@ -1,0 +1,33 @@
+[
+  {
+    "name": "import_evidence_bundle",
+    "arguments": {
+      "path": "research/evidence/Routine_Session_Inventory.json"
+    }
+  },
+  {
+    "name": "inspect_android_method",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "defpackage.jw2",
+      "method_name": "f",
+      "overload_index": 0,
+      "detail": "summary"
+    }
+  },
+  {
+    "name": "trace_android_references",
+    "arguments": {
+      "path": "reference/Gym_Workout-1.6.5.apk",
+      "class_name": "defpackage.jw2",
+      "method_name": "f",
+      "overload_index": 0,
+      "detail": "summary",
+      "view": {
+        "kind": "android-references",
+        "facet": "top-classes",
+        "limit": 16
+      }
+    }
+  }
+]

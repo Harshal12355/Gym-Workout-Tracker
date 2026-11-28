@@ -1,0 +1,26 @@
+{
+  "loaded_for_this_handoff": [
+    {
+      "name": "ponytail",
+      "repository": "DietrichGebert/ponytail",
+      "revision": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+      "path": "skills/ponytail/SKILL.md",
+      "use": "Small complete changes, preserve validation and error handling."
+    },
+    {
+      "name": "ai-deslop",
+      "repository": "bumbeishvili/claude-skills",
+      "revision": "b9071edf2ec718f4b8f7cda5fdd03d97af6d0595",
+      "path": "plugins/ai-deslop/skills/ai-deslop/SKILL.md",
+      "use": "Factual prose, readable docs and comments; preserve structure in agent instructions."
+    },
+    {
+      "name": "deslop",
+      "repository": "davila7/claude-code-templates",
+      "revision": "0f656c8787b3e60862e8f054d268d060871aa0b4",
+      "path": "cli-tool/components/skills/sentry/deslop/SKILL.md",
+      "use": "Review code diffs for unnecessary scaffolding, comments and casts; preserve legitimate changes."
+    }
+  ],
+  "installation_note": "Skill instructions were read and applied. Their plugins and hooks were not installed. Load or install the pinned skills in the destination Codex environment; preserve licensing and use that environment's skill installer."
+}
