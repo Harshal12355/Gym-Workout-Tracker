@@ -536,6 +536,11 @@ button.previousSet:hover:not(:disabled) {
   display: grid;
   place-items: center;
 }
+.progressionHint {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
 .setLabels {
   padding: 18px 0 8px;
   color: var(--muted);
@@ -973,4 +978,11 @@ button.previousSet:hover:not(:disabled) {
   .frequencyTable td {
     padding-right: 6px;
   }
+}
+
+.settingsSection {
+  display: grid;
+  gap: 12px;
+  margin-top: 40px;
+  max-width: 560px;
 }

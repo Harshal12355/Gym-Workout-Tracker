@@ -1,4 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
+import * as fs from "node:fs/promises";
+import type { Backup } from "../src/features/settings/backup";
 async function login(page: Page, name: string) {
   await page.goto("/");
   await page.getByLabel("Keep workouts on this trusted device").check();
@@ -605,4 +607,42 @@ test("superset skips rest after the first exercise and groups the history view",
   ).toBeVisible();
   await expect(group).toBeVisible();
   await expect(group.getByText("10 kg × 10 reps")).toHaveCount(2);
+});
+
+test("settings sets the default unit and downloads a backup", async ({
+  page,
+}) => {
+  await login(page, `settings-${Date.now()}`);
+  await page.getByRole("link", { name: "Settings", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Settings" })).toBeVisible();
+  await page.getByLabel("Default unit for new routines").selectOption("lb");
+  await page.getByRole("link", { name: "Routines", exact: true }).click();
+  await page.getByRole("link", { name: "Create routine" }).click();
+  await page.getByLabel("Routine name").fill("Pound day");
+  await expect(page.getByLabel("Weight unit")).toHaveValue("lb");
+  await page.getByLabel("Search exercises").fill("Fire Hydrant");
+  await page
+    .getByRole("button", { name: "Add Fire Hydrant", exact: true })
+    .click();
+  await page.getByRole("button", { name: "Save routine", exact: true }).click();
+  await expect(
+    page.getByRole("heading", { name: "Your routines" }),
+  ).toBeVisible();
+  await page.getByRole("link", { name: "Settings", exact: true }).click();
+  const downloaded = page.waitForEvent("download");
+  await page
+    .getByRole("button", { name: "Download backup", exact: true })
+    .click();
+  const download = await downloaded;
+  expect(download.suggestedFilename()).toMatch(
+    /^gym-backup-\d{4}-\d{2}-\d{2}\.json$/,
+  );
+  const backup: Backup = JSON.parse(
+    await fs.readFile(await download.path(), "utf8"),
+  );
+  expect(backup.app).toBe("gym-workout-tracker");
+  expect(backup.version).toBe(1);
+  expect(backup.routines).toHaveLength(1);
+  expect(backup.routines[0].routine.name).toBe("Pound day");
+  expect(backup.routines[0].routine.unit).toBe("lb");
 });

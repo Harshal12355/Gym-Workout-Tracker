@@ -7,6 +7,7 @@ import {
   Dumbbell,
   History as HistoryIcon,
   LogOut,
+  Settings as SettingsIcon,
   Trophy,
 } from "lucide-react";
 import { auth, emulatorMode, signOutAndClear } from "./lib/firebase";
@@ -18,6 +19,7 @@ import { History } from "./features/history/History";
 import { Records } from "./features/records/Records";
 import { Frequency } from "./features/frequency/Frequency";
 import { Tools } from "./features/tools/Tools";
+import { Settings } from "./features/settings/Settings";
 import { RecoveryPanel } from "./components/RecoveryPanel";
 import styles from "./App.module.css";
 export function App() {
@@ -87,6 +89,10 @@ export function App() {
               <Calculator size={19} />
               Tools
             </NavLink>
+            <NavLink to="/settings">
+              <SettingsIcon size={19} />
+              Settings
+            </NavLink>
           </nav>
           <div className={styles.account}>
             <span>{user.displayName ?? user.email ?? "Your account"}</span>
@@ -142,6 +148,7 @@ export function App() {
                   element={<Frequency uid={user.uid} />}
                 />
                 <Route path="/tools" element={<Tools />} />
+                <Route path="/settings" element={<Settings uid={user.uid} />} />
                 <Route
                   path="*"
                   element={

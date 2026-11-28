@@ -20,10 +20,13 @@ import {
   displayWeight,
   elapsedSeconds,
   restSecondsRemaining,
+  suggestNextWeight,
   supersetGroups,
+  type Progression,
   type Session,
   type RoutineExercise,
   type LoggedSet,
+  type Unit,
 } from "../../domain/workout";
 export function Workout({ uid }: { uid: string }) {
   const { id = "" } = useParams();
@@ -256,6 +259,11 @@ export function Workout({ uid }: { uid: string }) {
       {supersetGroups(exercises.rows).map((group) => {
         const items = group.map((exercise, position) => {
           const next = group[position + 1];
+          const progression = suggestNextWeight(
+            previousSets.get(exercise.catalogId) ?? [],
+            exercise,
+            session.unit,
+          );
           return (
             <section className="sessionExercise" key={exercise.id}>
               <h2>{exercise.name}</h2>
@@ -265,6 +273,15 @@ export function Workout({ uid }: { uid: string }) {
                   ? `No rest — next: ${next.name}`
                   : `${exercise.restSeconds}s rest`}
               </p>
+              {!finished && progression && (
+                <p className="progressionHint">
+                  {progressionText(
+                    progression,
+                    exercise.targetReps,
+                    session.unit,
+                  )}
+                </p>
+              )}
               {finished ? (
                 <ul className="historySets">
                   {completed
@@ -389,6 +406,16 @@ export function Workout({ uid }: { uid: string }) {
       )}
     </>
   );
+}
+function progressionText(
+  progression: Progression,
+  targetReps: number,
+  unit: Unit,
+): string {
+  const weight = displayWeight(progression.weightKg, unit);
+  return progression.reason === "increase"
+    ? `Next: try ${weight} ${unit} — you hit ${targetReps} reps on every set last time.`
+    : `Next: stay at ${weight} ${unit} until every set reaches ${targetReps} reps.`;
 }
 function CheckMark() {
   return (

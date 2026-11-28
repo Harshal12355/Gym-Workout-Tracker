@@ -213,3 +213,35 @@ export function normalizeSupersets(
       : exercise,
   );
 }
+
+export interface Progression {
+  weightKg: number;
+  reason: "increase" | "repeat";
+}
+// Double progression: add weight once every target set was done at the working weight
+// for the target reps. Lighter warm-up sets do not count either way.
+export function suggestNextWeight(
+  previous: LoggedSet[],
+  target: Pick<RoutineExercise, "targetSets" | "targetReps">,
+  unit: Unit,
+): Progression | undefined {
+  if (!previous.length) return undefined;
+  const weightKg = Math.max(...previous.map((set) => set.weightKg));
+  if (weightKg === 0) return undefined;
+  const working = previous.filter((set) => set.weightKg === weightKg);
+  if (
+    working.length < target.targetSets ||
+    working.some((set) => set.reps < target.targetReps)
+  )
+    return { weightKg, reason: "repeat" };
+  const stepKg = unit === "kg" ? 2.5 : weightInKg(5, "lb");
+  return {
+    weightKg: roundNextWeight(weightKg + stepKg, unit),
+    reason: "increase",
+  };
+}
+function roundNextWeight(weightKg: number, unit: Unit): number {
+  const halfSteps = (value: number) => Math.round(value * 2) / 2;
+  if (unit === "kg") return halfSteps(weightKg);
+  return weightInKg(halfSteps(weightKg / weightInKg(1, "lb")), "lb");
+}

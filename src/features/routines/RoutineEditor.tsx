@@ -18,14 +18,19 @@ import {
 import { getDatabase } from "../../lib/firebase";
 import { CatalogPicker } from "../catalog/CatalogPicker";
 import { saveRoutine } from "./api";
-import type { Routine, RoutineExercise, Unit } from "../../domain/workout";
+import {
+  toUnit,
+  type Routine,
+  type RoutineExercise,
+} from "../../domain/workout";
+import { readDefaultUnit } from "../settings/preferences";
 export function RoutineEditor({ uid }: { uid: string }) {
   const { id } = useParams(),
     navigate = useNavigate();
   const [routine, setRoutine] = useState<Routine>(() => ({
     id: id ?? crypto.randomUUID(),
     name: "",
-    unit: "kg",
+    unit: readDefaultUnit(),
     createdAt: Date.now(),
     updatedAt: Date.now(),
   }));
@@ -159,7 +164,7 @@ export function RoutineEditor({ uid }: { uid: string }) {
               <select
                 value={routine.unit}
                 onChange={(event) =>
-                  setRoutine({ ...routine, unit: event.target.value as Unit })
+                  setRoutine({ ...routine, unit: toUnit(event.target.value) })
                 }
               >
                 <option value="kg">Kilograms (kg)</option>

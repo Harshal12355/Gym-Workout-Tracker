@@ -11,6 +11,7 @@ import {
   normalizeSupersets,
   previousSessionCandidates,
   previousSetsByCatalog,
+  suggestNextWeight,
   type LoggedSet,
   type PastSession,
   type RoutineExercise,
@@ -261,5 +262,61 @@ describe("supersets", () => {
     const unflagged = [row("a", 0), row("b", 1)];
     expect(normalizeSupersets(unflagged)).toEqual(unflagged);
     expect("supersetWithNext" in normalizeSupersets([exercise])[0]).toBe(false);
+  });
+});
+
+describe("progression hint", () => {
+  const lastTime = (weightKg: number, reps: number[]): LoggedSet[] =>
+    reps.map((count, index) => ({ ...setIn("a", index, count), weightKg }));
+  const target = { targetSets: 2, targetReps: 10 };
+  it("has no suggestion without previous sets or for bodyweight", () => {
+    expect(suggestNextWeight([], target, "kg")).toBeUndefined();
+    expect(
+      suggestNextWeight(lastTime(0, [10, 10]), target, "kg"),
+    ).toBeUndefined();
+  });
+  it("adds 2.5 kg when every set reached the target", () => {
+    expect(suggestNextWeight(lastTime(40, [10, 12]), target, "kg")).toEqual({
+      weightKg: 42.5,
+      reason: "increase",
+    });
+  });
+  it("repeats the heaviest weight when any set fell short", () => {
+    expect(suggestNextWeight(lastTime(40, [10, 8]), target, "kg")).toEqual({
+      weightKg: 40,
+      reason: "repeat",
+    });
+  });
+  it("adds 5 lb in a pound routine and displays exactly", () => {
+    const result = suggestNextWeight(
+      lastTime(weightInKg(100, "lb"), [10, 10]),
+      target,
+      "lb",
+    );
+    expect(result?.reason).toBe("increase");
+    expect(displayWeight(result?.weightKg ?? 0, "lb")).toBe(105);
+  });
+  it("rounds kilogram suggestions to the nearest 0.5 kg", () => {
+    expect(suggestNextWeight(lastTime(61.2, [10, 10]), target, "kg")).toEqual({
+      weightKg: 63.5,
+      reason: "increase",
+    });
+  });
+  it("ignores lighter warm-up sets", () => {
+    const previous = [
+      { ...setIn("a", 0, 5), weightKg: 20 },
+      { ...setIn("a", 1, 10), weightKg: 50 },
+      { ...setIn("a", 2, 10), weightKg: 50 },
+    ];
+    expect(suggestNextWeight(previous, target, "kg")).toEqual({
+      weightKg: 52.5,
+      reason: "increase",
+    });
+  });
+  it("repeats when fewer working sets than the target were logged", () => {
+    expect(suggestNextWeight(lastTime(40, [12]), target, "kg")).toEqual({
+      weightKg: 40,
+      reason: "repeat",
+    });
   });
 });
