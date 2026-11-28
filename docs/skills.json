@@ -22,5 +22,5 @@
       "use": "Review code diffs for unnecessary scaffolding, comments and casts; preserve legitimate changes."
     }
   ],
-  "installation_note": "Skill instructions were read and applied. Their plugins and hooks were not installed. Load or install the pinned skills in the destination Codex environment; preserve licensing and use that environment's skill installer."
+  "installation_note": "Copied unmodified from the pinned revisions into .claude/skills/<name>/SKILL.md so Claude Code loads them for this project. Codex reads the same files from .tools/skills. Plugins and hooks from those repositories are not installed. Ponytail declares the MIT license in its front matter; check the other two repositories' licenses before redistributing outside this private project."
 }
