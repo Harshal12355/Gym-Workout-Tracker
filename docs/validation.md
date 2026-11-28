@@ -63,3 +63,5 @@ Email/password and phone sign-in: `npm test` 62, `npm run test:rules` 8, `npx pl
 
 First live deploy (commit 43f8e9f, deployed by the owner): the app loads at https://gym-workout-tracker-hts.web.app. Sign-in first failed with `CONFIGURATION_NOT_FOUND` until Firebase Authentication was started in the console. Google then failed with `redirect_uri_mismatch`, because `.env.firebase` sets the auth domain to the `web.app` host; the auto-created OAuth web client needs `https://gym-workout-tracker-hts.web.app` as a JavaScript origin and `https://gym-workout-tracker-hts.web.app/__/auth/handler` as a redirect URI.
 The auth domain was then switched back to `gym-workout-tracker-hts.firebaseapp.com`, which the auto-created OAuth client already allows, because the `web.app` redirect kept failing. Sign-in uses a popup, which works across the two domains.
+
+Google sign-in confirmed working by the owner in Chrome on 2026-11-28 after the auth-domain switch.
