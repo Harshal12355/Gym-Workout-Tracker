@@ -377,4 +377,168 @@ describe("private workout rules", () => {
       });
     await assertSucceeds(batch.commit());
   });
+  describe("backup restore", () => {
+    const restoring = {
+      ...session,
+      status: "restoring",
+      endedAt: 5000,
+    };
+    const restore = async (db: ReturnType<typeof owner>) => {
+      const batch = writeBatch(db);
+      batch.set(doc(db, "users/alice/sessions/s"), restoring);
+      batch.set(doc(db, "users/alice/sessions/s/exercises/e"), exercise);
+      await assertSucceeds(batch.commit());
+    };
+    it("lets the owner create, fill and flip a restoring session", async () => {
+      const db = owner(),
+        ref = doc(db, "users/alice/sessions/s");
+      await restore(db);
+      const sets = writeBatch(db);
+      sets.set(doc(db, "users/alice/sessions/s/sets/e_0"), loggedSet);
+      sets.set(doc(db, "users/alice/sessions/s/sets/e_1"), {
+        ...loggedSet,
+        id: "e_1",
+        index: 1,
+      });
+      await assertSucceeds(sets.commit());
+      await assertSucceeds(updateDoc(ref, { status: "completed" }));
+      await assertFails(
+        setDoc(doc(db, "users/alice/sessions/s/sets/e_2"), {
+          ...loggedSet,
+          id: "e_2",
+          index: 2,
+        }),
+      );
+    });
+    it("lets the owner discard a restoring session", async () => {
+      const db = owner();
+      await restore(db);
+      await assertSucceeds(
+        updateDoc(doc(db, "users/alice/sessions/s"), { status: "discarded" }),
+      );
+    });
+    it("rejects a flip that changes another field", async () => {
+      const db = owner();
+      await restore(db);
+      await assertFails(
+        updateDoc(doc(db, "users/alice/sessions/s"), {
+          status: "completed",
+          endedAt: 6000,
+        }),
+      );
+      await assertFails(
+        updateDoc(doc(db, "users/alice/sessions/s"), { endedAt: 6000 }),
+      );
+    });
+    it("rejects a restoring session that is not terminal-shaped", async () => {
+      const db = owner(),
+        ref = doc(db, "users/alice/sessions/s");
+      await assertFails(setDoc(ref, { ...restoring, endedAt: null }));
+      await assertFails(setDoc(ref, { ...restoring, pausedAt: 2000 }));
+      await assertFails(setDoc(ref, { ...restoring, restEndsAt: 2000 }));
+      await assertFails(setDoc(ref, { ...restoring, writerVersion: 1 }));
+      await assertFails(setDoc(ref, { ...restoring, endedAt: 500 }));
+    });
+    it("rejects creating sets in a completed session", async () => {
+      const db = owner();
+      await restore(db);
+      await assertSucceeds(
+        updateDoc(doc(db, "users/alice/sessions/s"), { status: "completed" }),
+      );
+      await assertFails(
+        setDoc(doc(db, "users/alice/sessions/s/sets/e_0"), loggedSet),
+      );
+    });
+    it("rejects another user creating or flipping a restoring session", async () => {
+      const bob = environment.authenticatedContext("bob").firestore();
+      await assertFails(setDoc(doc(bob, "users/alice/sessions/s"), restoring));
+      await restore(owner());
+      await assertFails(
+        updateDoc(doc(bob, "users/alice/sessions/s"), { status: "completed" }),
+      );
+      await assertFails(
+        setDoc(doc(bob, "users/alice/sessions/s/sets/e_0"), loggedSet),
+      );
+    });
+    it("rejects moving an active session to restoring and a restoring session back to active", async () => {
+      const db = owner(),
+        ref = doc(db, "users/alice/sessions/s");
+      await startWorkout(db);
+      await assertFails(updateDoc(ref, { status: "restoring", endedAt: 5000 }));
+      await assertFails(updateDoc(ref, { status: "restoring" }));
+      await environment.clearFirestore();
+      await restore(db);
+      await assertFails(updateDoc(ref, { status: "active", endedAt: null }));
+      await assertFails(
+        updateDoc(ref, { deviceId: "device-b", writerVersion: 1 }),
+      );
+    });
+    it("rejects overwriting an existing completed session", async () => {
+      const db = owner(),
+        ref = doc(db, "users/alice/sessions/s");
+      await restore(db);
+      await assertSucceeds(updateDoc(ref, { status: "completed" }));
+      await assertFails(setDoc(ref, restoring));
+      await assertFails(setDoc(ref, { ...restoring, status: "completed" }));
+    });
+    it("rejects a flip combined with a set write in one batch", async () => {
+      const db = owner(),
+        batch = writeBatch(db);
+      await restore(db);
+      batch.update(doc(db, "users/alice/sessions/s"), { status: "completed" });
+      batch.set(doc(db, "users/alice/sessions/s/sets/e_0"), loggedSet);
+      await assertFails(batch.commit());
+    });
+    it("rejects a restoring to restoring no-op update", async () => {
+      const db = owner();
+      await restore(db);
+      await assertFails(
+        updateDoc(doc(db, "users/alice/sessions/s"), { status: "restoring" }),
+      );
+    });
+    it("rejects a set write with a different deviceId", async () => {
+      const db = owner();
+      await restore(db);
+      await assertFails(
+        setDoc(doc(db, "users/alice/sessions/s/sets/e_0"), {
+          ...loggedSet,
+          deviceId: "device-b",
+        }),
+      );
+    });
+    it("restores 25 exercises with each exercise's sets in its own batch", async () => {
+      const db = owner(),
+        start = writeBatch(db);
+      start.set(doc(db, "users/alice/sessions/s"), restoring);
+      for (let order = 0; order < 25; order++)
+        start.set(doc(db, `users/alice/sessions/s/exercises/e${order}`), {
+          ...exercise,
+          id: `e${order}`,
+          order,
+        });
+      await assertSucceeds(start.commit());
+      for (let order = 0; order < 25; order++) {
+        const sets = writeBatch(db);
+        for (let index = 0; index < 3; index++)
+          sets.set(doc(db, `users/alice/sessions/s/sets/e${order}_${index}`), {
+            ...loggedSet,
+            id: `e${order}_${index}`,
+            exerciseId: `e${order}`,
+            index,
+          });
+        await assertSucceeds(sets.commit());
+      }
+      await assertSucceeds(
+        updateDoc(doc(db, "users/alice/sessions/s"), { status: "completed" }),
+      );
+    });
+    it("rejects deleting restoring documents", async () => {
+      const db = owner();
+      await restore(db);
+      await assertFails(deleteDoc(doc(db, "users/alice/sessions/s")));
+      await assertFails(
+        deleteDoc(doc(db, "users/alice/sessions/s/exercises/e")),
+      );
+    });
+  });
 });

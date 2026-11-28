@@ -23,20 +23,20 @@ service cloud.firestore {
     function session(data, id) {
       return data.keys().hasOnly(['id','routineId','name','unit','status','startedAt','endedAt','pausedAt','pausedMs','restEndsAt','deviceId','writerVersion'])
         && data.id == id && text(data.id, 128) && text(data.routineId, 128) && text(data.name, 160) && data.unit in ['kg','lb']
-        && data.status in ['active','completed','discarded'] && time(data.startedAt) && nullableTime(data.endedAt)
+        && data.status in ['active','restoring','completed','discarded'] && time(data.startedAt) && nullableTime(data.endedAt)
         && nullableTime(data.pausedAt) && time(data.pausedMs) && nullableTime(data.restEndsAt) && text(data.deviceId, 128) && integer(data.writerVersion, 0, 1000000)
         && (data.pausedAt == null || data.pausedAt >= data.startedAt)
         && ((data.status == 'active' && data.endedAt == null) || (data.status != 'active' && time(data.endedAt) && data.endedAt >= data.startedAt && data.pausedAt == null && data.restEndsAt == null));
     }
-    function activeSession(uid, sid) { return getAfter(/databases/$(database)/documents/users/$(uid)/sessions/$(sid)).data; }
+    function parentSession(uid, sid) { return getAfter(/databases/$(database)/documents/users/$(uid)/sessions/$(sid)).data; }
     function loggedSet(data, id, uid, sid) {
-      let parent = activeSession(uid, sid);
+      let parent = parentSession(uid, sid);
       let target = getAfter(/databases/$(database)/documents/users/$(uid)/sessions/$(sid)/exercises/$(data.exerciseId)).data;
       return data.keys().hasOnly(['id','exerciseId','index','weightKg','reps','completed','deviceId','writerVersion'])
         && data.id == id && text(data.id, 256) && text(data.exerciseId, 128) && integer(data.index, 0, target.targetSets - 1)
         && id == data.exerciseId + '_' + string(data.index)
         && data.weightKg is number && data.weightKg >= 0 && data.weightKg <= 2000 && integer(data.reps, 1, 1000)
-        && data.completed is bool && text(data.deviceId, 128) && data.deviceId == parent.deviceId && data.writerVersion == parent.writerVersion && parent.status == 'active';
+        && data.completed is bool && text(data.deviceId, 128) && data.deviceId == parent.deviceId && data.writerVersion == parent.writerVersion && parent.status in ['active','restoring'];
     }
     match /users/{uid}/routines/{rid} {
       allow read: if owner(uid);
@@ -51,13 +51,18 @@ service cloud.firestore {
     }
     match /users/{uid}/sessions/{sid} {
       allow read: if owner(uid);
-      allow create: if owner(uid) && session(request.resource.data, sid) && request.resource.data.status == 'active' && request.resource.data.pausedAt == null && request.resource.data.pausedMs == 0 && request.resource.data.writerVersion == 0;
-      allow update: if owner(uid) && session(request.resource.data, sid) && resource.data.status == 'active'
+      // 'restoring' is a backup import: created already terminal-shaped, filled with exercises and sets, then flipped once.
+      allow create: if owner(uid) && session(request.resource.data, sid) && request.resource.data.writerVersion == 0
+        && ((request.resource.data.status == 'active' && request.resource.data.pausedAt == null && request.resource.data.pausedMs == 0) || request.resource.data.status == 'restoring');
+      allow update: if owner(uid) && session(request.resource.data, sid) && resource.data.status == 'restoring'
+        && request.resource.data.status in ['completed','discarded']
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']);
+      allow update: if owner(uid) && session(request.resource.data, sid) && resource.data.status == 'active' && request.resource.data.status != 'restoring'
         && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['id','routineId','name','unit','startedAt'])
         && ((request.resource.data.deviceId == resource.data.deviceId && request.resource.data.writerVersion == resource.data.writerVersion) || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['deviceId','writerVersion']) && request.resource.data.writerVersion == resource.data.writerVersion + 1));
       match /exercises/{eid} {
         allow read: if owner(uid);
-        allow create: if owner(uid) && !exists(/databases/$(database)/documents/users/$(uid)/sessions/$(sid)) && activeSession(uid, sid).status == 'active' && exercise(request.resource.data, eid);
+        allow create: if owner(uid) && !exists(/databases/$(database)/documents/users/$(uid)/sessions/$(sid)) && parentSession(uid, sid).status in ['active','restoring'] && exercise(request.resource.data, eid);
       }
       match /sets/{setId} {
         allow read: if owner(uid);
