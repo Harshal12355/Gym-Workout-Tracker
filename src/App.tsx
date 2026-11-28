@@ -1,13 +1,19 @@
 import { useEffect, useState } from "react";
 import { onAuthStateChanged, type User } from "firebase/auth";
 import { BrowserRouter, NavLink, Route, Routes } from "react-router-dom";
-import { Dumbbell, History as HistoryIcon, LogOut } from "lucide-react";
+import {
+  Calculator,
+  Dumbbell,
+  History as HistoryIcon,
+  LogOut,
+} from "lucide-react";
 import { auth, emulatorMode, signOutAndClear } from "./lib/firebase";
 import { Login } from "./features/auth/Login";
 import { Routines } from "./features/routines/Routines";
 import { RoutineEditor } from "./features/routines/RoutineEditor";
 import { Workout } from "./features/session/Workout";
 import { History } from "./features/history/History";
+import { Tools } from "./features/tools/Tools";
 import { RecoveryPanel } from "./components/RecoveryPanel";
 import styles from "./App.module.css";
 export function App() {
@@ -65,6 +71,10 @@ export function App() {
               <HistoryIcon size={19} />
               History
             </NavLink>
+            <NavLink to="/tools">
+              <Calculator size={19} />
+              Tools
+            </NavLink>
           </nav>
           <div className={styles.account}>
             <span>{user.displayName ?? user.email ?? "Your account"}</span>
@@ -114,6 +124,7 @@ export function App() {
                   element={<Workout uid={user.uid} />}
                 />
                 <Route path="/history" element={<History uid={user.uid} />} />
+                <Route path="/tools" element={<Tools />} />
                 <Route
                   path="*"
                   element={

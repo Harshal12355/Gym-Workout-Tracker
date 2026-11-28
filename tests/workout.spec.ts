@@ -424,3 +424,23 @@ test("previous set values from the last completed workout fill the inputs", asyn
     page.getByRole("button", { name: "Edit set 1", exact: true }),
   ).toBeVisible();
 });
+
+test("tools page loads plates and estimates a one-rep max", async ({
+  page,
+}) => {
+  await login(page, `tools-${Date.now()}`);
+  await page.getByRole("link", { name: "Tools", exact: true }).click();
+  await page.getByLabel("Target weight").fill("100");
+  await expect(page.getByText("1 × 25 kg", { exact: true })).toBeVisible();
+  await expect(page.getByText("1 × 15 kg", { exact: true })).toBeVisible();
+  await expect(page.getByText("Loaded: 100 kg", { exact: true })).toBeVisible();
+  await page.getByLabel("Target weight").fill("101.3");
+  await expect(
+    page.getByText("Closest without going over: 101 kg", { exact: true }),
+  ).toBeVisible();
+  await page.getByLabel("Lifted weight").fill("100");
+  await page.getByLabel("Repetitions").fill("5");
+  await expect(
+    page.getByText("Estimated 1RM: 116.7 kg", { exact: true }),
+  ).toBeVisible();
+});

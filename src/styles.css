@@ -752,3 +752,67 @@ button.previousSet:hover:not(:disabled) {
 .recovery .actions {
   flex-wrap: wrap;
 }
+
+.toolSection {
+  padding: 28px 0;
+  border-top: 1px solid var(--line);
+}
+.toolFields {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+}
+.toolGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.plateChoices {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.plateChoices legend {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 0;
+  margin-bottom: 8px;
+}
+.plateOptions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.plateOptions label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.plateOptions input {
+  width: 20px;
+  height: 20px;
+  min-height: 20px;
+  padding: 0;
+  margin: 0;
+  flex-shrink: 0;
+  accent-color: var(--accent);
+}
+.plateList {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+}
+.plateList li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
