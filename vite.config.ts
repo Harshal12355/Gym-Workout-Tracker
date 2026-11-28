@@ -27,6 +27,30 @@ export default defineConfig({
       },
     }),
   ],
+  build: {
+    // Firestore's core is a single ESM module, so its chunk cannot be split below 500 kB.
+    chunkSizeWarningLimit: 600,
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            {
+              name: "firebase-firestore",
+              test: /node_modules[\\/](@firebase[\\/]firestore|firebase[\\/]firestore)[\\/]/,
+            },
+            {
+              name: "firebase-core",
+              test: /node_modules[\\/](@firebase|firebase)[\\/]/,
+            },
+            {
+              name: "react",
+              test: /node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler)[\\/]/,
+            },
+          ],
+        },
+      },
+    },
+  },
   test: {
     include: ["tests/**/*.test.ts"],
     testTimeout: 20000,
