@@ -7,7 +7,9 @@ import {
   restorableSessions,
   type RestoreResult,
 } from "./restore";
+import { DeleteAccount } from "./DeleteAccount";
 import { readDefaultUnit, saveDefaultUnit } from "./preferences";
+import { TrainingProfile } from "./TrainingProfile";
 
 function count(n: number, noun: string): string {
   return `${n} ${noun}${n === 1 ? "" : "s"}`;
@@ -127,6 +129,7 @@ export function Settings({ uid }: { uid: string }) {
         </label>
         <p className="hint">Existing routines keep their unit.</p>
       </section>
+      <TrainingProfile uid={uid} />
       <section className="settingsSection">
         <h2>Backup</h2>
         <p>Download every routine and workout as a JSON file.</p>
@@ -178,6 +181,7 @@ export function Settings({ uid }: { uid: string }) {
           </p>
         )}
       </section>
+      <DeleteAccount uid={uid} />
     </>
   );
 }

@@ -790,7 +790,9 @@ test("a backup restores into a fresh account and restoring again adds nothing", 
     page.getByText("This backup has 1 routine and 1 workout."),
   ).toBeVisible();
   await page.getByRole("button", { name: "Restore", exact: true }).click();
-  await expect(page.getByRole("status")).toContainText(
+  await expect(
+    page.getByRole("status").filter({ hasText: "Restored" }),
+  ).toContainText(
     "Restored 1 routine and 1 workout. Already in your account: 0 routines, 0 workouts.",
   );
 
@@ -804,7 +806,46 @@ test("a backup restores into a fresh account and restoring again adds nothing", 
   await page.getByRole("link", { name: "Settings", exact: true }).click();
   await page.getByLabel("Restore from backup").setInputFiles(file);
   await page.getByRole("button", { name: "Restore", exact: true }).click();
-  await expect(page.getByRole("status")).toContainText(
+  await expect(
+    page.getByRole("status").filter({ hasText: "Restored" }),
+  ).toContainText(
     "Restored 0 routines and 0 workouts. Already in your account: 1 routine, 1 workout.",
   );
+});
+
+test("deleting the account erases routines and history", async ({ page }) => {
+  const name = `delete-me-${Date.now()}`;
+  await login(page, name);
+  await createRoutine(page, "Doomed day");
+  await page
+    .getByRole("button", { name: "Start Doomed day", exact: true })
+    .click();
+  await page.getByLabel("Weight for set 1").fill("30");
+  await page.getByLabel("Reps for set 1").fill("8");
+  await page.getByRole("button", { name: "Log set 1", exact: true }).click();
+  await page.getByRole("button", { name: "Finish workout" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Workout complete" }),
+  ).toBeVisible();
+
+  await page.getByRole("link", { name: "Settings", exact: true }).click();
+  const remove = page.getByRole("button", {
+    name: "Delete account",
+    exact: true,
+  });
+  await expect(remove).toBeDisabled();
+  await page.getByLabel("Type DELETE to confirm").fill("DELETE");
+  await remove.click();
+  await expect(
+    page.getByRole("heading", { name: "Make every set count." }),
+  ).toBeVisible();
+
+  await page.getByLabel("Local test name").fill(name);
+  await page.getByRole("button", { name: "Enter local test account" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Your routines" }),
+  ).toBeVisible();
+  await expect(page.getByText("Doomed day")).toHaveCount(0);
+  await page.getByRole("link", { name: "History", exact: true }).click();
+  await expect(page.getByText("Doomed day")).toHaveCount(0);
 });

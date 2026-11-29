@@ -37,7 +37,9 @@ export function blockWrites(blocked: boolean): void {
 }
 export function assertWritable(): void {
   if (writesBlocked)
-    throw new Error("Sign-out is saving your changes. Wait before editing.");
+    throw new Error(
+      "Changes are paused while your account is being signed out or deleted.",
+    );
 }
 export function trackWrite(
   uid: string,

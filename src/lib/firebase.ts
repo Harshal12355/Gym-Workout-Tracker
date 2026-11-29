@@ -1,4 +1,8 @@
 import { initializeApp } from "firebase/app";
+import {
+  initializeAppCheck,
+  ReCaptchaEnterpriseProvider,
+} from "firebase/app-check";
 import { connectAuthEmulator, getAuth, signOut } from "firebase/auth";
 import {
   clearIndexedDbPersistence,
@@ -42,6 +46,13 @@ if (!config.apiKey || !config.projectId || !config.authDomain || !config.appId)
     "Firebase web configuration is incomplete. Check .env.local.",
   );
 const app = initializeApp(config);
+// App Check stays off until a reCAPTCHA Enterprise site key is configured.
+const appCheckSiteKey = import.meta.env.VITE_APPCHECK_SITE_KEY;
+if (!emulatorMode && appCheckSiteKey)
+  initializeAppCheck(app, {
+    provider: new ReCaptchaEnterpriseProvider(appCheckSiteKey),
+    isTokenAutoRefreshEnabled: true,
+  });
 export const auth = getAuth(app);
 if (emulatorMode) {
   connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true });
@@ -60,6 +71,14 @@ export function getDatabase(): Firestore {
     if (emulatorMode) connectFirestoreEmulator(database, "127.0.0.1", 8080);
   }
   return database;
+}
+/** Drops this device's Firestore cache and unsaved-change receipts. Shared by sign-out and account deletion. */
+export async function clearLocalData(uid: string | undefined): Promise<void> {
+  if (database) {
+    await terminate(database);
+    await clearIndexedDbPersistence(database);
+  }
+  if (uid) clearRecovery(uid);
 }
 export async function signOutAndClear(): Promise<void> {
   blockWrites(true);
@@ -96,10 +115,8 @@ export async function signOutAndClear(): Promise<void> {
       } finally {
         clearTimeout(timeout);
       }
-      await terminate(database);
-      await clearIndexedDbPersistence(database);
     }
-    if (uid) clearRecovery(uid);
+    await clearLocalData(uid);
     await signOut(auth);
     location.assign("/");
   } catch (error) {

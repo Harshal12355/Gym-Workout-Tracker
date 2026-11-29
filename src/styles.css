@@ -76,6 +76,12 @@ button.secondary {
 button.secondary:hover:not(:disabled) {
   background: var(--accent-light);
 }
+button.danger {
+  background: var(--danger);
+}
+button.danger:hover:not(:disabled) {
+  background: #7d1827;
+}
 button.iconButton,
 .iconButton {
   display: inline-flex;
@@ -498,6 +504,14 @@ small {
   padding: 0;
   flex-shrink: 0;
   accent-color: var(--accent);
+}
+/* Exercise how-to link (opens a YouTube search in a new tab). */
+.sessionExercise .howToLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  color: var(--accent);
 }
 .sessionExercise {
   margin: 32px 0 40px;
@@ -1076,4 +1090,45 @@ button.previousSet:hover:not(:disabled) {
   fill: var(--muted);
   font-size: 12px;
   font-variant-numeric: tabular-nums;
+}
+
+/* Training profile settings and the "Only my equipment" catalog filter. */
+.equipmentFieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.equipmentFieldset legend {
+  font-weight: 600;
+  padding: 0;
+  margin-bottom: 4px;
+}
+.equipmentActions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+.equipmentGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr));
+  gap: 0 12px;
+}
+.checkRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+.checkRow input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+.onlyMine {
+  margin-top: 16px;
 }

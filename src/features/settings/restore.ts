@@ -45,16 +45,13 @@ function docId(fields: Fields, key: string, path: string): string {
   return value;
 }
 
-function withTimeout(work: Promise<unknown>): Promise<void> {
+export function withTimeout(
+  work: Promise<unknown>,
+  message = "Connection lost. Run the restore again to continue.",
+): Promise<void> {
   let timer: ReturnType<typeof setTimeout> | undefined;
   const timeout = new Promise<never>((_, reject) => {
-    timer = setTimeout(
-      () =>
-        reject(
-          new Error("Connection lost. Run the restore again to continue."),
-        ),
-      timeoutMs,
-    );
+    timer = setTimeout(() => reject(new Error(message)), timeoutMs);
   });
   return Promise.race([work, timeout])
     .then(() => undefined)
