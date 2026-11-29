@@ -1,0 +1,876 @@
+{
+  "version": 1,
+  "programs": [
+    {
+      "id": "5x5-strength-a",
+      "name": "5×5 Strength A",
+      "summary": "Heavy lifts, 5 sets of 5 reps: squat, bench press and row. Alternate with B three days a week.",
+      "level": "beginner",
+      "focus": [
+        "legs",
+        "chest",
+        "back"
+      ],
+      "equipment": "gym",
+      "minutes": 70,
+      "days": [
+        {
+          "id": "a",
+          "name": "Day A",
+          "exercises": [
+            {
+              "catalogId": "10436",
+              "sets": 5,
+              "reps": 5,
+              "restSeconds": 180
+            },
+            {
+              "catalogId": "10079",
+              "sets": 5,
+              "reps": 5,
+              "restSeconds": 180
+            },
+            {
+              "catalogId": "10375",
+              "sets": 5,
+              "reps": 5,
+              "restSeconds": 180
+            },
+            {
+              "catalogId": "10335",
+              "sets": 3,
+              "reps": 10,
+              "restSeconds": 90
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "5x5-strength-b",
+      "name": "5×5 Strength B",
+      "summary": "Heavy lifts: squat, overhead press and one set of deadlifts. Alternate with A three days a week.",
+      "level": "beginner",
+      "focus": [
+        "legs",
+        "shoulders",
+        "back"
+      ],
+      "equipment": "gym",
+      "minutes": 55,
+      "days": [
+        {
+          "id": "b",
+          "name": "Day B",
+          "exercises": [
+            {
+              "catalogId": "10436",
+              "sets": 5,
+              "reps": 5,
+              "restSeconds": 180
+            },
+            {
+              "catalogId": "10401",
+              "sets": 5,
+              "reps": 5,
+              "restSeconds": 180
+            },
+            {
+              "catalogId": "10147",
+              "sets": 1,
+              "reps": 5,
+              "restSeconds": 180
+            },
+            {
+              "catalogId": "10030",
+              "sets": 3,
+              "reps": 10,
+              "restSeconds": 90
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "upper-lower",
+      "name": "Upper / Lower",
+      "summary": "Two workouts, upper and lower. Do each twice a week.",
+      "level": "intermediate",
+      "focus": [
+        "chest",
+        "back",
+        "shoulders",
+        "arms",
+        "legs"
+      ],
+      "equipment": "gym",
+      "minutes": 50,
+      "days": [
+        {
+          "id": "upper",
+          "name": "Upper",
+          "exercises": [
+            {
+              "catalogId": "10081",
+              "sets": 4,
+              "reps": 8,
+              "restSeconds": 120
+            },
+            {
+              "catalogId": "10376",
+              "sets": 4,
+              "reps": 8,
+              "restSeconds": 120
+            },
+            {
+              "catalogId": "10412",
+              "sets": 3,
+              "reps": 10,
+              "restSeconds": 90
+            },
+            {
+              "catalogId": "10313",
+              "sets": 3,
+              "reps": 10,
+              "restSeconds": 90
+            },
+            {
+              "catalogId": "10030",
+              "sets": 3,
+              "reps": 12,
+              "restSeconds": 60
+            },
+            {
+              "catalogId": "10335",
+              "sets": 3,
+              "reps": 12,
+              "restSeconds": 60
+            }
+          ]
+        },
+        {
+          "id": "lower",
+          "name": "Lower",
+          "exercises": [
+            {
+              "catalogId": "10436",
+              "sets": 4,
+              "reps": 6,
+              "restSeconds": 150
+            },
+            {
+              "catalogId": "10155",
+              "sets": 3,
+              "reps": 8,
+              "restSeconds": 120
+            },
+            {
+              "catalogId": "10242",
+              "sets": 3,
+              "reps": 12,
+              "restSeconds": 90
+            },
+            {
+              "catalogId": "10199",
+              "sets": 3,
+              "reps": 12,
+              "restSeconds": 75
+            },
+            {
+              "catalogId": "10054",
+              "sets": 4,
+              "reps": 12,
+              "restSeconds": 60
+            },
+            {
+              "catalogId": "10116",
+              "sets": 3,
+              "reps": 10,
+              "restSeconds": 60
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "push-pull-legs",
+      "name": "Push / Pull / Legs",
+      "summary": "Three days: push (chest, shoulders, triceps), pull (back, biceps) and legs. Repeat the cycle.",
+      "level": "intermediate",
+      "focus": [
+        "chest",
+        "back",
+        "shoulders",
+        "arms",
+        "legs"
+      ],
+      "equipment": "gym",
+      "minutes": 45,
+      "days": [
+        {
+          "id": "push",
+          "name": "Push",
+          "exercises": [
+            {
+              "catalogId": "10079",
+              "sets": 4,
+              "reps": 8,
+              "restSeconds": 120
+            },
+            {
+              "catalogId": "10095",
+              "sets": 3,
+              "reps": 10,
+              "restSeconds": 90
+            },
+            {
+              "catalogId": "10412",
+              "sets": 3,
+              "reps": 10,
+              "restSeconds": 90
+            },
+            {
+              "catalogId": "10233",
+              "sets": 3,
+              "reps": 15,
+              "restSeconds": 60
+            },
+            {
+              "catalogId": "10335",
+              "sets": 3,
+              "reps": 12,
+              "restSeconds": 60
+            }
+          ]
+        },
+        {
+          "id": "pull",
+          "name": "Pull",
+          "exercises": [
+            {
+              "catalogId": "10375",
+              "sets": 4,
+              "reps": 8,
+              "restSeconds": 120
+            },
+            {
+              "catalogId": "10313",
+              "sets": 3,
+              "reps": 10,
+              "restSeconds": 90
+            },
+            {
+              "catalogId": "10389",
+              "sets": 3,
+              "reps": 10,
+              "restSeconds": 90
+            },
+            {
+              "catalogId": "10184",
+              "sets": 3,
+              "reps": 15,
+              "restSeconds": 60
+            },
+            {
+              "catalogId": "10030",
+              "sets": 3,
+              "reps": 12,
+              "restSeconds": 60
+            },
+            {
+              "catalogId": "10196",
+              "sets": 3,
+              "reps": 12,
+              "restSeconds": 60
+            }
+          ]
+        },
+        {
+          "id": "legs",
+          "name": "Legs",
+          "exercises": [
+            {
+              "catalogId": "10436",
+              "sets": 4,
+              "reps": 8,
+              "restSeconds": 120
+            },
+            {
+              "catalogId": "10155",
+              "sets": 3,
+              "reps": 10,
+              "restSeconds": 120
+            },
+            {
+              "catalogId": "10242",
+              "sets": 3,
+              "reps": 12,
+              "restSeconds": 90
+            },
+            {
+              "catalogId": "10240",
+              "sets": 3,
+              "reps": 12,
+              "restSeconds": 60
+            },
+            {
+              "catalogId": "10200",
+              "sets": 3,
+              "reps": 12,
+              "restSeconds": 60
+            },
+            {
+              "catalogId": "10054",
+              "sets": 4,
+              "reps": 12,
+              "restSeconds": 60
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-body",
+      "name": "Full Body",
+      "summary": "One session that works legs, chest, back, shoulders and abs. Good for two or three days a week.",
+      "level": "beginner",
+      "focus": [
+        "legs",
+        "chest",
+        "back",
+        "shoulders",
+        "core"
+      ],
+      "equipment": "gym",
+      "minutes": 45,
+      "days": [
+        {
+          "id": "full",
+          "name": "Full Body",
+          "exercises": [
+            {
+              "catalogId": "10436",
+              "sets": 3,
+              "reps": 8,
+              "restSeconds": 120
+            },
+            {
+              "catalogId": "10079",
+              "sets": 3,
+              "reps": 8,
+              "restSeconds": 120
+            },
+            {
+              "catalogId": "10376",
+              "sets": 3,
+              "reps": 10,
+              "restSeconds": 90
+            },
+            {
+              "catalogId": "10412",
+              "sets": 3,
+              "reps": 10,
+              "restSeconds": 90
+            },
+            {
+              "catalogId": "10313",
+              "sets": 3,
+              "reps": 10,
+              "restSeconds": 90
+            },
+            {
+              "catalogId": "10122",
+              "sets": 3,
+              "reps": 12,
+              "restSeconds": 60
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "planet-fitness-full-body-a",
+      "name": "Planet Fitness Full Body A",
+      "summary": "Machines, Smith machine and cables only. Legs, chest, back and shoulders in one session.",
+      "level": "beginner",
+      "focus": [
+        "legs",
+        "chest",
+        "back",
+        "shoulders"
+      ],
+      "equipment": "planet-fitness",
+      "minutes": 45,
+      "days": [
+        {
+          "id": "a",
+          "name": "Full Body A",
+          "exercises": [
+            {
+              "catalogId": "10439",
+              "sets": 3,
+              "reps": 10,
+              "restSeconds": 90
+            },
+            {
+              "catalogId": "10099",
+              "sets": 3,
+              "reps": 10,
+              "restSeconds": 90
+            },
+            {
+              "catalogId": "10313",
+              "sets": 3,
+              "reps": 10,
+              "restSeconds": 90
+            },
+            {
+              "catalogId": "10413",
+              "sets": 3,
+              "reps": 10,
+              "restSeconds": 90
+            },
+            {
+              "catalogId": "10200",
+              "sets": 3,
+              "reps": 12,
+              "restSeconds": 60
+            },
+            {
+              "catalogId": "10109",
+              "sets": 3,
+              "reps": 12,
+              "restSeconds": 60
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "planet-fitness-full-body-b",
+      "name": "Planet Fitness Full Body B",
+      "summary": "Leg press, dumbbells and cables. A second full-body day that swaps A's exercises for new ones.",
+      "level": "beginner",
+      "focus": [
+        "legs",
+        "chest",
+        "back",
+        "shoulders",
+        "arms"
+      ],
+      "equipment": "planet-fitness",
+      "minutes": 40,
+      "days": [
+        {
+          "id": "b",
+          "name": "Full Body B",
+          "exercises": [
+            {
+              "catalogId": "10242",
+              "sets": 3,
+              "reps": 12,
+              "restSeconds": 90
+            },
+            {
+              "catalogId": "10081",
+              "sets": 3,
+              "reps": 10,
+              "restSeconds": 90
+            },
+            {
+              "catalogId": "10389",
+              "sets": 3,
+              "reps": 10,
+              "restSeconds": 90
+            },
+            {
+              "catalogId": "10233",
+              "sets": 3,
+              "reps": 15,
+              "restSeconds": 60
+            },
+            {
+              "catalogId": "10240",
+              "sets": 3,
+              "reps": 12,
+              "restSeconds": 60
+            },
+            {
+              "catalogId": "10030",
+              "sets": 3,
+              "reps": 12,
+              "restSeconds": 60
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chest",
+      "name": "Chest",
+      "summary": "One chest day: presses first, then fly and push-up exercises to finish.",
+      "level": "intermediate",
+      "focus": [
+        "chest"
+      ],
+      "equipment": "gym",
+      "minutes": 40,
+      "days": [
+        {
+          "id": "chest",
+          "name": "Chest",
+          "exercises": [
+            {
+              "catalogId": "10079",
+              "sets": 4,
+              "reps": 8,
+              "restSeconds": 120
+            },
+            {
+              "catalogId": "10095",
+              "sets": 3,
+              "reps": 10,
+              "restSeconds": 90
+            },
+            {
+              "catalogId": "10099",
+              "sets": 3,
+              "reps": 10,
+              "restSeconds": 90
+            },
+            {
+              "catalogId": "10069",
+              "sets": 3,
+              "reps": 12,
+              "restSeconds": 60
+            },
+            {
+              "catalogId": "10345",
+              "sets": 2,
+              "reps": 15,
+              "restSeconds": 60
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "name": "Back",
+      "summary": "One back day: rows and pull-ups first, then pulldowns and a lower-back finisher.",
+      "level": "intermediate",
+      "focus": [
+        "back"
+      ],
+      "equipment": "gym",
+      "minutes": 45,
+      "days": [
+        {
+          "id": "back",
+          "name": "Back",
+          "exercises": [
+            {
+              "catalogId": "10375",
+              "sets": 4,
+              "reps": 8,
+              "restSeconds": 120
+            },
+            {
+              "catalogId": "10329",
+              "sets": 3,
+              "reps": 8,
+              "restSeconds": 120
+            },
+            {
+              "catalogId": "10313",
+              "sets": 3,
+              "reps": 10,
+              "restSeconds": 90
+            },
+            {
+              "catalogId": "10389",
+              "sets": 3,
+              "reps": 10,
+              "restSeconds": 90
+            },
+            {
+              "catalogId": "10015",
+              "sets": 3,
+              "reps": 12,
+              "restSeconds": 60
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shoulders",
+      "name": "Shoulders",
+      "summary": "One shoulder day: presses first, then raises for the sides and back of the shoulder.",
+      "level": "intermediate",
+      "focus": [
+        "shoulders"
+      ],
+      "equipment": "gym",
+      "minutes": 40,
+      "days": [
+        {
+          "id": "shoulders",
+          "name": "Shoulders",
+          "exercises": [
+            {
+              "catalogId": "10412",
+              "sets": 4,
+              "reps": 8,
+              "restSeconds": 120
+            },
+            {
+              "catalogId": "10400",
+              "sets": 3,
+              "reps": 10,
+              "restSeconds": 90
+            },
+            {
+              "catalogId": "10233",
+              "sets": 4,
+              "reps": 15,
+              "restSeconds": 60
+            },
+            {
+              "catalogId": "10363",
+              "sets": 3,
+              "reps": 15,
+              "restSeconds": 60
+            },
+            {
+              "catalogId": "10419",
+              "sets": 3,
+              "reps": 12,
+              "restSeconds": 60
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arms",
+      "name": "Arms",
+      "summary": "One arm day: a heavy triceps press, then biceps and triceps paired back to back to save time.",
+      "level": "intermediate",
+      "focus": [
+        "arms"
+      ],
+      "equipment": "gym",
+      "minutes": 35,
+      "days": [
+        {
+          "id": "arms",
+          "name": "Arms",
+          "exercises": [
+            {
+              "catalogId": "10083",
+              "sets": 3,
+              "reps": 8,
+              "restSeconds": 120
+            },
+            {
+              "catalogId": "10028",
+              "sets": 3,
+              "reps": 10,
+              "restSeconds": 60,
+              "supersetWithNext": true
+            },
+            {
+              "catalogId": "10335",
+              "sets": 3,
+              "reps": 10,
+              "restSeconds": 60
+            },
+            {
+              "catalogId": "10196",
+              "sets": 3,
+              "reps": 12,
+              "restSeconds": 60,
+              "supersetWithNext": true
+            },
+            {
+              "catalogId": "10461",
+              "sets": 3,
+              "reps": 12,
+              "restSeconds": 60
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "legs-and-glutes",
+      "name": "Legs & Glutes",
+      "summary": "One lower-body day: squats and hip thrusts for thighs and glutes, then hamstrings and calves.",
+      "level": "intermediate",
+      "focus": [
+        "legs",
+        "glutes"
+      ],
+      "equipment": "gym",
+      "minutes": 50,
+      "days": [
+        {
+          "id": "legs-glutes",
+          "name": "Legs & Glutes",
+          "exercises": [
+            {
+              "catalogId": "10436",
+              "sets": 4,
+              "reps": 8,
+              "restSeconds": 120
+            },
+            {
+              "catalogId": "10155",
+              "sets": 3,
+              "reps": 10,
+              "restSeconds": 120
+            },
+            {
+              "catalogId": "10242",
+              "sets": 3,
+              "reps": 12,
+              "restSeconds": 90
+            },
+            {
+              "catalogId": "10218",
+              "sets": 3,
+              "reps": 10,
+              "restSeconds": 90
+            },
+            {
+              "catalogId": "10199",
+              "sets": 3,
+              "reps": 12,
+              "restSeconds": 60
+            },
+            {
+              "catalogId": "10050",
+              "sets": 3,
+              "reps": 15,
+              "restSeconds": 60
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "abs",
+      "name": "Abs",
+      "summary": "One short abs day: leg raises, crunches and twists. Add it after another workout or on its own.",
+      "level": "beginner",
+      "focus": [
+        "core"
+      ],
+      "equipment": "gym",
+      "minutes": 30,
+      "days": [
+        {
+          "id": "abs",
+          "name": "Abs",
+          "exercises": [
+            {
+              "catalogId": "10126",
+              "sets": 3,
+              "reps": 10,
+              "restSeconds": 60
+            },
+            {
+              "catalogId": "10122",
+              "sets": 3,
+              "reps": 12,
+              "restSeconds": 60
+            },
+            {
+              "catalogId": "10131",
+              "sets": 3,
+              "reps": 15,
+              "restSeconds": 45
+            },
+            {
+              "catalogId": "10467",
+              "sets": 3,
+              "reps": 20,
+              "restSeconds": 45,
+              "note": "20 per side"
+            },
+            {
+              "catalogId": "10290",
+              "sets": 3,
+              "reps": 20,
+              "restSeconds": 45,
+              "note": "20 per side"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v-taper",
+      "name": "V-Taper",
+      "summary": "One day for a wider back and shoulders: pull-ups, pulldowns and raises build the V shape.",
+      "level": "intermediate",
+      "focus": [
+        "back",
+        "shoulders"
+      ],
+      "equipment": "gym",
+      "minutes": 55,
+      "days": [
+        {
+          "id": "v-taper",
+          "name": "V-Taper",
+          "exercises": [
+            {
+              "catalogId": "10329",
+              "sets": 4,
+              "reps": 8,
+              "restSeconds": 120
+            },
+            {
+              "catalogId": "10313",
+              "sets": 4,
+              "reps": 10,
+              "restSeconds": 90
+            },
+            {
+              "catalogId": "10389",
+              "sets": 3,
+              "reps": 10,
+              "restSeconds": 90
+            },
+            {
+              "catalogId": "10412",
+              "sets": 3,
+              "reps": 10,
+              "restSeconds": 90
+            },
+            {
+              "catalogId": "10312",
+              "sets": 3,
+              "reps": 12,
+              "restSeconds": 60
+            },
+            {
+              "catalogId": "10233",
+              "sets": 4,
+              "reps": 15,
+              "restSeconds": 60
+            },
+            {
+              "catalogId": "10184",
+              "sets": 3,
+              "reps": 15,
+              "restSeconds": 60
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
