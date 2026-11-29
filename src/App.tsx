@@ -269,6 +269,14 @@ function Shell({
                 element={<Progress uid={user.uid} tab="frequency" />}
               />
               <Route
+                path="/report/nutrition"
+                element={<Progress uid={user.uid} tab="nutrition" />}
+              />
+              <Route
+                path="/report/body"
+                element={<Progress uid={user.uid} tab="body" />}
+              />
+              <Route
                 path="/me"
                 element={
                   <Me

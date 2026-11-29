@@ -170,6 +170,15 @@ describe("validateRecipe", () => {
       validateRecipe({ ...recipe, cookedWeightG: 400 }),
     ).not.toThrow();
   });
+  it("keeps a scanned ingredient's own nutrients and validates them", () => {
+    const scanned = (per100: Recipe["ingredients"][number]["per100"]) => ({
+      ...recipe,
+      ingredients: [{ fdcId: "5000159484695", name: "Bar", grams: 40, per100 }],
+    });
+    expect(() => validateRecipe(scanned({ kcal: 400 }))).not.toThrow();
+    expect(() => validateRecipe(scanned({ kcal: -1 }))).toThrow();
+    expect(() => validateRecipe(scanned({ protein_g: 5 }))).toThrow();
+  });
   it("allows 40 ingredients and rejects 41 or none", () => {
     const many = (count: number) =>
       Array.from({ length: count }, (_, id) => ({

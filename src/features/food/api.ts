@@ -123,6 +123,7 @@ function normalizeRecipe(input: NewRecipe): Recipe {
       fdcId: item.fdcId,
       grams: item.grams,
       name: item.name.trim(),
+      ...(item.per100 && { per100: cleanNutrients(item.per100) }),
     })),
     per100g: cleanNutrients(input.per100g),
     updatedAt: Date.now(),

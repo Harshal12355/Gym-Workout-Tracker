@@ -1,0 +1,121 @@
+/* Report > Nutrition and Report > Body. Charts reuse the .progressChart styles. */
+.segmented.period {
+  margin: 0 0 16px;
+}
+.trendBar {
+  fill: var(--accent-text);
+}
+.trendTarget {
+  stroke: var(--warning-text);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+.trendTargetLabel {
+  fill: var(--warning-text);
+}
+.trendRaw {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.trendDot {
+  fill: var(--muted);
+}
+.trendLegend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 0;
+  font-size: 12px;
+}
+.legendDots,
+.legendLine {
+  display: inline-block;
+  inline-size: 14px;
+  block-size: 0;
+  margin-inline-start: 8px;
+}
+.legendDots {
+  border-top: 2px dotted var(--muted);
+  margin-inline-start: 0;
+}
+.legendLine {
+  border-top: 3px solid var(--accent-text);
+}
+.trendStats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 16px 12px;
+  margin: 0;
+}
+.trendStats div {
+  min-width: 0;
+}
+.trendStats dt {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.trendStats dd {
+  display: grid;
+  margin: 4px 0 0;
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.trendStats small {
+  font-size: 12px;
+  font-weight: 450;
+}
+.splitBar {
+  display: flex;
+  block-size: 14px;
+  gap: 2px;
+  border-radius: 7px;
+  overflow: hidden;
+}
+.splitBar span {
+  flex-basis: 0;
+  min-inline-size: 2px;
+}
+.splitProtein {
+  background: var(--accent-text);
+}
+.splitCarbs {
+  background: var(--success);
+}
+.splitFat {
+  background: var(--warning-text);
+}
+.splitLegend {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+.splitLegend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.swatch {
+  flex: none;
+  inline-size: 12px;
+  block-size: 12px;
+  border-radius: 3px;
+}
+.segmented.reportTabs {
+  gap: 2px;
+}
+.segmented.reportTabs a {
+  padding: 8px 2px;
+  font-size: 13px;
+  min-width: 0;
+}
+.segmented.period [aria-pressed="true"]:hover:not(:disabled) {
+  background: var(--accent);
+}

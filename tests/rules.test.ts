@@ -761,6 +761,30 @@ describe("food entries", () => {
     );
     expect(day.docs.map((row) => row.id)).toEqual(["a"]);
   });
+  it("queries a date range on the single date field, for the owner only", async () => {
+    const db = owner();
+    for (const [id, date] of [
+      ["a", "2026-03-04"],
+      ["b", "2026-03-05"],
+      ["c", "2026-03-06"],
+      ["d", "2026-03-07"],
+    ])
+      await assertSucceeds(setDoc(ref(db, id), { ...entry, id, date }));
+    const range = (client: ReturnType<typeof owner>) =>
+      getDocs(
+        query(
+          collection(client, "users/alice/foodEntries"),
+          where("date", ">=", "2026-03-05"),
+          where("date", "<=", "2026-03-06"),
+        ),
+      );
+    const rows = await assertSucceeds(range(db));
+    expect(rows.docs.map((row) => row.id).sort()).toEqual(["b", "c"]);
+    await assertFails(
+      range(environment.authenticatedContext("bob").firestore()),
+    );
+    await assertFails(range(environment.unauthenticatedContext().firestore()));
+  });
   it.each([
     ["an unknown nutrient key", { nutrients: { kcal: 1, bogus: 1 } }],
     ["a missing kcal", { nutrients: { protein_g: 1 } }],
@@ -898,6 +922,99 @@ describe("recipes", () => {
       await assertFails(getDoc(ref(db)));
       await assertFails(deleteDoc(ref(db)));
       await assertFails(getDocs(collection(db, "users/alice/recipes")));
+    }
+  });
+});
+
+describe("body weights", () => {
+  const weight = {
+    date: "2026-03-05",
+    kg: 70.5,
+    createdAt: 1000,
+    updatedAt: 1000,
+  };
+  const ref = (db: ReturnType<typeof owner>, id = "2026-03-05") =>
+    doc(db, "users/alice/weights", id);
+  it("lets the owner create, read, overwrite and delete a day", async () => {
+    const db = owner();
+    await assertSucceeds(setDoc(ref(db), weight));
+    await assertSucceeds(getDoc(ref(db)));
+    await assertSucceeds(
+      setDoc(ref(db), { ...weight, kg: 69.5, updatedAt: 2000 }),
+    );
+    await assertSucceeds(deleteDoc(ref(db)));
+  });
+  it("accepts the bounds 20 and 400 kg", async () => {
+    await assertSucceeds(setDoc(ref(owner()), { ...weight, kg: 20 }));
+    await assertSucceeds(setDoc(ref(owner()), { ...weight, kg: 400 }));
+  });
+  it("lists the owner's weights and a date range", async () => {
+    const db = owner();
+    await assertSucceeds(setDoc(ref(db), weight));
+    await assertSucceeds(
+      setDoc(ref(db, "2026-03-06"), { ...weight, date: "2026-03-06" }),
+    );
+    const all = await assertSucceeds(
+      getDocs(collection(db, "users/alice/weights")),
+    );
+    expect(all.docs).toHaveLength(2);
+  });
+  it.each([
+    ["19.9 kg", { kg: 19.9 }],
+    ["400.1 kg", { kg: 400.1 }],
+    ["a negative weight", { kg: -70 }],
+    ["a string weight", { kg: "70" }],
+    ["a null weight", { kg: null }],
+    ["a malformed date", { date: "5/3/2026" }],
+    ["a month of 13", { date: "2026-13-01" }],
+    ["a date with a time", { date: "2026-03-05T10:00" }],
+    ["a different date than the id", { date: "2026-03-06" }],
+    ["an extra key", { note: "x" }],
+    ["a fractional createdAt", { createdAt: 1.5 }],
+    ["an update time before creation", { updatedAt: 999 }],
+  ])("rejects %s", async (_name, change) => {
+    await assertFails(setDoc(ref(owner()), { ...weight, ...change }));
+  });
+  it("rejects a document id that is not the date", async () => {
+    await assertFails(setDoc(ref(owner(), "other"), weight));
+    await assertFails(
+      setDoc(ref(owner(), "other"), { ...weight, date: "other" }),
+    );
+  });
+  it("rejects a missing required key", async () => {
+    await assertFails(setDoc(ref(owner()), omit(weight, "updatedAt")));
+    await assertFails(setDoc(ref(owner()), omit(weight, "kg")));
+  });
+  it("lets a device that never saw the day replace it with a new createdAt", async () => {
+    const db = owner();
+    await assertSucceeds(setDoc(ref(db), weight));
+    await assertSucceeds(
+      setDoc(ref(db), { ...weight, kg: 71, createdAt: 2000, updatedAt: 2000 }),
+    );
+    await assertFails(
+      setDoc(ref(db), { ...weight, createdAt: 3000, updatedAt: 2000 }),
+    );
+  });
+  it("rejects an update that breaks the schema", async () => {
+    const db = owner();
+    await assertSucceeds(setDoc(ref(db), weight));
+    await assertFails(setDoc(ref(db), { ...weight, kg: 500 }));
+    await assertFails(updateDoc(ref(db), { kg: 1 }));
+    await assertFails(updateDoc(ref(db), { extra: 1 }));
+  });
+  it("rejects other users and signed-out clients", async () => {
+    const other = environment.authenticatedContext("bob").firestore();
+    const anon = environment.unauthenticatedContext().firestore();
+    await assertSucceeds(setDoc(ref(owner()), weight));
+    for (const db of [other, anon]) {
+      await assertFails(setDoc(ref(db), weight));
+      await assertFails(
+        setDoc(ref(db, "2026-03-06"), { ...weight, date: "2026-03-06" }),
+      );
+      await assertFails(getDoc(ref(db)));
+      await assertFails(updateDoc(ref(db), { kg: 71 }));
+      await assertFails(deleteDoc(ref(db)));
+      await assertFails(getDocs(collection(db, "users/alice/weights")));
     }
   });
 });

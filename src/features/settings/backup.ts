@@ -8,6 +8,7 @@ import {
 import { getDatabase } from "../../lib/firebase";
 import type { FoodEntry, Recipe } from "../../domain/nutrition";
 import type { NutritionSettings } from "../../domain/nutritionTargets";
+import type { WeightEntry } from "../../domain/weight";
 import type {
   LoggedSet,
   Routine,
@@ -35,14 +36,17 @@ export interface Backup {
     sets: LoggedSet[];
   }[];
   nutrition?: NutritionBackup;
+  /** Absent in backups made before weight logging. */
+  weights?: WeightEntry[];
 }
 
 export async function buildBackup(uid: string): Promise<Backup> {
   const db = getDatabase();
-  const [routines, sessions, nutrition] = await Promise.all([
+  const [routines, sessions, nutrition, weights] = await Promise.all([
     readRows<Routine>(collection(db, "users", uid, "routines")),
     readRows<Session>(collection(db, "users", uid, "sessions")),
     buildNutritionBackup(uid),
+    readRows<WeightEntry>(collection(db, "users", uid, "weights")),
   ]);
   // A restore that stopped midway leaves a hidden "restoring" session; it is not a workout yet.
   const finished = sessions.filter((session) => session.status !== "restoring");
@@ -81,6 +85,7 @@ export async function buildBackup(uid: string): Promise<Backup> {
       (a, b) => a.session.startedAt - b.session.startedAt,
     ),
     nutrition,
+    weights: weights.sort((a, b) => a.date.localeCompare(b.date)),
   };
 }
 

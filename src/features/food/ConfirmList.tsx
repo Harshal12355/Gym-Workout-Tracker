@@ -182,9 +182,12 @@ function RecipeForm({
       const recipe: NewRecipe = {
         name,
         ingredients: ready.map((item) => ({
-          fdcId: String(item.food?.id),
+          fdcId: item.barcode ?? String(item.food?.id),
           name: item.food?.name ?? item.label,
           grams: itemGrams(item),
+          ...(item.barcode && {
+            per100: nutrientsFor(item.food as Food, 100),
+          }),
         })),
         cookedWeightG,
         servings: servingCount,
@@ -274,8 +277,8 @@ export function ConfirmList({
       date,
       meal,
       name: (item.food?.name ?? item.label).slice(0, 160),
-      source: "usda",
-      ref: String(item.food?.id),
+      source: item.barcode ? "barcode" : "usda",
+      ref: item.barcode ?? String(item.food?.id),
       grams: itemGrams(item),
       nutrients: itemNutrients(item),
     }));

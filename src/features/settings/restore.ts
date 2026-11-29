@@ -22,6 +22,7 @@ import {
   type Recipe,
 } from "../../domain/nutrition";
 import { validateNutritionSettings } from "../../domain/nutritionTargets";
+import { validateWeightEntry, type WeightEntry } from "../../domain/weight";
 import { backupVersion, type Backup, type NutritionBackup } from "./backup";
 
 const maxTime = Number.MAX_SAFE_INTEGER;
@@ -294,6 +295,7 @@ export function parseBackup(raw: string): Backup {
     "routines",
     "sessions",
     "nutrition",
+    "weights",
   ]);
   if (f.app !== "gym-workout-tracker")
     fail("backup.app", 'must be "gym-workout-tracker"');
@@ -336,7 +338,20 @@ export function parseBackup(raw: string): Backup {
     ...(f.nutrition === undefined
       ? {}
       : { nutrition: parseNutrition(f.nutrition) }),
+    ...(f.weights === undefined ? {} : { weights: parseWeights(f.weights) }),
   };
+}
+
+function parseWeights(raw: unknown): WeightEntry[] {
+  const dates = new Set<string>();
+  return list(raw, "weights", maxNutritionRows).map((item, position) => {
+    const path = `weights[${position}]`;
+    const fields = object(item, path, ["date", "kg", "createdAt", "updatedAt"]);
+    const entry = checked<WeightEntry>(fields, path, validateWeightEntry);
+    if (dates.has(entry.date)) fail(`${path}.date`, "is used twice");
+    dates.add(entry.date);
+    return entry;
+  });
 }
 
 const maxNutritionRows = 100_000;
@@ -440,6 +455,8 @@ export interface RestoreResult {
   entriesExisting: number;
   recipesRestored: number;
   recipesExisting: number;
+  weightsRestored: number;
+  weightsExisting: number;
 }
 
 export function restorableSessions(backup: Backup): Backup["sessions"] {
@@ -474,6 +491,8 @@ export async function restoreBackup(
     entriesExisting: 0,
     recipesRestored: 0,
     recipesExisting: 0,
+    weightsRestored: 0,
+    weightsExisting: 0,
   };
   const sessions = restorableSessions(backup);
   result.sessionsActive = backup.sessions.length - sessions.length;
@@ -481,7 +500,8 @@ export async function restoreBackup(
   const total =
     backup.routines.length +
     sessions.length +
-    (nutrition ? nutrition.entries.length + nutrition.recipes.length + 1 : 0);
+    (nutrition ? nutrition.entries.length + nutrition.recipes.length + 1 : 0) +
+    (backup.weights?.length ?? 0);
   let done = 0;
   onProgress?.(done, total);
 
@@ -528,7 +548,13 @@ export async function restoreBackup(
       ["foodEntries", nutrition.entries],
       ["recipes", nutrition.recipes],
     ] as const) {
-      const stats = await restoreMissing(db, uid, name, rows);
+      const stats = await restoreMissing<{ id: string }>(
+        db,
+        uid,
+        name,
+        rows,
+        (row) => row.id,
+      );
       if (name === "foodEntries") {
         result.entriesRestored = stats.restored;
         result.entriesExisting = stats.existing;
@@ -539,21 +565,35 @@ export async function restoreBackup(
       onProgress?.((done += rows.length), total);
     }
   }
+
+  if (backup.weights) {
+    const stats = await restoreMissing(
+      db,
+      uid,
+      "weights",
+      backup.weights,
+      (row) => row.date,
+    );
+    result.weightsRestored = stats.restored;
+    result.weightsExisting = stats.existing;
+    onProgress?.(done + backup.weights.length, total);
+  }
   return result;
 }
 
-/** Writes rows whose ids are missing from the server, 100 reads and one batch at a time. */
-async function restoreMissing(
+/** Writes rows whose ids (a weight's id is its date) are missing from the server, 100 reads and one batch at a time. */
+async function restoreMissing<T extends object>(
   db: ReturnType<typeof getDatabase>,
   uid: string,
   collectionName: string,
-  rows: { id: string }[],
+  rows: T[],
+  idOf: (row: T) => string,
 ): Promise<{ restored: number; existing: number }> {
   let restored = 0;
   for (let start = 0; start < rows.length; start += 100) {
     const group = rows.slice(start, start + 100);
     const refs = group.map((row) =>
-      doc(db, "users", uid, collectionName, row.id),
+      doc(db, "users", uid, collectionName, idOf(row)),
     );
     const found = await Promise.all(refs.map((ref) => getDocFromServer(ref)));
     const batch = writeBatch(db);

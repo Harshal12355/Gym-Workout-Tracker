@@ -1,0 +1,40 @@
+/* The weight card on Food and the weight list on Report > Body. */
+.weightRow {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+}
+.weightRow label {
+  flex: 1;
+  min-width: 0;
+}
+.weightList {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.weightItem {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 14px;
+}
+.weightItem strong {
+  font-variant-numeric: tabular-nums;
+}
+.weightEdit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px;
+}
+.weightEdit label {
+  flex: 1 1 120px;
+}
+.weightEdit .error {
+  flex-basis: 100%;
+}

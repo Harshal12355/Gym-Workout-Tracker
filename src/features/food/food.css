@@ -359,3 +359,21 @@ dialog.foodDialog {
     inline-size: 100%;
   }
 }
+.foodScan,
+.foodScan form,
+.foodScanResult {
+  display: grid;
+  gap: 12px;
+}
+.foodScanVideo {
+  inline-size: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+  background: #000;
+}
+.foodScanResult {
+  padding: 14px;
+  border: 1px solid var(--field-line);
+  border-radius: 12px;
+}

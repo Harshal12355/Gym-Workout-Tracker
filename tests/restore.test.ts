@@ -319,3 +319,25 @@ describe("parseBackup nutrition", () => {
     expect(() => withNutrition(nutrition)).toThrow();
   });
 });
+
+describe("parseBackup weights", () => {
+  const weight = { date: "2026-03-05", kg: 70.5, createdAt: 1, updatedAt: 2 };
+  const withWeights = (weights: unknown) =>
+    parseBackup(JSON.stringify({ ...backup(), weights }));
+  it("keeps valid weights and accepts old backups without any", () => {
+    expect(withWeights([weight]).weights).toEqual([weight]);
+    expect(withWeights([]).weights).toEqual([]);
+    expect(parseBackup(JSON.stringify(backup())).weights).toBeUndefined();
+  });
+  it.each([
+    ["a weight under 20 kg", [{ ...weight, kg: 19 }]],
+    ["a weight over 400 kg", [{ ...weight, kg: 401 }]],
+    ["an impossible date", [{ ...weight, date: "2026-02-30" }]],
+    ["a date that is a path", [{ ...weight, date: "a/b" }]],
+    ["an unknown key", [{ ...weight, note: "x" }]],
+    ["a repeated date", [weight, weight]],
+    ["weights that are not a list", { "2026-03-05": 70 }],
+  ])("rejects %s", (_name, weights) => {
+    expect(() => withWeights(weights)).toThrow();
+  });
+});

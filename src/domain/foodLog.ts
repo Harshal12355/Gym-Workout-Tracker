@@ -23,6 +23,8 @@ export interface DraftItem {
   countText: string;
   /** Set when the starting amount is an estimate the person should check. */
   hint?: string;
+  /** Barcode of a scanned product; logged as the entry's ref with source "barcode". */
+  barcode?: string;
 }
 
 /** What either reader (AI or local) found in one part of the meal text. */

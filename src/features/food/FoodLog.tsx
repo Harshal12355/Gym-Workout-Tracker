@@ -14,6 +14,7 @@ import {
   type Nutrients,
 } from "../../domain/nutrition";
 import { addFoodEntry, reportFailure, useRecentEntries } from "./api";
+import { BarcodePanel } from "./BarcodeScanner";
 import { ConfirmList } from "./ConfirmList";
 import { FoodSearch } from "./FoodSearch";
 import { mealNames } from "./mealNames";
@@ -22,10 +23,11 @@ import { RecipesPanel } from "./RecipesPanel";
 import { useFoodDb } from "./useFoodDb";
 import "./food.css";
 
-type Mode = "type" | "search" | "recipes";
+type Mode = "type" | "search" | "scan" | "recipes";
 const modeNames: Record<Mode, string> = {
   type: "Type a meal",
   search: "Search",
+  scan: "Scan",
   recipes: "Recipes",
 };
 
@@ -353,6 +355,11 @@ export function FoodLog({ uid }: { uid: string }) {
               { ...newDraftItem(food, food.name), gramsText: "100" },
             ])
           }
+        />
+      )}
+      {mode === "scan" && (
+        <BarcodePanel
+          onAdd={(item) => setItems((previous) => [...previous, item])}
         />
       )}
       {mode === "recipes" && (

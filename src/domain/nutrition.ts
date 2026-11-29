@@ -58,9 +58,12 @@ export interface FoodEntry {
 }
 
 export interface RecipeIngredient {
+  /** FDC id, or the barcode for a scanned product. */
   fdcId: string;
   name: string;
   grams: number;
+  /** Per 100 g, kept for scanned products because the bundled food list cannot look them up when the recipe is edited. */
+  per100?: Nutrients;
 }
 
 /**
@@ -270,6 +273,7 @@ export function validateRecipe(recipe: Recipe): void {
       !(item.grams > 0 && item.grams <= maxEntryGrams)
     )
       fail(`Ingredient amounts are above 0 and at most ${maxEntryGrams} g.`);
+    if (item.per100 !== undefined) validateNutrients(item.per100);
   }
   if (
     recipe.cookedWeightG !== undefined &&

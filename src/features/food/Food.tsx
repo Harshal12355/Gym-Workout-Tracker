@@ -14,6 +14,7 @@ import {
 } from "../../domain/nutrition";
 import type { NutrientTarget } from "../../domain/nutritionTargets";
 import { SyncStatus } from "../../components/SyncStatus";
+import { LogWeight } from "../weight/LogWeight";
 import { useFoodEntries } from "./api";
 import { EntryDialog } from "./EntryDialog";
 import { mealNames } from "./mealNames";
@@ -300,6 +301,12 @@ export function Food({ uid }: { uid: string }) {
           </section>
         );
       })}
+      <LogWeight
+        key={date}
+        uid={uid}
+        date={date}
+        nutrition={nutrition.settings}
+      />
       <Micronutrients
         entries={day.rows}
         totals={totals}

@@ -906,6 +906,12 @@ test("deleting the account erases routines and history", async ({ page }) => {
   await expect(
     page.getByRole("heading", { name: "Workout complete" }),
   ).toBeVisible();
+  await openTab(page, "Food");
+  await page.getByLabel("Weight (kg)").fill("80");
+  await page.getByRole("button", { name: "Save weight" }).click();
+  await expect(
+    page.getByRole("status").filter({ hasText: "Saved 80 kg" }),
+  ).toBeVisible();
 
   await openMe(page, "Settings");
   const remove = page.getByRole("button", {
@@ -925,6 +931,8 @@ test("deleting the account erases routines and history", async ({ page }) => {
   await expect(page.getByText("Doomed day")).toHaveCount(0);
   await openProgress(page, "History");
   await expect(page.getByText("Doomed day")).toHaveCount(0);
+  await page.getByRole("link", { name: "Body", exact: true }).click();
+  await expect(page.getByText("80 kg")).toHaveCount(0);
 });
 
 test("exercise dialog opens from the routine editor and keeps the draft", async ({
@@ -1411,4 +1419,114 @@ test("food: six-item bottom bar and food screens fit 360px", async ({
     })),
   );
   expect(widths.every((link) => !link.clipped && link.right <= 360)).toBe(true);
+});
+
+test("food: scan a barcode by typing it and log 30 g", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await login(page, `food-scan-${Date.now()}`);
+  const requested: string[] = [];
+  await page.route("https://world.openfoodfacts.org/**", async (route) => {
+    requested.push(route.request().url());
+    await route.fulfill({
+      json: {
+        status: 1,
+        product: {
+          product_name: "Test Oat Bar",
+          brands: "Acme",
+          nutriments: { "energy-kcal_100g": 400, proteins_100g: 10 },
+        },
+      },
+    });
+  });
+  await page.goto("/food/log?meal=snack");
+  await page.getByRole("button", { name: "Scan", exact: true }).click();
+  await page.getByRole("button", { name: "Scan barcode" }).click();
+  // Headless Chromium has no camera, so the typed field is the way in.
+  await page.getByLabel("Barcode number").fill("12345");
+  await page.getByRole("button", { name: "Look up" }).click();
+  await expect(page.getByRole("alert")).toContainText("8 to 14 digits");
+  await page.getByLabel("Barcode number").fill("5000112637922");
+  await page.getByRole("button", { name: "Look up" }).click();
+  await expect(page.getByText("Test Oat Bar")).toBeVisible();
+  await expect(page.getByText("Data:")).toBeVisible();
+  await page.getByRole("button", { name: "Add", exact: true }).click();
+  await page.getByLabel("Grams for Test Oat Bar").fill("30");
+  await page.getByRole("button", { name: "Log meal" }).click();
+  await expect(page.getByRole("region", { name: "Snacks" })).toContainText(
+    "120 kcal",
+  );
+  expect(requested).toHaveLength(1);
+  expect(requested[0]).toContain("/5000112637922.json");
+});
+
+test("weight: one entry per day shows on Body, and Nutrition counts two logged days", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await login(page, `trends-${Date.now()}`);
+  const bar = page.getByRole("navigation", { name: "Main navigation" });
+  await bar.getByRole("link", { name: "Food", exact: true }).click();
+
+  // Logging again on the same day replaces the first weight.
+  await page.getByLabel("Weight (kg)").fill("70");
+  await page.getByRole("button", { name: "Save weight" }).click();
+  await expect(
+    page.getByRole("status").filter({ hasText: "Saved 70 kg" }),
+  ).toBeVisible();
+  await page.getByLabel("Weight (kg)").fill("69.5");
+  await page.getByRole("button", { name: "Save weight" }).click();
+  await expect(
+    page.getByRole("status").filter({ hasText: "Saved 69.5 kg" }),
+  ).toBeVisible();
+
+  // 300 kcal today and 500 kcal yesterday.
+  async function quickAdd(kcal: string) {
+    await page.getByRole("link", { name: "Add food to Snacks" }).click();
+    // The Recent list also shows "Quick add" as an entry name once one exists.
+    await page.locator("summary", { hasText: "Quick add" }).click();
+    await page.getByLabel("Calories (kcal)").fill(kcal);
+    await page.getByRole("button", { name: "Add", exact: true }).click();
+    await expect(page.getByRole("region", { name: "Snacks" })).toContainText(
+      `${kcal} kcal`,
+    );
+  }
+  await quickAdd("300");
+  await page.getByRole("button", { name: "Previous day" }).click();
+  await quickAdd("500");
+
+  await openTab(page, "Report");
+  await page.getByRole("link", { name: "Body", exact: true }).click();
+  await expect(page).toHaveURL(/\/report\/body$/);
+  const weights = page.getByRole("region", { name: "Logged weights" });
+  await expect(weights.getByRole("listitem")).toHaveCount(1);
+  await expect(weights).toContainText("69.5 kg");
+  await expect(page.getByRole("region", { name: "Summary" })).toContainText(
+    "69.5 kg",
+  );
+  await page.screenshot({ path: `${shots}/report-body.png`, fullPage: true });
+  const clipped = await page
+    .getByRole("navigation", { name: "Progress" })
+    .evaluate(
+      (nav) =>
+        [...nav.children].some((tab) => tab.scrollWidth > tab.clientWidth) ||
+        nav.scrollWidth > nav.clientWidth,
+    );
+  expect(clipped).toBe(false);
+
+  await page.getByRole("link", { name: "Nutrition", exact: true }).click();
+  await expect(page).toHaveURL(/\/report\/nutrition$/);
+  const averages = page.getByRole("region", { name: "Averages" });
+  await expect(averages).toContainText("2 of 7");
+  await expect(averages).toContainText("400 kcal");
+  await page.getByRole("button", { name: "28 days" }).click();
+  await expect(averages).toContainText("2 of 28");
+  await page.getByRole("button", { name: "7 days" }).click();
+  await page.screenshot({
+    path: `${shots}/report-nutrition.png`,
+    fullPage: true,
+  });
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(0);
 });

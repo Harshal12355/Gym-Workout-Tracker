@@ -90,12 +90,16 @@ service cloud.firestore {
       allow read, delete: if owner(uid);
       allow create, update: if owner(uid) && nutritionSettings(request.resource.data);
     }
+    // A local calendar day as YYYY-MM-DD. The pattern checks the format, not that the day exists; the client validates that.
+    function dateKey(value) {
+      return value is string && value.matches('^[12][0-9]{3}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$');
+    }
     // Food log: one flat collection, queried by equality on date (no composite index). The nutrients map is a snapshot taken when the food was logged.
     function foodEntry(data, id) {
       return data.keys().hasOnly(['id','date','meal','name','source','ref','grams','servings','nutrients','createdAt'])
         && data.keys().hasAll(['id','date','meal','name','source','ref','grams','nutrients','createdAt'])
         && data.id == id && text(data.id, 128)
-        && data.date is string && data.date.matches('^[12][0-9]{3}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$')
+        && dateKey(data.date)
         && data.meal in ['breakfast','lunch','dinner','snack'] && text(data.name, 160) && data.source in ['usda','recipe','quick','barcode']
         && data.ref is string && data.ref.size() <= 64 && num(data.grams, 0, 5000)
         && (!('servings' in data) || (data.servings is number && data.servings > 0 && data.servings <= 1000))
@@ -105,6 +109,17 @@ service cloud.firestore {
       allow read, delete: if owner(uid);
       allow create: if owner(uid) && foodEntry(request.resource.data, eid);
       allow update: if owner(uid) && foodEntry(request.resource.data, eid) && request.resource.data.createdAt == resource.data.createdAt;
+    }
+    // Body weight: one document per local day, so the id is the date and logging again that day overwrites it. kg is stored whatever unit the person types. createdAt may change on overwrite: a device that has not synced yet cannot know the original, and the value carries no meaning for the owner's own day.
+    function weightEntry(data, id) {
+      return data.keys().hasOnly(['date','kg','createdAt','updatedAt']) && data.keys().hasAll(['date','kg','createdAt','updatedAt'])
+        && data.date == id && dateKey(data.date) && num(data.kg, 20, 400)
+        && time(data.createdAt) && time(data.updatedAt) && data.updatedAt >= data.createdAt;
+    }
+    match /users/{uid}/weights/{day} {
+      allow read, delete: if owner(uid);
+      allow create: if owner(uid) && weightEntry(request.resource.data, day);
+      allow update: if owner(uid) && weightEntry(request.resource.data, day);
     }
     // Recipes: per100g is per 100 g of the finished dish. Rules cannot loop over a list, so they check only the ingredient count; the client validates each ingredient (fdcId, name, grams).
     function recipe(data, id) {

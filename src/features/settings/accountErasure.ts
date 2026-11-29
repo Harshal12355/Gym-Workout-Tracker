@@ -58,19 +58,22 @@ async function listUserDocuments(uid: string): Promise<DocumentReference[]> {
         ]),
       )
     ).flat();
-  const [sessions, routines, foodEntries, recipes] = await Promise.all([
-    refsOf(collection(db, "users", uid, "sessions")),
-    refsOf(collection(db, "users", uid, "routines")),
-    refsOf(collection(db, "users", uid, "foodEntries")),
-    refsOf(collection(db, "users", uid, "recipes")),
-  ]);
+  const [sessions, routines, foodEntries, recipes, weights] = await Promise.all(
+    [
+      refsOf(collection(db, "users", uid, "sessions")),
+      refsOf(collection(db, "users", uid, "routines")),
+      refsOf(collection(db, "users", uid, "foodEntries")),
+      refsOf(collection(db, "users", uid, "recipes")),
+      refsOf(collection(db, "users", uid, "weights")),
+    ],
+  );
   const refs = (
     await Promise.all([
       withChildren(sessions, ["sets", "exercises"]),
       withChildren(routines, ["exercises"]),
     ])
   ).flat();
-  refs.push(...foodEntries, ...recipes);
+  refs.push(...foodEntries, ...recipes, ...weights);
   for (const name of ["profile", "nutrition"]) {
     const settings = doc(db, "users", uid, "settings", name);
     if ((await getDocFromServer(settings)).exists()) refs.push(settings);

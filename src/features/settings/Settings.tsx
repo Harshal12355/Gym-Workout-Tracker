@@ -27,7 +27,11 @@ function describeRestore(result: RestoreResult): string {
     result.recipesExisting
       ? ` Food: restored ${count(result.entriesRestored, "entry").replace("entrys", "entries")} and ${count(result.recipesRestored, "recipe")}; already there: ${count(result.entriesExisting, "entry").replace("entrys", "entries")}, ${count(result.recipesExisting, "recipe")}.`
       : "";
-  return `Restored ${count(result.routinesRestored, "routine")} and ${count(result.sessionsRestored, "workout")}. Already in your account: ${count(result.routinesExisting, "routine")}, ${count(result.sessionsExisting, "workout")}.${skippedActive}${food}`;
+  const weights =
+    result.weightsRestored || result.weightsExisting
+      ? ` Weights: restored ${count(result.weightsRestored, "day")}; already there: ${count(result.weightsExisting, "day")}.`
+      : "";
+  return `Restored ${count(result.routinesRestored, "routine")} and ${count(result.sessionsRestored, "workout")}. Already in your account: ${count(result.routinesExisting, "routine")}, ${count(result.sessionsExisting, "workout")}.${skippedActive}${food}${weights}`;
 }
 
 const maxBackupBytes = 20 * 1024 * 1024;
