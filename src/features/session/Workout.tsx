@@ -13,6 +13,8 @@ import {
   primeRestSound,
   readRestAlertSettings,
   saveRestAlertSettings,
+  speakRestCue,
+  supportsVoice,
   type RestAlertSettings,
 } from "./restAlert";
 import {
@@ -28,6 +30,12 @@ import {
   type LoggedSet,
   type Unit,
 } from "../../domain/workout";
+
+function howToUrl(exerciseName: string): string {
+  const query = encodeURIComponent(`${exerciseName} exercise form`);
+  return `https://www.youtube.com/results?search_query=${query}`;
+}
+
 export function Workout({ uid }: { uid: string }) {
   const { id = "" } = useParams();
   const sessions = useRows<Session>(`users/${uid}/sessions`),
@@ -65,10 +73,21 @@ export function Workout({ uid }: { uid: string }) {
   // Armed on the absolute deadline, so skipping, a new set, pausing or a takeover cancels it.
   useEffect(() => {
     if (!alertable || restEndsAt === null || restEndsAt <= Date.now()) return;
-    const timer = setTimeout(() => {
-      if (document.visibilityState === "visible") playRestAlert(restAlert);
-    }, restEndsAt - Date.now());
-    return () => clearTimeout(timer);
+    const remainingMs = restEndsAt - Date.now();
+    const timers = [
+      setTimeout(() => {
+        if (document.visibilityState === "visible") playRestAlert(restAlert);
+      }, remainingMs),
+    ];
+    // Rest length is not stored, so a warning is only armed when the rest starts with over 15 s left.
+    if (restAlert.voice && remainingMs > 15000)
+      timers.push(
+        setTimeout(() => {
+          if (document.visibilityState === "visible")
+            speakRestCue("Ten seconds");
+        }, remainingMs - 10000),
+      );
+    return () => timers.forEach((timer) => clearTimeout(timer));
   }, [alertable, restEndsAt, restAlert]);
   function changeRestAlert(next: RestAlertSettings) {
     setRestAlert(next);
@@ -106,6 +125,7 @@ export function Workout({ uid }: { uid: string }) {
       0,
     );
   const canVibrate = "vibrate" in navigator;
+  const canSpeak = supportsVoice();
   function finish(status: "completed" | "discarded") {
     if (!session || foreign) return;
     if (status === "completed" && !completed.length) {
@@ -255,6 +275,20 @@ export function Workout({ uid }: { uid: string }) {
               />
               Sound
             </label>
+            <label className="restAlertToggle">
+              <input
+                type="checkbox"
+                checked={canSpeak && restAlert.voice}
+                disabled={!canSpeak}
+                onChange={(event) =>
+                  changeRestAlert({
+                    ...restAlert,
+                    voice: event.target.checked,
+                  })
+                }
+              />
+              {canSpeak ? "Voice" : "Voice (not supported)"}
+            </label>
           </div>
         </div>
       )}
@@ -269,6 +303,16 @@ export function Workout({ uid }: { uid: string }) {
           return (
             <section className="sessionExercise" key={exercise.id}>
               <h2>{exercise.name}</h2>
+              {/* We have no rights to the reference app's instructions or videos, so this links to a public search. */}
+              <a
+                className="howToLink"
+                href={howToUrl(exercise.name)}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`How to do it: ${exercise.name} (opens YouTube search)`}
+              >
+                How to do it
+              </a>
               <p className="hint">
                 {exercise.targetSets} sets · {exercise.targetReps} reps ·{" "}
                 {next

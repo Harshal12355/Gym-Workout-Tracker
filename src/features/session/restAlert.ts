@@ -1,10 +1,15 @@
 export interface RestAlertSettings {
   vibrate: boolean;
   sound: boolean;
+  voice: boolean;
 }
 
 const storageKey = "gym.restAlert";
-const defaultSettings: RestAlertSettings = { vibrate: true, sound: false };
+const defaultSettings: RestAlertSettings = {
+  vibrate: true,
+  sound: false,
+  voice: false,
+};
 let sharedAudioContext: AudioContext | undefined;
 
 export function readRestAlertSettings(): RestAlertSettings {
@@ -13,7 +18,11 @@ export function readRestAlertSettings(): RestAlertSettings {
       localStorage.getItem(storageKey) ?? "null",
     );
     if (isRestAlertSettings(parsed))
-      return { vibrate: parsed.vibrate, sound: parsed.sound };
+      return {
+        vibrate: parsed.vibrate,
+        sound: parsed.sound,
+        voice: parsed.voice ?? false,
+      };
   } catch {
     // Blocked storage or invalid JSON falls back to the defaults.
   }
@@ -32,6 +41,19 @@ export function playRestAlert(settings: RestAlertSettings): void {
   if (settings.vibrate && "vibrate" in navigator)
     navigator.vibrate([200, 100, 200]);
   if (settings.sound) playBeep();
+  if (settings.voice) speakRestCue("Rest over. Next set.");
+}
+
+export function supportsVoice(): boolean {
+  return "speechSynthesis" in window;
+}
+
+// Cancels only when something is queued: cancel() then speak() back to back can drop the new phrase on Android Chrome.
+export function speakRestCue(text: string): void {
+  if (!supportsVoice()) return;
+  if (speechSynthesis.speaking || speechSynthesis.pending)
+    speechSynthesis.cancel();
+  speechSynthesis.speak(new SpeechSynthesisUtterance(text));
 }
 
 // Call from a user gesture (the Sound toggle or logging a set) so later beeps may play.
@@ -43,12 +65,15 @@ export function primeRestSound(): void {
   }
 }
 
-function isRestAlertSettings(value: unknown): value is RestAlertSettings {
+function isRestAlertSettings(
+  value: unknown,
+): value is Omit<RestAlertSettings, "voice"> & { voice?: boolean } {
+  if (typeof value !== "object" || value === null) return false;
+  const { vibrate, sound, voice } = value as Record<string, unknown>;
   return (
-    typeof value === "object" &&
-    value !== null &&
-    typeof (value as RestAlertSettings).vibrate === "boolean" &&
-    typeof (value as RestAlertSettings).sound === "boolean"
+    typeof vibrate === "boolean" &&
+    typeof sound === "boolean" &&
+    (voice === undefined || typeof voice === "boolean")
   );
 }
 
