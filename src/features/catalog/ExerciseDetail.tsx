@@ -12,7 +12,7 @@ export function ExerciseDetail({ uid }: { uid: string }) {
     return (
       <>
         <Link className="back" to="/">
-          ← Routines
+          ← Workouts
         </Link>
         <p role="status">Exercise not found in the library.</p>
       </>
@@ -20,7 +20,7 @@ export function ExerciseDetail({ uid }: { uid: string }) {
   return (
     <>
       <Link className="back" to="/">
-        ← Routines
+        ← Workouts
       </Link>
       <ExerciseInfo
         exercise={exercise}

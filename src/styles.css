@@ -1182,7 +1182,7 @@ body:has(dialog[open]) {
 .updatePrompt {
   position: fixed;
   inset: auto 16px calc(16px + env(safe-area-inset-bottom));
-  z-index: 10;
+  z-index: 30;
   margin: 0;
   max-width: 420px;
   box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
@@ -1261,4 +1261,165 @@ body:has(dialog[open]) {
 }
 .onlyMine {
   margin-top: 16px;
+}
+
+/* Workouts start screen, plans, and the Progress and Me destinations. */
+.segmented {
+  display: flex;
+  gap: 4px;
+  margin: 20px 0;
+  padding: 4px;
+  background: var(--accent-light);
+  border-radius: 10px;
+}
+.segmented button,
+.segmented a {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  background: none;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
+}
+.segmented button:hover:not(:disabled) {
+  background: none;
+}
+.segmented [aria-pressed="true"],
+.segmented [aria-current] {
+  background: var(--paper);
+  color: var(--accent);
+  box-shadow: 0 1px 3px rgb(32 43 49 / 0.15);
+}
+.filterChips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+.filterChips button {
+  flex: none;
+  min-height: 44px;
+  padding: 8px 16px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+.filterChips button:hover:not(:disabled) {
+  background: var(--accent-light);
+}
+.filterChips button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.planList,
+.planExercises {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.planList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 12px;
+}
+.planCard {
+  display: grid;
+  gap: 8px;
+  height: 100%;
+  padding: 16px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--ink);
+  text-decoration: none;
+}
+.planCard p {
+  margin: 0;
+  font-size: 14px;
+}
+.planCard .level {
+  text-transform: capitalize;
+}
+.planCard .chips {
+  gap: 6px;
+}
+.planCard .chips li {
+  font-size: 12px;
+}
+.howItWorks strong {
+  color: var(--ink);
+}
+.planActions {
+  margin-top: 20px;
+}
+.planActions button {
+  flex: 1;
+}
+.planExercises li {
+  display: grid;
+  gap: 4px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.planExercises .exerciseNameButton {
+  justify-self: start;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 650;
+}
+.swapHint {
+  color: var(--accent);
+}
+.swapHint .exerciseNameButton {
+  display: inline-flex;
+  min-height: 44px;
+  font-size: 12px;
+}
+.meList {
+  display: grid;
+  margin: 24px 0;
+  border-top: 1px solid var(--line);
+}
+.meList a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font-weight: 650;
+  text-decoration: none;
+}
+.meList a svg:last-child {
+  margin-left: auto;
+  color: var(--muted);
+}
+.signOut {
+  width: 100%;
+}
+.exercisesPage .catalog {
+  padding: 0;
+  border: 0;
+}
+.exercisesPage .catalogList {
+  max-height: none;
+  overflow: visible;
+}
+.exercisesPage .catalogList li {
+  min-height: 56px;
+}
+
+@media (max-width: 700px) {
+  /* Sits above the bottom navigation bar. */
+  .updatePrompt {
+    bottom: calc(72px + env(safe-area-inset-bottom));
+  }
 }

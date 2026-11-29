@@ -56,7 +56,7 @@ export function Routines({ uid }: { uid: string }) {
     <>
       <div className="pageHeading">
         <div>
-          <h1>Your routines</h1>
+          <h2>Your routines</h2>
           <p>A plan for your next good session.</p>
         </div>
         <Link className="button" to="/routines/new">
@@ -70,16 +70,6 @@ export function Routines({ uid }: { uid: string }) {
           {error}
         </p>
       )}
-      {active.map((session) => (
-        <Link className="resume" key={session.id} to={`/session/${session.id}`}>
-          <span>
-            <strong>Continue your workout</strong>
-            <br />
-            {session.name}
-          </span>
-          <ArrowRight />
-        </Link>
-      ))}
       <div className="routineList">
         {routines.rows.map((routine, index) => (
           <article className="routine" key={routine.id}>

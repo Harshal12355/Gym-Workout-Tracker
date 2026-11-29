@@ -1,24 +1,30 @@
 import { useEffect, useState } from "react";
 import { onAuthStateChanged, type User } from "firebase/auth";
-import { BrowserRouter, NavLink, Route, Routes } from "react-router-dom";
 import {
-  Activity,
-  Calculator,
+  BrowserRouter,
+  Link,
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+} from "react-router-dom";
+import {
+  BarChart3,
   Dumbbell,
-  History as HistoryIcon,
+  ListChecks,
   LogOut,
-  Settings as SettingsIcon,
-  Trophy,
+  User as UserIcon,
 } from "lucide-react";
 import { auth, emulatorMode, signOutAndClear } from "./lib/firebase";
 import { Login } from "./features/auth/Login";
-import { Routines } from "./features/routines/Routines";
+import { Workouts } from "./features/plans/Workouts";
+import { ProgramPage } from "./features/plans/ProgramPage";
+import { Exercises } from "./features/catalog/Exercises";
+import { Progress } from "./features/progress/Progress";
+import { Me } from "./features/me/Me";
 import { RoutineEditor } from "./features/routines/RoutineEditor";
 import { Workout } from "./features/session/Workout";
-import { History } from "./features/history/History";
-import { Records } from "./features/records/Records";
 import { ExerciseDetail } from "./features/catalog/ExerciseDetail";
-import { Frequency } from "./features/frequency/Frequency";
 import { Tools } from "./features/tools/Tools";
 import { Settings } from "./features/settings/Settings";
 import { RecoveryPanel } from "./components/RecoveryPanel";
@@ -57,122 +63,185 @@ export function App() {
       setSigningOut(false);
     }
   }
+  const name =
+    user.displayName ?? user.email ?? user.phoneNumber ?? "Your account";
   return (
     <BrowserRouter>
-      <div className={styles.shell}>
-        <aside className={styles.sidebar}>
-          <NavLink className={styles.brand} to="/">
-            <Dumbbell size={26} />
-            <span>
-              Workout
-              <br />
-              <strong>journal</strong>
-            </span>
-          </NavLink>
-          <nav aria-label="Main navigation">
-            <NavLink to="/" end>
-              <Dumbbell size={19} />
-              Routines
-            </NavLink>
-            <NavLink to="/history">
-              <HistoryIcon size={19} />
-              History
-            </NavLink>
-            <NavLink to="/records">
-              <Trophy size={19} />
-              Records
-            </NavLink>
-            <NavLink to="/frequency">
-              <Activity size={19} />
-              Muscles
-            </NavLink>
-            <NavLink to="/tools">
-              <Calculator size={19} />
-              Tools
-            </NavLink>
-            <NavLink to="/settings">
-              <SettingsIcon size={19} />
-              Settings
-            </NavLink>
-          </nav>
-          <div className={styles.account}>
-            <span>
-              {user.displayName ??
-                user.email ??
-                user.phoneNumber ??
-                "Your account"}
-            </span>
-            <button
-              className="textButton"
-              disabled={signingOut}
-              onClick={() => void logout()}
-            >
-              <LogOut size={16} />
-              {signingOut ? "Saving & signing out…" : "Sign out"}
-            </button>
-          </div>
-        </aside>
-        <div className={styles.workspace}>
-          <header className={styles.header}>
-            <span>
-              {new Date().toLocaleDateString(undefined, {
-                weekday: "long",
-                month: "long",
-                day: "numeric",
-              })}
-            </span>
-            <span>
-              {emulatorMode ? "Local emulators" : "Your workout space"}
-            </span>
-          </header>
-          <main className={styles.content} key={user.uid}>
-            {error && (
-              <p role="alert" className="error">
-                {error}
-              </p>
-            )}
-            <RecoveryPanel uid={user.uid} />
-            <fieldset disabled={signingOut} className="workoutFields">
-              <Routes>
-                <Route path="/" element={<Routines uid={user.uid} />} />
-                <Route
-                  path="/routines/new"
-                  element={<RoutineEditor uid={user.uid} />}
-                />
-                <Route
-                  path="/routines/:id/edit"
-                  element={<RoutineEditor uid={user.uid} />}
-                />
-                <Route
-                  path="/session/:id"
-                  element={<Workout uid={user.uid} />}
-                />
-                <Route path="/history" element={<History uid={user.uid} />} />
-                <Route path="/records" element={<Records uid={user.uid} />} />
-                <Route
-                  path="/exercise/:catalogId"
-                  element={<ExerciseDetail uid={user.uid} />}
-                />
-                <Route
-                  path="/frequency"
-                  element={<Frequency uid={user.uid} />}
-                />
-                <Route path="/tools" element={<Tools />} />
-                <Route path="/settings" element={<Settings uid={user.uid} />} />
-                <Route
-                  path="*"
-                  element={
-                    <p>
-                      Page not found. Choose Routines to return to your
-                      workouts.
-                    </p>
-                  }
-                />
-              </Routes>
-            </fieldset>
-          </main>
-        </div>
-      </div>
+      <Shell
+        user={user}
+        name={name}
+        error={error}
+        signingOut={signingOut}
+        onSignOut={() => void logout()}
+      />
     </BrowserRouter>
+  );
+}
+
+const destinations = [
+  {
+    to: "/",
+    label: "Workouts",
+    Icon: Dumbbell,
+    paths: ["/", "/plans", "/routines", "/session"],
+  },
+  {
+    to: "/exercises",
+    label: "Exercises",
+    Icon: ListChecks,
+    paths: ["/exercises", "/exercise"],
+  },
+  {
+    to: "/progress",
+    label: "Progress",
+    Icon: BarChart3,
+    paths: ["/progress", "/history", "/records", "/frequency"],
+  },
+  {
+    to: "/me",
+    label: "Me",
+    Icon: UserIcon,
+    paths: ["/me", "/settings", "/tools"],
+  },
+];
+
+function isIn(pathname: string, paths: string[]): boolean {
+  return paths.some((path) =>
+    path === "/" ? pathname === "/" : pathname.split("/")[1] === path.slice(1),
+  );
+}
+
+function Shell({
+  user,
+  name,
+  error,
+  signingOut,
+  onSignOut,
+}: {
+  user: User;
+  name: string;
+  error: string;
+  signingOut: boolean;
+  onSignOut: () => void;
+}) {
+  const { pathname } = useLocation();
+  // Logging a set and editing a routine are full screen on phones, so the bottom bar steps aside.
+  const logging =
+    pathname.startsWith("/session/") || pathname.startsWith("/routines/");
+  return (
+    <div className={`${styles.shell} ${logging ? styles.logging : ""}`}>
+      <aside className={styles.sidebar}>
+        <Link className={styles.brand} to="/">
+          <Dumbbell size={26} />
+          <span>
+            Workout
+            <br />
+            <strong>journal</strong>
+          </span>
+        </Link>
+        <nav aria-label="Main navigation">
+          {destinations.map(({ to, label, Icon, paths }) => (
+            <Link
+              key={to}
+              to={to}
+              aria-current={isIn(pathname, paths) ? "page" : undefined}
+            >
+              <Icon size={22} />
+              {label}
+            </Link>
+          ))}
+        </nav>
+        <div className={styles.account}>
+          <span>{name}</span>
+          <button
+            className="textButton"
+            disabled={signingOut}
+            onClick={onSignOut}
+          >
+            <LogOut size={16} />
+            {signingOut ? "Saving & signing out…" : "Sign out"}
+          </button>
+        </div>
+      </aside>
+      <div className={styles.workspace}>
+        <header className={styles.header}>
+          <span>
+            {new Date().toLocaleDateString(undefined, {
+              weekday: "long",
+              month: "long",
+              day: "numeric",
+            })}
+          </span>
+          <span>{emulatorMode ? "Local emulators" : "Your workout space"}</span>
+        </header>
+        <main className={styles.content} key={user.uid}>
+          {error && (
+            <p role="alert" className="error">
+              {error}
+            </p>
+          )}
+          <RecoveryPanel uid={user.uid} />
+          <fieldset disabled={signingOut} className="workoutFields">
+            <Routes>
+              <Route path="/" element={<Workouts uid={user.uid} />} />
+              <Route
+                path="/plans/:programId"
+                element={<ProgramPage uid={user.uid} />}
+              />
+              <Route
+                path="/routines/new"
+                element={<RoutineEditor uid={user.uid} />}
+              />
+              <Route
+                path="/routines/:id/edit"
+                element={<RoutineEditor uid={user.uid} />}
+              />
+              <Route path="/session/:id" element={<Workout uid={user.uid} />} />
+              <Route path="/exercises" element={<Exercises uid={user.uid} />} />
+              <Route
+                path="/exercise/:catalogId"
+                element={<ExerciseDetail uid={user.uid} />}
+              />
+              <Route
+                path="/progress"
+                element={<Navigate to="/history" replace />}
+              />
+              <Route
+                path="/history"
+                element={<Progress uid={user.uid} tab="history" />}
+              />
+              <Route
+                path="/records"
+                element={<Progress uid={user.uid} tab="records" />}
+              />
+              <Route
+                path="/frequency"
+                element={<Progress uid={user.uid} tab="frequency" />}
+              />
+              <Route
+                path="/me"
+                element={
+                  <Me
+                    name={name}
+                    signingOut={signingOut}
+                    onSignOut={onSignOut}
+                  />
+                }
+              />
+              <Route path="/tools" element={<Tools />} />
+              <Route path="/settings" element={<Settings uid={user.uid} />} />
+              <Route
+                path="*"
+                element={
+                  <p>
+                    Page not found. Choose Workouts to return to your plans.
+                  </p>
+                }
+              />
+            </Routes>
+          </fieldset>
+        </main>
+      </div>
+    </div>
   );
 }

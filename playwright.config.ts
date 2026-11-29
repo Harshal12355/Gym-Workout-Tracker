@@ -4,7 +4,8 @@ export default defineConfig({
   testMatch: "*.spec.ts",
   fullyParallel: false,
   workers: 1,
-  timeout: 60000,
+  // Chromium launch on this Mac sometimes stalls ~40 s; the budget covers that without retries hiding app failures.
+  timeout: 120000,
   use: { baseURL: "http://127.0.0.1:5173", trace: "retain-on-failure" },
   projects: [{ name: "pixel", use: { ...devices["Pixel 7"] } }],
   webServer: {

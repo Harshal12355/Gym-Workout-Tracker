@@ -1,14 +1,49 @@
 import { test, expect, type Page } from "@playwright/test";
 import * as fs from "node:fs/promises";
 import type { Backup } from "../src/features/settings/backup";
+// Signing in lands on Workouts; routines live in the My routines tab.
+async function expectRoutinesHome(page: Page) {
+  await expect(page.getByRole("heading", { name: "Workouts" })).toBeVisible();
+  await page.getByRole("link", { name: "My routines", exact: true }).click();
+  await expect(
+    page.getByRole("heading", { name: "Your routines" }),
+  ).toBeVisible();
+}
+// The workout screen hides the bottom bar, so leave through its back link first.
+async function openTab(
+  page: Page,
+  destination: "Workouts" | "Exercises" | "Progress" | "Me",
+) {
+  const tab = page.getByRole("link", { name: destination, exact: true });
+  if (!(await tab.isVisible())) await page.locator("a.back").click();
+  await tab.click();
+}
+async function openRoutines(page: Page) {
+  await openTab(page, "Workouts");
+  await page.getByRole("link", { name: "My routines", exact: true }).click();
+}
+async function openProgress(
+  page: Page,
+  section: "History" | "Records" | "Muscles",
+) {
+  await openTab(page, "Progress");
+  await page.getByRole("link", { name: section, exact: true }).click();
+}
+async function openMe(page: Page, item: "Settings" | "Tools") {
+  await openTab(page, "Me");
+  await page.getByRole("link", { name: item, exact: true }).click();
+}
+// Sign out lives on the Me screen at phone width.
+async function signOut(page: Page) {
+  await openTab(page, "Me");
+  await page.getByRole("button", { name: "Sign out" }).click();
+}
 async function login(page: Page, name: string) {
   await page.goto("/");
   await page.getByLabel("Keep workouts on this trusted device").check();
   await page.getByLabel("Local test name").fill(name);
   await page.getByRole("button", { name: "Enter local test account" }).click();
-  await expect(
-    page.getByRole("heading", { name: "Your routines" }),
-  ).toBeVisible();
+  await expectRoutinesHome(page);
 }
 async function createRoutine(page: Page, name: string) {
   await page.getByRole("link", { name: "Create routine" }).click();
@@ -60,11 +95,14 @@ test("create, log, reload, finish and review frozen history", async ({
     page.getByRole("heading", { name: "Workout complete" }),
   ).toBeVisible();
   await expect(page.getByText("20 kg × 12 reps")).toBeVisible();
-  await page.getByRole("link", { name: "Routines", exact: true }).click();
+  await openRoutines(page);
   await page.getByRole("link", { name: "Edit Leg day", exact: true }).click();
   await page.getByLabel("Routine name").fill("Changed routine");
   await page.getByRole("button", { name: "Save routine", exact: true }).click();
-  await page.getByRole("link", { name: "History", exact: true }).click();
+  await expect(
+    page.getByRole("heading", { name: "Your routines" }),
+  ).toBeVisible();
+  await openProgress(page, "History");
   await page.getByRole("link", { name: /Leg day/ }).click();
   await expect(
     page.getByRole("heading", { name: "Leg day", exact: true }),
@@ -127,15 +165,13 @@ test("sign out hides private data and a second account starts empty", async ({
   await expect(
     page.getByText("Cloud confirmed", { exact: true }),
   ).toBeVisible();
-  await page.getByRole("button", { name: "Sign out" }).click();
+  await signOut(page);
   await expect(
     page.getByRole("heading", { name: "Make every set count." }),
   ).toBeVisible();
   await page.getByLabel("Local test name").fill(`bob-${Date.now()}`);
   await page.getByRole("button", { name: "Enter local test account" }).click();
-  await expect(
-    page.getByRole("heading", { name: "Your routines" }),
-  ).toBeVisible();
+  await expectRoutinesHome(page);
   await expect(page.getByText("Private routine", { exact: true })).toHaveCount(
     0,
   );
@@ -177,10 +213,13 @@ test("offline finish retains the set and sign-out waits for connectivity", async
   await expect(
     page.getByText("Queued on this device", { exact: true }),
   ).toBeVisible();
-  await page.getByRole("button", { name: "Sign out" }).click();
+  await signOut(page);
   await expect(page.getByRole("alert")).toContainText(
     "Reconnect before signing out",
   );
+  // Signing out went through History and Me, so go back to the finished workout.
+  await page.goBack();
+  await page.goBack();
   await page.reload();
   await expect(page.getByText("0 kg × 10 reps")).toBeVisible();
   await context.setOffline(false);
@@ -273,7 +312,7 @@ test("rejected offline changes remain recoverable after reload and block sign-ou
       page.getByRole("heading", { name: "Review unsaved changes" }),
     ).toBeVisible({ timeout: 30000 });
     await expect(page.getByTestId("recovery-values")).toContainText("37");
-    await page.getByRole("button", { name: "Sign out" }).click();
+    await signOut(page);
     await expect(
       page.getByRole("heading", { name: "Review unsaved changes" }),
     ).toBeVisible();
@@ -289,6 +328,8 @@ test("sign-out freezes new workout writes while waiting for acknowledgment", asy
   page,
   context,
 }) => {
+  // The desktop sidebar keeps Sign out beside the workout; on a phone it lives on Me.
+  await page.setViewportSize({ width: 1280, height: 900 });
   await login(page, `drain-${Date.now()}`);
   await createRoutine(page, "Drain session");
   await page
@@ -321,7 +362,7 @@ test("Google button completes the emulator provider popup", async ({
 }) => {
   const name = `google-${Date.now()}`;
   await login(page, name);
-  await page.getByRole("button", { name: "Sign out" }).click();
+  await signOut(page);
   await expect(
     page.getByRole("heading", { name: "Make every set count." }),
   ).toBeVisible();
@@ -330,9 +371,7 @@ test("Google button completes the emulator provider popup", async ({
   const popup = await popupPromise;
   await popup.getByText("Sign-in with Google.com", { exact: true }).waitFor();
   await popup.getByText(name, { exact: true }).click();
-  await expect(
-    page.getByRole("heading", { name: "Your routines" }),
-  ).toBeVisible();
+  await expectRoutinesHome(page);
 });
 
 test("offline start and set reconcile together without a false recovery conflict", async ({
@@ -347,7 +386,7 @@ test("offline start and set reconcile together without a false recovery conflict
   await expect(
     page.getByRole("heading", { name: "Fire Hydrant", exact: true }),
   ).toBeVisible();
-  await page.getByRole("link", { name: "Routines", exact: true }).click();
+  await openRoutines(page);
   await expect(
     page.getByRole("button", { name: "Start Cached routine", exact: true }),
   ).toBeEnabled();
@@ -374,7 +413,7 @@ test("offline start and set reconcile together without a false recovery conflict
   await expect(page.getByText("Cloud confirmed", { exact: true })).toBeVisible({
     timeout: 30000,
   });
-  await page.getByRole("button", { name: "Sign out" }).click();
+  await signOut(page);
   await expect(
     page.getByRole("heading", { name: "Make every set count." }),
   ).toBeVisible();
@@ -398,7 +437,7 @@ test("previous set values from the last completed workout fill the inputs", asyn
   await expect(
     page.getByRole("heading", { name: "Workout complete" }),
   ).toBeVisible();
-  await page.getByRole("link", { name: "Routines", exact: true }).click();
+  await openRoutines(page);
   await page
     .getByRole("button", { name: "Start Repeat day", exact: true })
     .click();
@@ -431,7 +470,7 @@ test("tools page loads plates and estimates a one-rep max", async ({
   page,
 }) => {
   await login(page, `tools-${Date.now()}`);
-  await page.getByRole("link", { name: "Tools", exact: true }).click();
+  await openMe(page, "Tools");
   await page.getByLabel("Target weight").fill("100");
   await expect(page.getByText("1 × 25 kg", { exact: true })).toBeVisible();
   await expect(page.getByText("1 × 15 kg", { exact: true })).toBeVisible();
@@ -471,7 +510,7 @@ test("records page shows heaviest set, estimated one-rep max and session volume"
   await expect(
     page.getByRole("heading", { name: "Workout complete" }),
   ).toBeVisible();
-  await page.getByRole("link", { name: "Records", exact: true }).click();
+  await openProgress(page, "Records");
   await expect(
     page.getByRole("heading", { name: "Fire Hydrant", exact: true }),
   ).toBeVisible();
@@ -507,7 +546,7 @@ test("muscle frequency counts completed sets for each body part of the exercise"
   await expect(
     page.getByRole("heading", { name: "Workout complete" }),
   ).toBeVisible();
-  await page.getByRole("link", { name: "Muscles", exact: true }).click();
+  await openProgress(page, "Muscles");
   await expect(
     page.getByRole("heading", { name: "Muscle frequency", exact: true }),
   ).toBeVisible();
@@ -613,10 +652,10 @@ test("settings sets the default unit and downloads a backup", async ({
   page,
 }) => {
   await login(page, `settings-${Date.now()}`);
-  await page.getByRole("link", { name: "Settings", exact: true }).click();
+  await openMe(page, "Settings");
   await expect(page.getByRole("heading", { name: "Settings" })).toBeVisible();
   await page.getByLabel("Default unit for new routines").selectOption("lb");
-  await page.getByRole("link", { name: "Routines", exact: true }).click();
+  await openRoutines(page);
   await page.getByRole("link", { name: "Create routine" }).click();
   await page.getByLabel("Routine name").fill("Pound day");
   await expect(page.getByLabel("Weight unit")).toHaveValue("lb");
@@ -628,7 +667,7 @@ test("settings sets the default unit and downloads a backup", async ({
   await expect(
     page.getByRole("heading", { name: "Your routines" }),
   ).toBeVisible();
-  await page.getByRole("link", { name: "Settings", exact: true }).click();
+  await openMe(page, "Settings");
   const downloaded = page.waitForEvent("download");
   await page
     .getByRole("button", { name: "Download backup", exact: true })
@@ -666,10 +705,8 @@ test("email account can be created, signed out and signed back in", async ({
   await expect(page.getByRole("alert")).toContainText("at least 8 characters");
   await page.getByLabel("Password", { exact: true }).fill(password);
   await page.getByRole("button", { name: "Create account" }).click();
-  await expect(
-    page.getByRole("heading", { name: "Your routines" }),
-  ).toBeVisible();
-  await page.getByRole("button", { name: "Sign out" }).click();
+  await expectRoutinesHome(page);
+  await signOut(page);
   await expect(
     page.getByRole("heading", { name: "Make every set count." }),
   ).toBeVisible();
@@ -682,10 +719,8 @@ test("email account can be created, signed out and signed back in", async ({
   );
   await page.getByLabel("Password", { exact: true }).fill(password);
   await page.getByRole("button", { name: "Sign in with email" }).click();
-  await expect(
-    page.getByRole("heading", { name: "Your routines" }),
-  ).toBeVisible();
-  await page.getByRole("button", { name: "Sign out" }).click();
+  await expectRoutinesHome(page);
+  await signOut(page);
   await expect(
     page.getByRole("heading", { name: "Make every set count." }),
   ).toBeVisible();
@@ -737,12 +772,10 @@ test("phone sign-in rejects a wrong code, resends and verifies", async ({
     .getByLabel("Verification code")
     .fill(await latestPhoneCode(page, number));
   await page.getByRole("button", { name: "Verify code" }).click();
-  await expect(
-    page.getByRole("heading", { name: "Your routines" }),
-  ).toBeVisible();
+  await expectRoutinesHome(page);
   // The account label is hidden at phone width, so check the DOM text only.
   await expect(page.getByText(number)).toBeAttached();
-  await page.getByRole("button", { name: "Sign out" }).click();
+  await signOut(page);
   await expect(
     page.getByRole("heading", { name: "Make every set count." }),
   ).toBeVisible();
@@ -766,7 +799,7 @@ test("a backup restores into a fresh account and restoring again adds nothing", 
   await expect(
     page.getByRole("heading", { name: "Workout complete" }),
   ).toBeVisible();
-  await page.getByRole("link", { name: "Settings", exact: true }).click();
+  await openMe(page, "Settings");
   const downloaded = page.waitForEvent("download");
   await page
     .getByRole("button", { name: "Download backup", exact: true })
@@ -774,16 +807,14 @@ test("a backup restores into a fresh account and restoring again adds nothing", 
   const file = testInfo.outputPath("restore-backup.json");
   await (await downloaded).saveAs(file);
 
-  await page.getByRole("button", { name: "Sign out" }).click();
+  await signOut(page);
   await expect(
     page.getByRole("heading", { name: "Make every set count." }),
   ).toBeVisible();
   await page.getByLabel("Local test name").fill(`backup-target-${Date.now()}`);
   await page.getByRole("button", { name: "Enter local test account" }).click();
-  await expect(
-    page.getByRole("heading", { name: "Your routines" }),
-  ).toBeVisible();
-  await page.getByRole("link", { name: "Settings", exact: true }).click();
+  await expectRoutinesHome(page);
+  await openMe(page, "Settings");
 
   await page.getByLabel("Restore from backup").setInputFiles(file);
   await expect(
@@ -796,14 +827,14 @@ test("a backup restores into a fresh account and restoring again adds nothing", 
     "Restored 1 routine and 1 workout. Already in your account: 0 routines, 0 workouts.",
   );
 
-  await page.getByRole("link", { name: "History", exact: true }).click();
+  await openProgress(page, "History");
   await expect(
     page.getByRole("heading", { name: "Restore day" }),
   ).toBeVisible();
   await page.getByRole("link", { name: /Restore day/ }).click();
   await expect(page.getByText("35 kg × 9 reps")).toBeVisible();
 
-  await page.getByRole("link", { name: "Settings", exact: true }).click();
+  await openMe(page, "Settings");
   await page.getByLabel("Restore from backup").setInputFiles(file);
   await page.getByRole("button", { name: "Restore", exact: true }).click();
   await expect(
@@ -828,7 +859,7 @@ test("deleting the account erases routines and history", async ({ page }) => {
     page.getByRole("heading", { name: "Workout complete" }),
   ).toBeVisible();
 
-  await page.getByRole("link", { name: "Settings", exact: true }).click();
+  await openMe(page, "Settings");
   const remove = page.getByRole("button", {
     name: "Delete account",
     exact: true,
@@ -842,11 +873,9 @@ test("deleting the account erases routines and history", async ({ page }) => {
 
   await page.getByLabel("Local test name").fill(name);
   await page.getByRole("button", { name: "Enter local test account" }).click();
-  await expect(
-    page.getByRole("heading", { name: "Your routines" }),
-  ).toBeVisible();
+  await expectRoutinesHome(page);
   await expect(page.getByText("Doomed day")).toHaveCount(0);
-  await page.getByRole("link", { name: "History", exact: true }).click();
+  await openProgress(page, "History");
   await expect(page.getByText("Doomed day")).toHaveCount(0);
 });
 
@@ -947,4 +976,125 @@ test("workout dialog shows the fallback for an exercise without photos", async (
   ).toHaveAttribute("href", /youtube\.com\/results/);
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
+});
+
+async function openPlan(page: Page, name: string) {
+  await openTab(page, "Workouts");
+  await page.getByRole("link", { name: "Plans", exact: true }).click();
+  await page.getByRole("link", { name: new RegExp(`^${name}`) }).click();
+  await expect(page.getByRole("heading", { name, level: 1 })).toBeVisible();
+}
+
+test("start a ready-made plan, log a set and find it in history", async ({
+  page,
+}) => {
+  await login(page, `plan-${Date.now()}`);
+  await openPlan(page, "5×5 Strength A");
+  await expect(
+    page.getByText("Do Day A, rest a day, then repeat."),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Start", exact: true }).click();
+  await expect(
+    page.getByRole("heading", { name: "5×5 Strength A — Day A", exact: true }),
+  ).toBeVisible();
+  await page.getByLabel("Weight for set 1").first().fill("60");
+  await page.getByLabel("Reps for set 1", { exact: true }).first().fill("5");
+  await page
+    .getByRole("button", { name: "Log set 1", exact: true })
+    .first()
+    .click();
+  await expect(
+    page.getByRole("button", { name: "Edit set 1", exact: true }).first(),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Finish workout" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Workout complete" }),
+  ).toBeVisible();
+  await openProgress(page, "History");
+  await expect(
+    page.getByRole("link", { name: /5×5 Strength A — Day A/ }),
+  ).toBeVisible();
+});
+
+test("save a plan as a routine opens the editor with its exercises", async ({
+  page,
+}) => {
+  await login(page, `plan-save-${Date.now()}`);
+  await openPlan(page, "5×5 Strength A");
+  await page.getByRole("button", { name: "Save as routine" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Edit routine" }),
+  ).toBeVisible();
+  await expect(page.getByLabel("Routine name")).toHaveValue(
+    "5×5 Strength A — Day A",
+  );
+  for (const name of ["Squat · Barbell", "Bench Press · Barbell"])
+    await expect(
+      page.getByRole("heading", { name, exact: true }),
+    ).toBeVisible();
+});
+
+test("the bottom bar shows on Workouts and hides on the workout screen", async ({
+  page,
+}) => {
+  await login(page, `bar-${Date.now()}`);
+  const bar = page.getByRole("navigation", { name: "Main navigation" });
+  await expect(bar).toBeVisible();
+  await expect(bar.getByRole("link")).toHaveText([
+    "Workouts",
+    "Exercises",
+    "Progress",
+    "Me",
+  ]);
+  await openPlan(page, "5×5 Strength A");
+  await page.getByRole("button", { name: "Start", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Finish workout" }),
+  ).toBeVisible();
+  await expect(bar).toBeHidden();
+  await page.getByRole("link", { name: "← Workouts" }).click();
+  await expect(bar).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: /Continue workout/ }),
+  ).toBeVisible();
+});
+
+test("main screens fit a 360px phone without sideways scrolling", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await login(page, `fit-${Date.now()}`);
+  for (const [path, heading] of [
+    ["/", "Workouts"],
+    ["/plans/upper-lower", "Upper / Lower"],
+    ["/exercises", "Exercises"],
+    ["/history", "Your history"],
+    ["/me", "Me"],
+  ]) {
+    await page.goto(path);
+    await expect(
+      page.getByRole("heading", { name: heading, level: 1 }),
+    ).toBeVisible();
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    );
+    expect(overflow, path).toBeLessThanOrEqual(0);
+  }
+});
+
+test("plan filters survive opening a plan and coming back", async ({
+  page,
+}) => {
+  await login(page, `filters-${Date.now()}`);
+  await openTab(page, "Workouts");
+  await page.getByRole("link", { name: "Plans", exact: true }).click();
+  await page.getByRole("button", { name: "Chest", exact: true }).click();
+  await page
+    .getByRole("link", { name: /^Chest/ })
+    .first()
+    .click();
+  await page.getByRole("link", { name: "← Workouts" }).click();
+  await expect(
+    page.getByRole("button", { name: "Chest", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
 });

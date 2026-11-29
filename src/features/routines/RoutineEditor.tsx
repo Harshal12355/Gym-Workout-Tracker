@@ -121,7 +121,8 @@ export function RoutineEditor({ uid }: { uid: string }) {
       // Stay here until server acknowledgment; session set logging itself remains available offline.
       void pending
         .then(() => {
-          if (window.location.pathname === savingPath) navigate("/");
+          if (window.location.pathname === savingPath)
+            navigate("/?tab=routines");
         })
         .catch((cause: Error) =>
           setError(`Could not save routine: ${cause.message}`),
@@ -141,8 +142,8 @@ export function RoutineEditor({ uid }: { uid: string }) {
   if (loading) return <p role="status">Loading routine…</p>;
   return (
     <>
-      <Link className="back" to="/">
-        ← Routines
+      <Link className="back" to="/?tab=routines">
+        ← My routines
       </Link>
       <h1>{id ? "Edit routine" : "Create routine"}</h1>
       <p>Choose the work. Set your targets.</p>

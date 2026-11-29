@@ -21,7 +21,7 @@ export function History({ uid }: { uid: string }) {
           <h2>Your next session starts the story.</h2>
           <p>Finish a workout to see your logged sets here.</p>
           <Link to="/">
-            Go to routines
+            Go to workouts
             <ArrowUpRight size={16} />
           </Link>
         </div>
