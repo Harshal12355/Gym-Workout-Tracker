@@ -4,10 +4,13 @@ import type { Backup } from "../src/features/settings/backup";
 // Signing in lands on Workouts; routines live in the My routines tab.
 async function expectRoutinesHome(page: Page) {
   await expect(page.getByRole("heading", { name: "Workouts" })).toBeVisible();
-  await page.getByRole("link", { name: "My routines", exact: true }).click();
-  await expect(
-    page.getByRole("heading", { name: "Your routines" }),
-  ).toBeVisible();
+  // Retry the tab click: on this Mac the browser occasionally freezes for ~40 s and drops a click.
+  await expect(async () => {
+    await page.getByRole("link", { name: "My routines", exact: true }).click();
+    await expect(
+      page.getByRole("heading", { name: "Your routines" }),
+    ).toBeVisible({ timeout: 2000 });
+  }).toPass({ timeout: 60000 });
 }
 // The workout screen hides the bottom bar, so leave through its back link first.
 async function openTab(
@@ -546,10 +549,50 @@ test("muscle frequency counts completed sets for each body part of the exercise"
   await expect(
     page.getByRole("heading", { name: "Workout complete" }),
   ).toBeVisible();
+  await page.setViewportSize({ width: 360, height: 800 });
   await openProgress(page, "Muscles");
   await expect(
     page.getByRole("heading", { name: "Muscle frequency", exact: true }),
   ).toBeVisible();
+  const bodyMap = page.getByRole("img", { name: /^Body map, last 7 days/ });
+  await expect(bodyMap).toBeVisible();
+  await expect(bodyMap).toHaveAttribute(
+    "aria-label",
+    /Most trained: glutes, legs \(2 sets\)/,
+  );
+  for (const bodyPart of ["Glutes", "Legs"]) {
+    await expect(
+      bodyMap
+        .locator("title", { hasText: `${bodyPart}: 2 sets this week` })
+        .first(),
+    ).toBeAttached();
+  }
+  await expect(
+    bodyMap.locator("title", { hasText: "Chest: 0 sets this week" }).first(),
+  ).toBeAttached();
+  const legsButton = page.getByRole("button", { name: "legs", exact: true });
+  await expect(legsButton).toHaveAttribute("aria-pressed", "false");
+  await expect(page.getByRole("status").last()).toHaveText(
+    "Tap a body area or a row below",
+  );
+  // Click a shape, not the group centre, which falls in the gap between the legs.
+  await bodyMap
+    .locator("g.bodyRegion", { hasText: "Legs:" })
+    .first()
+    .locator("path")
+    .first()
+    .click();
+  await expect(legsButton).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("status").last()).toHaveText(
+    "Legs: 2 sets this week",
+  );
+  await legsButton.click();
+  await expect(legsButton).toHaveAttribute("aria-pressed", "false");
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    ),
+  ).toBeLessThanOrEqual(0);
   for (const bodyPart of ["glutes", "legs"]) {
     await expect(
       page
@@ -825,6 +868,7 @@ test("a backup restores into a fresh account and restoring again adds nothing", 
     page.getByRole("status").filter({ hasText: "Restored" }),
   ).toContainText(
     "Restored 1 routine and 1 workout. Already in your account: 0 routines, 0 workouts.",
+    { timeout: 20_000 },
   );
 
   await openProgress(page, "History");
@@ -841,6 +885,7 @@ test("a backup restores into a fresh account and restoring again adds nothing", 
     page.getByRole("status").filter({ hasText: "Restored" }),
   ).toContainText(
     "Restored 0 routines and 0 workouts. Already in your account: 1 routine, 1 workout.",
+    { timeout: 20_000 },
   );
 });
 

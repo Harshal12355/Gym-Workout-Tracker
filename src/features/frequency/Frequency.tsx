@@ -4,6 +4,8 @@ import { ArrowUpRight } from "lucide-react";
 import catalog from "../../../catalog/exercises.json";
 import { useRows } from "../../lib/data";
 import { SyncStatus } from "../../components/SyncStatus";
+import { BodyMap } from "./BodyMap";
+import { mappedMaxSets } from "../../domain/bodyMap";
 import { loadPastSessions } from "../history/pastSessions";
 import {
   DAY_MS,
@@ -36,7 +38,10 @@ export function Frequency({ uid }: { uid: string }) {
     completed.map(({ id, startedAt }) => [id, startedAt]),
   );
   const key = `${uid}|${sessionKey}`;
+  const toggle = (part: string) =>
+    setSelected((now) => (now === part ? null : part));
   const [loaded, setLoaded] = useState<Loaded | undefined>(undefined);
+  const [selected, setSelected] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -74,10 +79,7 @@ export function Frequency({ uid }: { uid: string }) {
       )
     : [];
   const hasSets = loads.some((load) => load.setsLast30Days > 0);
-  const maxSetsLast7Days = Math.max(
-    0,
-    ...loads.map((load) => load.setsLast7Days),
-  );
+  const maxSetsLast7Days = mappedMaxSets(loads);
 
   return (
     <>
@@ -104,6 +106,9 @@ export function Frequency({ uid }: { uid: string }) {
         </div>
       )}
       {current && !current.error && hasSets && (
+        <BodyMap loads={loads} selected={selected} onSelect={toggle} />
+      )}
+      {current && !current.error && hasSets && (
         <table className="frequencyTable">
           <caption className="srOnly">
             Completed sets per body part over the last 7 and 30 days
@@ -121,6 +126,8 @@ export function Frequency({ uid }: { uid: string }) {
               <FrequencyRow
                 key={load.bodyPart}
                 load={load}
+                selected={load.bodyPart === selected}
+                onToggle={toggle}
                 maxSetsLast7Days={maxSetsLast7Days}
                 now={current.now}
               />
@@ -134,20 +141,36 @@ export function Frequency({ uid }: { uid: string }) {
 
 function FrequencyRow({
   load,
+  selected,
+  onToggle,
   maxSetsLast7Days,
   now,
 }: {
   load: BodyPartLoad;
+  selected: boolean;
+  onToggle: (bodyPart: string) => void;
   maxSetsLast7Days: number;
   now: number;
 }) {
   const percent =
     maxSetsLast7Days === 0
       ? 0
-      : Math.round((load.setsLast7Days / maxSetsLast7Days) * 100);
+      : Math.min(
+          100,
+          Math.round((load.setsLast7Days / maxSetsLast7Days) * 100),
+        );
   return (
-    <tr>
-      <th scope="row">{load.bodyPart}</th>
+    <tr className={selected ? "selectedRow" : undefined}>
+      <th scope="row">
+        <button
+          type="button"
+          className="rowSelect"
+          aria-pressed={selected}
+          onClick={() => onToggle(load.bodyPart)}
+        >
+          {load.bodyPart}
+        </button>
+      </th>
       <td>
         {load.setsLast7Days}
         <span

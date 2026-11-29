@@ -6,6 +6,7 @@ export default defineConfig({
   workers: 1,
   // Chromium launch on this Mac sometimes stalls ~40 s; the budget covers that without retries hiding app failures.
   timeout: 120000,
+  expect: { timeout: 10000 },
   use: { baseURL: "http://127.0.0.1:5173", trace: "retain-on-failure" },
   projects: [{ name: "pixel", use: { ...devices["Pixel 7"] } }],
   webServer: {

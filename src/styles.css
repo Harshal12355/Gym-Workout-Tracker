@@ -1173,6 +1173,116 @@ body:has(dialog[open]) {
   }
 }
 
+.bodyMap {
+  margin-top: 24px;
+}
+.bodyMapSvg {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 420px;
+  margin-inline: auto;
+}
+.bodyBase {
+  fill: var(--background);
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.bodyLabel {
+  fill: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+.bodyRegion {
+  cursor: pointer;
+}
+.bodyRegion path {
+  stroke: var(--paper);
+  stroke-width: 1;
+}
+.bodyRegion.selected path {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.bodyRegion.level0 path {
+  fill: var(--line);
+  stroke: var(--muted);
+  stroke-width: 0.75;
+}
+.bodyRegion.level1 path {
+  fill: color-mix(in srgb, var(--accent) 40%, var(--paper));
+}
+.bodyRegion.level2 path {
+  fill: color-mix(in srgb, var(--accent) 65%, var(--paper));
+}
+.bodyRegion.level3 path {
+  fill: var(--accent);
+}
+.bodyReadout {
+  margin: 4px 0 0;
+  text-align: center;
+  font-weight: 600;
+}
+.rowSelect {
+  min-block-size: 44px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  text-decoration: underline dotted;
+  cursor: pointer;
+}
+.rowSelect[aria-pressed="true"] {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.bodyLegend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 16px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  color: var(--muted);
+}
+.bodyLegend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.bodySwatch {
+  display: inline-block;
+  inline-size: 14px;
+  block-size: 14px;
+  border-radius: 3px;
+  border: 1px solid var(--muted);
+}
+.bodySwatch.level0 {
+  background: var(--line);
+}
+.bodySwatch.level1 {
+  background: color-mix(in srgb, var(--accent) 40%, var(--paper));
+}
+.bodySwatch.level2 {
+  background: color-mix(in srgb, var(--accent) 65%, var(--paper));
+}
+.bodySwatch.level3 {
+  background: var(--accent);
+}
+.bodyNote {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+.frequencyTable .selectedRow th,
+.frequencyTable .selectedRow td {
+  background: var(--accent-light);
+}
+
 .settingsSection {
   display: grid;
   gap: 12px;
