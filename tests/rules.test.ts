@@ -270,23 +270,48 @@ describe("private workout rules", () => {
       }),
     );
   });
-  it("rejects owner deletes of a session", async () => {
+  it("allows owner deletes of a session", async () => {
     const db = owner();
     await startWorkout(db);
-    await assertFails(deleteDoc(doc(db, "users/alice/sessions/s")));
+    await assertSucceeds(deleteDoc(doc(db, "users/alice/sessions/s")));
   });
-  it("rejects owner deletes of a session exercise", async () => {
+  it("allows owner deletes of a session exercise", async () => {
     const db = owner();
     await startWorkout(db);
-    await assertFails(deleteDoc(doc(db, "users/alice/sessions/s/exercises/e")));
+    await assertSucceeds(
+      deleteDoc(doc(db, "users/alice/sessions/s/exercises/e")),
+    );
   });
-  it("rejects owner deletes of a logged set", async () => {
+  it("allows owner deletes of a logged set", async () => {
     const db = owner();
     await startWorkout(db);
     await assertSucceeds(
       setDoc(doc(db, "users/alice/sessions/s/sets/e_0"), loggedSet),
     );
-    await assertFails(deleteDoc(doc(db, "users/alice/sessions/s/sets/e_0")));
+    await assertSucceeds(deleteDoc(doc(db, "users/alice/sessions/s/sets/e_0")));
+  });
+  it("rejects another user's deletes of sessions, exercises and sets", async () => {
+    const db = owner(),
+      other = environment.authenticatedContext("bob").firestore();
+    await startWorkout(db);
+    await assertSucceeds(
+      setDoc(doc(db, "users/alice/sessions/s/sets/e_0"), loggedSet),
+    );
+    await assertFails(deleteDoc(doc(other, "users/alice/sessions/s")));
+    await assertFails(
+      deleteDoc(doc(other, "users/alice/sessions/s/exercises/e")),
+    );
+    await assertFails(deleteDoc(doc(other, "users/alice/sessions/s/sets/e_0")));
+  });
+  it("rejects signed-out deletes of a session and a set", async () => {
+    const db = owner(),
+      anon = environment.unauthenticatedContext().firestore();
+    await startWorkout(db);
+    await assertSucceeds(
+      setDoc(doc(db, "users/alice/sessions/s/sets/e_0"), loggedSet),
+    );
+    await assertFails(deleteDoc(doc(anon, "users/alice/sessions/s")));
+    await assertFails(deleteDoc(doc(anon, "users/alice/sessions/s/sets/e_0")));
   });
   it("rejects set writes and set updates after the session is completed", async () => {
     const db = owner(),
@@ -532,13 +557,59 @@ describe("private workout rules", () => {
         updateDoc(doc(db, "users/alice/sessions/s"), { status: "completed" }),
       );
     });
-    it("rejects deleting restoring documents", async () => {
+    it("allows the owner to delete restoring documents", async () => {
       const db = owner();
       await restore(db);
-      await assertFails(deleteDoc(doc(db, "users/alice/sessions/s")));
-      await assertFails(
+      await assertSucceeds(deleteDoc(doc(db, "users/alice/sessions/s")));
+      await assertSucceeds(
         deleteDoc(doc(db, "users/alice/sessions/s/exercises/e")),
       );
     });
+  });
+});
+
+describe("training profile", () => {
+  const profile = { equipment: ["barbell"], goal: "strength", updatedAt: 1000 };
+  const ref = (db: ReturnType<typeof owner>) =>
+    doc(db, "users/alice/settings/profile");
+  it("lets the owner write, read, update and delete it", async () => {
+    const db = owner();
+    await assertSucceeds(setDoc(ref(db), profile));
+    await assertSucceeds(getDoc(ref(db)));
+    await assertSucceeds(setDoc(ref(db), { ...profile, goal: "general" }));
+    await assertSucceeds(deleteDoc(ref(db)));
+  });
+  it.each([
+    ["an unknown goal", { ...profile, goal: "bulk" }],
+    [
+      "more than 60 equipment items",
+      { ...profile, equipment: Array(61).fill("x") },
+    ],
+    ["equipment that is not a list", { ...profile, equipment: "barbell" }],
+    ["an extra key", { ...profile, nickname: "x" }],
+    ["a missing key", { equipment: [], goal: "strength" }],
+    ["a negative updatedAt", { ...profile, updatedAt: -1 }],
+  ])("rejects %s", async (_name, data) => {
+    await assertFails(setDoc(ref(owner()), data));
+  });
+  it("accepts exactly 60 equipment items", async () => {
+    await assertSucceeds(
+      setDoc(ref(owner()), { ...profile, equipment: Array(60).fill("x") }),
+    );
+  });
+  it("rejects other users and signed-out clients", async () => {
+    const other = environment.authenticatedContext("bob").firestore();
+    await assertSucceeds(setDoc(ref(owner()), profile));
+    await assertFails(setDoc(ref(other), profile));
+    await assertFails(getDoc(ref(other)));
+    await assertFails(deleteDoc(ref(other)));
+    await assertFails(
+      getDoc(ref(environment.unauthenticatedContext().firestore())),
+    );
+  });
+  it("rejects other documents in settings", async () => {
+    await assertFails(
+      setDoc(doc(owner(), "users/alice/settings/other"), profile),
+    );
   });
 });

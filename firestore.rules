@@ -49,8 +49,20 @@ service cloud.firestore {
         allow delete: if owner(uid);
       }
     }
+    // The only settings document: training profile, written by its owner.
+    function profile(data) {
+      return data.keys().hasOnly(['equipment','goal','updatedAt']) && data.keys().hasAll(['equipment','goal','updatedAt'])
+        && data.equipment is list && data.equipment.size() <= 60
+        && data.goal in ['strength','hypertrophy','endurance','general'] && time(data.updatedAt);
+    }
+    match /users/{uid}/settings/profile {
+      allow read, delete: if owner(uid);
+      allow create, update: if owner(uid) && profile(request.resource.data);
+    }
     match /users/{uid}/sessions/{sid} {
       allow read: if owner(uid);
+      // Owner deletes exist only so account deletion can erase history; edits to finished history stay blocked.
+      allow delete: if owner(uid);
       // 'restoring' is a backup import: created already terminal-shaped, filled with exercises and sets, then flipped once.
       allow create: if owner(uid) && session(request.resource.data, sid) && request.resource.data.writerVersion == 0
         && ((request.resource.data.status == 'active' && request.resource.data.pausedAt == null && request.resource.data.pausedMs == 0) || request.resource.data.status == 'restoring');
@@ -62,10 +74,12 @@ service cloud.firestore {
         && ((request.resource.data.deviceId == resource.data.deviceId && request.resource.data.writerVersion == resource.data.writerVersion) || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['deviceId','writerVersion']) && request.resource.data.writerVersion == resource.data.writerVersion + 1));
       match /exercises/{eid} {
         allow read: if owner(uid);
+        allow delete: if owner(uid);
         allow create: if owner(uid) && !exists(/databases/$(database)/documents/users/$(uid)/sessions/$(sid)) && parentSession(uid, sid).status in ['active','restoring'] && exercise(request.resource.data, eid);
       }
       match /sets/{setId} {
         allow read: if owner(uid);
+        allow delete: if owner(uid);
         allow create, update: if owner(uid) && loggedSet(request.resource.data, setId, uid, sid);
       }
     }
