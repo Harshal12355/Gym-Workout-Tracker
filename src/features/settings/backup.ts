@@ -1,10 +1,13 @@
 import {
   collection,
   doc,
+  getDocFromServer,
   getDocsFromServer,
   type CollectionReference,
 } from "firebase/firestore";
 import { getDatabase } from "../../lib/firebase";
+import type { FoodEntry, Recipe } from "../../domain/nutrition";
+import type { NutritionSettings } from "../../domain/nutritionTargets";
 import type {
   LoggedSet,
   Routine,
@@ -13,6 +16,13 @@ import type {
 } from "../../domain/workout";
 
 export const backupVersion = 1;
+
+/** Exported for safekeeping; restore does not read it yet. Absent in older backups. */
+export interface NutritionBackup {
+  settings: (NutritionSettings & { updatedAt: number }) | null;
+  entries: FoodEntry[];
+  recipes: Recipe[];
+}
 
 export interface Backup {
   app: "gym-workout-tracker";
@@ -24,13 +34,15 @@ export interface Backup {
     exercises: RoutineExercise[];
     sets: LoggedSet[];
   }[];
+  nutrition?: NutritionBackup;
 }
 
 export async function buildBackup(uid: string): Promise<Backup> {
   const db = getDatabase();
-  const [routines, sessions] = await Promise.all([
+  const [routines, sessions, nutrition] = await Promise.all([
     readRows<Routine>(collection(db, "users", uid, "routines")),
     readRows<Session>(collection(db, "users", uid, "sessions")),
+    buildNutritionBackup(uid),
   ]);
   // A restore that stopped midway leaves a hidden "restoring" session; it is not a workout yet.
   const finished = sessions.filter((session) => session.status !== "restoring");
@@ -68,6 +80,25 @@ export async function buildBackup(uid: string): Promise<Backup> {
     sessions: sessionBackups.sort(
       (a, b) => a.session.startedAt - b.session.startedAt,
     ),
+    nutrition,
+  };
+}
+
+async function buildNutritionBackup(uid: string): Promise<NutritionBackup> {
+  const db = getDatabase();
+  const [settings, entries, recipes] = await Promise.all([
+    getDocFromServer(doc(db, "users", uid, "settings", "nutrition")),
+    readRows<FoodEntry>(collection(db, "users", uid, "foodEntries")),
+    readRows<Recipe>(collection(db, "users", uid, "recipes")),
+  ]);
+  return {
+    settings: settings.exists()
+      ? (settings.data() as NutritionBackup["settings"])
+      : null,
+    entries: entries.sort(
+      (a, b) => a.date.localeCompare(b.date) || a.createdAt - b.createdAt,
+    ),
+    recipes: recipes.sort((a, b) => a.name.localeCompare(b.name)),
   };
 }
 

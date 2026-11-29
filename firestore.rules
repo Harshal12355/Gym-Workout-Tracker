@@ -49,7 +49,7 @@ service cloud.firestore {
         allow delete: if owner(uid);
       }
     }
-    // The only settings document: training profile, written by its owner.
+    // Settings holds exactly two documents, each written only by its owner: the training profile and the nutrition profile.
     function profile(data) {
       return data.keys().hasOnly(['equipment','goal','updatedAt']) && data.keys().hasAll(['equipment','goal','updatedAt'])
         && data.equipment is list && data.equipment.size() <= 60
@@ -58,6 +58,66 @@ service cloud.firestore {
     match /users/{uid}/settings/profile {
       allow read, delete: if owner(uid);
       allow create, update: if owner(uid) && profile(request.resource.data);
+    }
+    function num(value, min, max) { return value is number && value >= min && value <= max; }
+    // One nutrient inside a map: absent, null (unknown), or a number from 0 to max. Written with get() and let, and without an `is number` test, to stay under the 1000-expression limit: comparing a string, bool or map with a number is an evaluation error, which denies the write.
+    function nut(m, key, max) { let v = m.get(key, 0); return v == null || (v >= 0 && v <= max); }
+    // Rules cannot loop over map values, so each of the 26 keys is bounded by hand: kcal 10000, g 2000, mg 100000, ug 1000000 (same numbers as src/domain/nutrition.ts).
+    function nutrients(m) {
+      return m is map && m.keys().hasOnly(['kcal','protein_g','carbs_g','fat_g','fiber_g','sugar_g','sat_fat_g','chol_mg','sodium_mg','potassium_mg','calcium_mg','iron_mg','magnesium_mg','phosphorus_mg','zinc_mg','vit_a_rae_ug','vit_c_mg','vit_d_ug','vit_e_mg','vit_k_ug','thiamin_mg','riboflavin_mg','niacin_mg','vit_b6_mg','folate_dfe_ug','vit_b12_ug'])
+        && 'kcal' in m && m.kcal is number
+        && nut(m,'kcal',10000) && nut(m,'protein_g',2000) && nut(m,'carbs_g',2000) && nut(m,'fat_g',2000) && nut(m,'fiber_g',2000) && nut(m,'sugar_g',2000) && nut(m,'sat_fat_g',2000)
+        && nut(m,'chol_mg',100000) && nut(m,'sodium_mg',100000) && nut(m,'potassium_mg',100000) && nut(m,'calcium_mg',100000) && nut(m,'iron_mg',100000) && nut(m,'magnesium_mg',100000)
+        && nut(m,'phosphorus_mg',100000) && nut(m,'zinc_mg',100000) && nut(m,'vit_c_mg',100000) && nut(m,'vit_e_mg',100000) && nut(m,'thiamin_mg',100000) && nut(m,'riboflavin_mg',100000)
+        && nut(m,'niacin_mg',100000) && nut(m,'vit_b6_mg',100000)
+        && nut(m,'vit_a_rae_ug',1000000) && nut(m,'vit_d_ug',1000000) && nut(m,'vit_k_ug',1000000) && nut(m,'folate_dfe_ug',1000000) && nut(m,'vit_b12_ug',1000000);
+    }
+    // Nutrition profile: body measurements and the calorie target inputs. rate and targets may be absent or null.
+    function macroTargets(t) {
+      return t is map && t.keys().hasOnly(['kcal','protein_g','carbs_g','fat_g']) && t.keys().hasAll(['kcal','protein_g','carbs_g','fat_g'])
+        && num(t.kcal, 0, 10000) && num(t.protein_g, 0, 2000) && num(t.carbs_g, 0, 2000) && num(t.fat_g, 0, 2000);
+    }
+    function nutritionSettings(data) {
+      return data.keys().hasOnly(['sex','birthYear','heightCm','weightKg','activity','goal','rate','targets','updatedAt'])
+        && data.keys().hasAll(['sex','birthYear','heightCm','weightKg','activity','goal','updatedAt'])
+        && data.sex in ['female','male'] && integer(data.birthYear, 1900, 2100) && num(data.heightCm, 50, 260) && num(data.weightKg, 20, 500)
+        && data.activity in ['sedentary','light','moderate','active','very_active'] && data.goal in ['lose','maintain','gain']
+        && (!('rate' in data) || data.rate == null || num(data.rate, 0, 1))
+        && (!('targets' in data) || data.targets == null || macroTargets(data.targets))
+        && time(data.updatedAt);
+    }
+    match /users/{uid}/settings/nutrition {
+      allow read, delete: if owner(uid);
+      allow create, update: if owner(uid) && nutritionSettings(request.resource.data);
+    }
+    // Food log: one flat collection, queried by equality on date (no composite index). The nutrients map is a snapshot taken when the food was logged.
+    function foodEntry(data, id) {
+      return data.keys().hasOnly(['id','date','meal','name','source','ref','grams','servings','nutrients','createdAt'])
+        && data.keys().hasAll(['id','date','meal','name','source','ref','grams','nutrients','createdAt'])
+        && data.id == id && text(data.id, 128)
+        && data.date is string && data.date.matches('^[12][0-9]{3}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$')
+        && data.meal in ['breakfast','lunch','dinner','snack'] && text(data.name, 160) && data.source in ['usda','recipe','quick','barcode']
+        && data.ref is string && data.ref.size() <= 64 && num(data.grams, 0, 5000)
+        && (!('servings' in data) || (data.servings is number && data.servings > 0 && data.servings <= 1000))
+        && nutrients(data.nutrients) && time(data.createdAt);
+    }
+    match /users/{uid}/foodEntries/{eid} {
+      allow read, delete: if owner(uid);
+      allow create: if owner(uid) && foodEntry(request.resource.data, eid);
+      allow update: if owner(uid) && foodEntry(request.resource.data, eid) && request.resource.data.createdAt == resource.data.createdAt;
+    }
+    // Recipes: per100g is per 100 g of the finished dish. Rules cannot loop over a list, so they check only the ingredient count; the client validates each ingredient (fdcId, name, grams).
+    function recipe(data, id) {
+      return data.keys().hasOnly(['id','name','ingredients','cookedWeightG','servings','per100g','updatedAt'])
+        && data.keys().hasAll(['id','name','ingredients','servings','per100g','updatedAt'])
+        && data.id == id && text(data.id, 128) && text(data.name, 160)
+        && data.ingredients is list && data.ingredients.size() >= 1 && data.ingredients.size() <= 40
+        && (!('cookedWeightG' in data) || num(data.cookedWeightG, 0.001, 200000))
+        && integer(data.servings, 1, 50) && nutrients(data.per100g) && time(data.updatedAt);
+    }
+    match /users/{uid}/recipes/{rid} {
+      allow read, delete: if owner(uid);
+      allow create, update: if owner(uid) && recipe(request.resource.data, rid);
     }
     match /users/{uid}/sessions/{sid} {
       allow read: if owner(uid);

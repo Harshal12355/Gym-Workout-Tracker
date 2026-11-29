@@ -108,7 +108,7 @@
     display: none;
   }
   .sidebar nav {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 0;
   }
   .sidebar nav a {
@@ -116,10 +116,10 @@
     justify-content: center;
     gap: 3px;
     min-height: 56px;
-    padding: 6px 2px;
+    padding: 6px 0;
     border-radius: 0;
     background: none;
-    font-size: 12px;
+    font-size: 11px;
     text-align: center;
   }
   .sidebar nav a[aria-current] {

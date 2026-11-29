@@ -15,7 +15,10 @@ import {
   updateDoc,
   deleteDoc,
   writeBatch,
+  query,
+  where,
 } from "firebase/firestore";
+import { nutrientKeys, nutrientMax } from "../src/domain/nutrition";
 let environment: RulesTestEnvironment;
 const routine = {
   id: "r",
@@ -74,6 +77,10 @@ beforeEach(async () => {
   await environment.clearFirestore();
 });
 const owner = () => environment.authenticatedContext("alice").firestore();
+const omit = (data: Record<string, unknown>, ...keys: string[]) =>
+  Object.fromEntries(
+    Object.entries(data).filter(([key]) => !keys.includes(key)),
+  );
 const startWorkout = async (db: ReturnType<typeof owner>) => {
   const batch = writeBatch(db);
   batch.set(doc(db, "users/alice/sessions/s"), session);
@@ -611,5 +618,286 @@ describe("training profile", () => {
     await assertFails(
       setDoc(doc(owner(), "users/alice/settings/other"), profile),
     );
+  });
+});
+
+describe("nutrition profile", () => {
+  const settings = {
+    sex: "female",
+    birthYear: 1996,
+    heightCm: 165,
+    weightKg: 60,
+    activity: "light",
+    goal: "maintain",
+    rate: null,
+    targets: null,
+    updatedAt: 1000,
+  };
+  const ref = (db: ReturnType<typeof owner>) =>
+    doc(db, "users/alice/settings/nutrition");
+  it("lets the owner write, read, update and delete it", async () => {
+    const db = owner();
+    await assertSucceeds(setDoc(ref(db), settings));
+    await assertSucceeds(getDoc(ref(db)));
+    await assertSucceeds(
+      setDoc(ref(db), {
+        ...settings,
+        goal: "lose",
+        rate: 0.5,
+        targets: { kcal: 2000, protein_g: 150, carbs_g: 200, fat_g: 60 },
+      }),
+    );
+    await assertSucceeds(deleteDoc(ref(db)));
+  });
+  it("accepts a document without rate and targets", async () => {
+    await assertSucceeds(
+      setDoc(ref(owner()), omit(settings, "rate", "targets")),
+    );
+  });
+  it.each([
+    ["an unknown sex", { sex: "x" }],
+    ["an unknown activity", { activity: "couch" }],
+    ["an unknown goal", { goal: "bulk" }],
+    ["a fractional birth year", { birthYear: 1990.5 }],
+    ["a birth year before 1900", { birthYear: 1899 }],
+    ["a height under 50 cm", { heightCm: 49 }],
+    ["a weight over 500 kg", { weightKg: 501 }],
+    ["a rate above 1", { rate: 1.5 }],
+    ["a string weight", { weightKg: "60" }],
+    ["an extra key", { nickname: "x" }],
+    ["partial targets", { targets: { kcal: 2000 } }],
+    [
+      "targets with an extra key",
+      { targets: { kcal: 1, protein_g: 1, carbs_g: 1, fat_g: 1, fiber_g: 1 } },
+    ],
+    [
+      "targets over 10000 kcal",
+      { targets: { kcal: 10001, protein_g: 1, carbs_g: 1, fat_g: 1 } },
+    ],
+    ["a negative updatedAt", { updatedAt: -1 }],
+  ])("rejects %s", async (_name, change) => {
+    await assertFails(setDoc(ref(owner()), { ...settings, ...change }));
+  });
+  it("rejects a missing required key", async () => {
+    await assertFails(setDoc(ref(owner()), omit(settings, "sex")));
+  });
+  it("rejects other users and signed-out clients", async () => {
+    const other = environment.authenticatedContext("bob").firestore();
+    await assertSucceeds(setDoc(ref(owner()), settings));
+    await assertFails(setDoc(ref(other), settings));
+    await assertFails(getDoc(ref(other)));
+    await assertFails(deleteDoc(ref(other)));
+    await assertFails(
+      getDoc(ref(environment.unauthenticatedContext().firestore())),
+    );
+  });
+  it("allows exactly the profile and nutrition documents in settings", async () => {
+    const db = owner();
+    await assertSucceeds(
+      setDoc(doc(db, "users/alice/settings/profile"), {
+        equipment: [],
+        goal: "general",
+        updatedAt: 1,
+      }),
+    );
+    await assertSucceeds(setDoc(ref(db), settings));
+    await assertFails(setDoc(doc(db, "users/alice/settings/other"), settings));
+    await assertFails(
+      setDoc(doc(db, "users/alice/settings/nutrition2"), settings),
+    );
+  });
+});
+
+describe("food entries", () => {
+  const allNutrients = Object.fromEntries(
+    nutrientKeys.map((key) => [key, nutrientMax(key)]),
+  );
+  const entry = {
+    id: "f1",
+    date: "2026-03-05",
+    meal: "lunch",
+    name: "Oats",
+    source: "usda",
+    ref: "173904",
+    grams: 40,
+    nutrients: { kcal: 150, protein_g: 5, iron_mg: null },
+    createdAt: 1000,
+  };
+  const ref = (db: ReturnType<typeof owner>, id = "f1") =>
+    doc(db, "users/alice/foodEntries", id);
+  it("lets the owner create, read, update and delete an entry", async () => {
+    const db = owner();
+    await assertSucceeds(setDoc(ref(db), entry));
+    await assertSucceeds(getDoc(ref(db)));
+    await assertSucceeds(
+      setDoc(ref(db), { ...entry, grams: 80, servings: 2, meal: "dinner" }),
+    );
+    await assertSucceeds(deleteDoc(ref(db)));
+  });
+  it("accepts every nutrient key at its maximum on create and on update", async () => {
+    const full = {
+      ...entry,
+      ref: "",
+      source: "quick",
+      servings: 1000,
+      nutrients: allNutrients,
+    };
+    await assertSucceeds(setDoc(ref(owner()), full));
+    await assertSucceeds(setDoc(ref(owner()), { ...full, grams: 5000 }));
+  });
+  it("queries one day by equality on date", async () => {
+    const db = owner();
+    await assertSucceeds(setDoc(ref(db, "a"), { ...entry, id: "a" }));
+    await assertSucceeds(
+      setDoc(ref(db, "b"), { ...entry, id: "b", date: "2026-03-06" }),
+    );
+    const day = await assertSucceeds(
+      getDocs(
+        query(
+          collection(db, "users/alice/foodEntries"),
+          where("date", "==", "2026-03-05"),
+        ),
+      ),
+    );
+    expect(day.docs.map((row) => row.id)).toEqual(["a"]);
+  });
+  it.each([
+    ["an unknown nutrient key", { nutrients: { kcal: 1, bogus: 1 } }],
+    ["a missing kcal", { nutrients: { protein_g: 1 } }],
+    ["null kcal", { nutrients: { kcal: null } }],
+    ["more than 10000 kcal", { nutrients: { kcal: 10001 } }],
+    ["a negative nutrient", { nutrients: { kcal: 1, zinc_mg: -1 } }],
+    ["a string nutrient", { nutrients: { kcal: 1, zinc_mg: "1" } }],
+    ["a boolean nutrient", { nutrients: { kcal: 1, zinc_mg: true } }],
+    ["a map nutrient", { nutrients: { kcal: 1, zinc_mg: { a: 1 } } }],
+    ["a list nutrient", { nutrients: { kcal: 1, zinc_mg: [1] } }],
+    // NaN and Infinity cannot be sent through the SDK; a huge finite number covers the bound.
+    ["a huge nutrient", { nutrients: { kcal: 1, zinc_mg: 1e300 } }],
+    ["a huge kcal", { nutrients: { kcal: 1e300 } }],
+    ["protein over 2000 g", { nutrients: { kcal: 1, protein_g: 2001 } }],
+    ["sodium over 100000 mg", { nutrients: { kcal: 1, sodium_mg: 100001 } }],
+    [
+      "vitamin K over 1000000 ug",
+      { nutrients: { kcal: 1, vit_k_ug: 1000001 } },
+    ],
+    ["nutrients that is not a map", { nutrients: [1] }],
+    ["grams over 5000", { grams: 5001 }],
+    ["negative grams", { grams: -1 }],
+    ["zero servings", { servings: 0 }],
+    ["servings over 1000", { servings: 1001 }],
+    ["an unknown meal", { meal: "brunch" }],
+    ["an unknown source", { source: "web" }],
+    ["a ref over 64 characters", { ref: "x".repeat(65) }],
+    ["a name over 160 characters", { name: "x".repeat(161) }],
+    ["an empty name", { name: "" }],
+    ["a malformed date", { date: "5/3/2026" }],
+    ["a month of 13", { date: "2026-13-01" }],
+    ["a date with a time", { date: "2026-03-05T10:00" }],
+    ["a different id than the path", { id: "other" }],
+    ["an extra key", { note: "x" }],
+    ["a fractional createdAt", { createdAt: 1.5 }],
+  ])("rejects %s", async (_name, change) => {
+    await assertFails(setDoc(ref(owner()), { ...entry, ...change }));
+  });
+  it("rejects a missing required key", async () => {
+    await assertFails(setDoc(ref(owner()), omit(entry, "meal")));
+  });
+  it("rejects an update that changes createdAt or breaks the schema", async () => {
+    const db = owner();
+    await assertSucceeds(setDoc(ref(db), entry));
+    await assertFails(setDoc(ref(db), { ...entry, createdAt: 2000 }));
+    await assertFails(
+      setDoc(ref(db), { ...entry, nutrients: { kcal: 20000 } }),
+    );
+    await assertFails(updateDoc(ref(db), { grams: 9999 }));
+  });
+  it("rejects other users and signed-out clients", async () => {
+    const other = environment.authenticatedContext("bob").firestore();
+    const anon = environment.unauthenticatedContext().firestore();
+    await assertSucceeds(setDoc(ref(owner()), entry));
+    for (const db of [other, anon]) {
+      await assertFails(setDoc(ref(db), entry));
+      await assertFails(setDoc(ref(db, "g"), { ...entry, id: "g" }));
+      await assertFails(getDoc(ref(db)));
+      await assertFails(updateDoc(ref(db), { grams: 1 }));
+      await assertFails(deleteDoc(ref(db)));
+      await assertFails(getDocs(collection(db, "users/alice/foodEntries")));
+    }
+  });
+});
+
+describe("recipes", () => {
+  const recipe = {
+    id: "r1",
+    name: "Beef stew",
+    ingredients: [{ fdcId: "1", name: "Beef", grams: 300 }],
+    servings: 4,
+    per100g: { kcal: 120, protein_g: 9 },
+    updatedAt: 1000,
+  };
+  const ref = (db: ReturnType<typeof owner>) =>
+    doc(db, "users/alice/recipes/r1");
+  const items = (count: number) =>
+    Array.from({ length: count }, (_, id) => ({
+      fdcId: String(id),
+      name: "x",
+      grams: 1,
+    }));
+  it("lets the owner create, read, update and delete a recipe", async () => {
+    const db = owner();
+    await assertSucceeds(setDoc(ref(db), recipe));
+    await assertSucceeds(getDoc(ref(db)));
+    await assertSucceeds(
+      setDoc(ref(db), { ...recipe, cookedWeightG: 400, servings: 50 }),
+    );
+    await assertSucceeds(deleteDoc(ref(db)));
+  });
+  it("accepts every nutrient key at its maximum on create and on update", async () => {
+    const per100g = Object.fromEntries(
+      nutrientKeys.map((key) => [key, nutrientMax(key)]),
+    );
+    await assertSucceeds(setDoc(ref(owner()), { ...recipe, per100g }));
+    await assertSucceeds(
+      setDoc(ref(owner()), { ...recipe, per100g, cookedWeightG: 200000 }),
+    );
+  });
+  it("accepts 40 ingredients and rejects 41 or none", async () => {
+    await assertSucceeds(
+      setDoc(ref(owner()), { ...recipe, ingredients: items(40) }),
+    );
+    await assertFails(
+      setDoc(ref(owner()), { ...recipe, ingredients: items(41) }),
+    );
+    await assertFails(setDoc(ref(owner()), { ...recipe, ingredients: [] }));
+  });
+  it.each([
+    ["ingredients that is not a list", { ingredients: "beef" }],
+    ["servings of 0", { servings: 0 }],
+    ["51 servings", { servings: 51 }],
+    ["fractional servings", { servings: 1.5 }],
+    ["a zero cooked weight", { cookedWeightG: 0 }],
+    ["a cooked weight over 200000 g", { cookedWeightG: 200001 }],
+    ["a name over 160 characters", { name: "x".repeat(161) }],
+    ["an unknown per100g key", { per100g: { kcal: 1, bogus: 1 } }],
+    ["per100g without kcal", { per100g: { protein_g: 1 } }],
+    ["per100g over 10000 kcal", { per100g: { kcal: 10001 } }],
+    ["a different id than the path", { id: "other" }],
+    ["an extra key", { notes: "x" }],
+  ])("rejects %s", async (_name, change) => {
+    await assertFails(setDoc(ref(owner()), { ...recipe, ...change }));
+  });
+  it("rejects a missing required key", async () => {
+    await assertFails(setDoc(ref(owner()), omit(recipe, "servings")));
+  });
+  it("rejects other users and signed-out clients", async () => {
+    const other = environment.authenticatedContext("bob").firestore();
+    const anon = environment.unauthenticatedContext().firestore();
+    await assertSucceeds(setDoc(ref(owner()), recipe));
+    for (const db of [other, anon]) {
+      await assertFails(setDoc(ref(db), recipe));
+      await assertFails(getDoc(ref(db)));
+      await assertFails(deleteDoc(ref(db)));
+      await assertFails(getDocs(collection(db, "users/alice/recipes")));
+    }
   });
 });

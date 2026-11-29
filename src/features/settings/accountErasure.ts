@@ -58,9 +58,11 @@ async function listUserDocuments(uid: string): Promise<DocumentReference[]> {
         ]),
       )
     ).flat();
-  const [sessions, routines] = await Promise.all([
+  const [sessions, routines, foodEntries, recipes] = await Promise.all([
     refsOf(collection(db, "users", uid, "sessions")),
     refsOf(collection(db, "users", uid, "routines")),
+    refsOf(collection(db, "users", uid, "foodEntries")),
+    refsOf(collection(db, "users", uid, "recipes")),
   ]);
   const refs = (
     await Promise.all([
@@ -68,8 +70,11 @@ async function listUserDocuments(uid: string): Promise<DocumentReference[]> {
       withChildren(routines, ["exercises"]),
     ])
   ).flat();
-  const profile = doc(db, "users", uid, "settings", "profile");
-  if ((await getDocFromServer(profile)).exists()) refs.push(profile);
+  refs.push(...foodEntries, ...recipes);
+  for (const name of ["profile", "nutrition"]) {
+    const settings = doc(db, "users", uid, "settings", name);
+    if ((await getDocFromServer(settings)).exists()) refs.push(settings);
+  }
   return refs;
 }
 

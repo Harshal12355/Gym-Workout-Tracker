@@ -40,6 +40,17 @@ export default defineConfig({
               cacheableResponse: { statuses: [200] },
             },
           },
+          {
+            urlPattern: ({ url, sameOrigin }) =>
+              // Exactly the dataset: a prefix would also catch the /food/... app routes.
+              sameOrigin && url.pathname === "/food/usda-sr-legacy.v1.json",
+            handler: "CacheFirst",
+            options: {
+              cacheName: "food-db",
+              expiration: { maxEntries: 5 },
+              cacheableResponse: { statuses: [200] },
+            },
+          },
         ],
       },
     }),
@@ -54,6 +65,11 @@ export default defineConfig({
             {
               name: "firebase-firestore",
               test: /node_modules[\\/](@firebase[\\/]firestore|firebase[\\/]firestore)[\\/]/,
+            },
+            {
+              // Loaded only when a meal is read, so it stays out of the startup chunks.
+              name: "firebase-ai",
+              test: /node_modules[\\/](@firebase[\\/]ai|firebase[\\/]ai)[\\/]/,
             },
             {
               name: "firebase-core",

@@ -2,6 +2,7 @@ import {
   collection,
   doc,
   getDocFromServer,
+  setDoc,
   updateDoc,
   writeBatch,
   type DocumentReference,
@@ -14,7 +15,14 @@ import type {
   RoutineExercise,
   Session,
 } from "../../domain/workout";
-import { backupVersion, type Backup } from "./backup";
+import {
+  validateEntry,
+  validateRecipe,
+  type FoodEntry,
+  type Recipe,
+} from "../../domain/nutrition";
+import { validateNutritionSettings } from "../../domain/nutritionTargets";
+import { backupVersion, type Backup, type NutritionBackup } from "./backup";
 
 const maxTime = Number.MAX_SAFE_INTEGER;
 const maxExercises = 50;
@@ -285,6 +293,7 @@ export function parseBackup(raw: string): Backup {
     "exportedAt",
     "routines",
     "sessions",
+    "nutrition",
   ]);
   if (f.app !== "gym-workout-tracker")
     fail("backup.app", 'must be "gym-workout-tracker"');
@@ -324,6 +333,99 @@ export function parseBackup(raw: string): Backup {
     exportedAt: f.exportedAt,
     routines,
     sessions,
+    ...(f.nutrition === undefined
+      ? {}
+      : { nutrition: parseNutrition(f.nutrition) }),
+  };
+}
+
+const maxNutritionRows = 100_000;
+
+/** Runs a domain validator and prefixes its message with where the bad row is. */
+function checked<T>(value: unknown, path: string, validate: (v: T) => void): T {
+  try {
+    validate(value as T);
+  } catch (cause) {
+    fail(path, cause instanceof Error ? cause.message : "is invalid");
+  }
+  return value as T;
+}
+
+function parseNutrition(raw: unknown): NutritionBackup {
+  const f = object(raw, "nutrition", ["settings", "entries", "recipes"]);
+  let settings: NutritionBackup["settings"] = null;
+  if (f.settings !== null) {
+    const fields = object(f.settings, "nutrition.settings", [
+      "sex",
+      "birthYear",
+      "heightCm",
+      "weightKg",
+      "activity",
+      "goal",
+      "rate",
+      "targets",
+      "updatedAt",
+    ]);
+    // A backup is a record of the past, so the age check uses the year it was exported.
+    settings = checked(fields, "nutrition.settings", (value) =>
+      validateNutritionSettings(
+        value as NonNullable<NutritionBackup["settings"]>,
+        new Date(),
+      ),
+    ) as NutritionBackup["settings"];
+    whole(fields, "updatedAt", "nutrition.settings", 0, maxTime);
+  }
+  const rows = <T extends { id: string }>(
+    value: unknown,
+    name: string,
+    keys: string[],
+    validate: (row: T) => void,
+  ): T[] => {
+    const ids = new Set<string>();
+    return list(value, `nutrition.${name}`, maxNutritionRows).map(
+      (item, position) => {
+        const path = `nutrition.${name}[${position}]`;
+        const fields = object(item, path, keys);
+        const id = docId(fields, "id", path);
+        if (ids.has(id)) fail(`${path}.id`, "is used twice");
+        ids.add(id);
+        return checked<T>(fields, path, validate);
+      },
+    );
+  };
+  return {
+    settings,
+    entries: rows<FoodEntry>(
+      f.entries,
+      "entries",
+      [
+        "id",
+        "date",
+        "meal",
+        "name",
+        "source",
+        "ref",
+        "grams",
+        "servings",
+        "nutrients",
+        "createdAt",
+      ],
+      validateEntry,
+    ),
+    recipes: rows<Recipe>(
+      f.recipes,
+      "recipes",
+      [
+        "id",
+        "name",
+        "ingredients",
+        "cookedWeightG",
+        "servings",
+        "per100g",
+        "updatedAt",
+      ],
+      validateRecipe,
+    ),
   };
 }
 
@@ -333,6 +435,11 @@ export interface RestoreResult {
   sessionsRestored: number;
   sessionsExisting: number;
   sessionsActive: number;
+  nutritionSettingsRestored: boolean;
+  entriesRestored: number;
+  entriesExisting: number;
+  recipesRestored: number;
+  recipesExisting: number;
 }
 
 export function restorableSessions(backup: Backup): Backup["sessions"] {
@@ -362,10 +469,19 @@ export async function restoreBackup(
     sessionsRestored: 0,
     sessionsExisting: 0,
     sessionsActive: 0,
+    nutritionSettingsRestored: false,
+    entriesRestored: 0,
+    entriesExisting: 0,
+    recipesRestored: 0,
+    recipesExisting: 0,
   };
   const sessions = restorableSessions(backup);
   result.sessionsActive = backup.sessions.length - sessions.length;
-  const total = backup.routines.length + sessions.length;
+  const nutrition = backup.nutrition;
+  const total =
+    backup.routines.length +
+    sessions.length +
+    (nutrition ? nutrition.entries.length + nutrition.recipes.length + 1 : 0);
   let done = 0;
   onProgress?.(done, total);
 
@@ -399,7 +515,57 @@ export async function restoreBackup(
     }
     onProgress?.(++done, total);
   }
+
+  if (nutrition) {
+    const settingsRef = doc(db, "users", uid, "settings", "nutrition");
+    // The account's current profile wins over the backup's.
+    if (nutrition.settings && !(await getDocFromServer(settingsRef)).exists()) {
+      await withTimeout(setDoc(settingsRef, nutrition.settings));
+      result.nutritionSettingsRestored = true;
+    }
+    onProgress?.(++done, total);
+    for (const [name, rows] of [
+      ["foodEntries", nutrition.entries],
+      ["recipes", nutrition.recipes],
+    ] as const) {
+      const stats = await restoreMissing(db, uid, name, rows);
+      if (name === "foodEntries") {
+        result.entriesRestored = stats.restored;
+        result.entriesExisting = stats.existing;
+      } else {
+        result.recipesRestored = stats.restored;
+        result.recipesExisting = stats.existing;
+      }
+      onProgress?.((done += rows.length), total);
+    }
+  }
   return result;
+}
+
+/** Writes rows whose ids are missing from the server, 100 reads and one batch at a time. */
+async function restoreMissing(
+  db: ReturnType<typeof getDatabase>,
+  uid: string,
+  collectionName: string,
+  rows: { id: string }[],
+): Promise<{ restored: number; existing: number }> {
+  let restored = 0;
+  for (let start = 0; start < rows.length; start += 100) {
+    const group = rows.slice(start, start + 100);
+    const refs = group.map((row) =>
+      doc(db, "users", uid, collectionName, row.id),
+    );
+    const found = await Promise.all(refs.map((ref) => getDocFromServer(ref)));
+    const batch = writeBatch(db);
+    group.forEach((row, index) => {
+      if (found[index].exists()) return;
+      batch.set(refs[index], row);
+      restored++;
+    });
+    if (found.some((snapshot) => !snapshot.exists()))
+      await withTimeout(batch.commit());
+  }
+  return { restored, existing: rows.length - restored };
 }
 
 async function writeSession(

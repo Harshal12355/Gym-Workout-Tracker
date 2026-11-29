@@ -4,3 +4,4 @@ catalog
 node_modules
 dist
 package-lock.json
+public/food

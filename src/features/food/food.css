@@ -1,0 +1,361 @@
+/* Food screens: cards on the dark paper tone, matching the Training cards. */
+.foodDay {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  font-size: 18px;
+}
+.foodCard {
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+  padding: 20px;
+  background: var(--paper);
+  border-radius: var(--radius);
+  min-width: 0;
+}
+.foodCard > p {
+  margin: 0;
+}
+.foodSetupPrompt .button {
+  justify-self: start;
+}
+.foodSummary {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+}
+.foodRing {
+  position: relative;
+  inline-size: 132px;
+  block-size: 132px;
+}
+.foodRing svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+.ringTrack,
+.ringFill {
+  fill: none;
+  stroke-width: 12;
+}
+.ringTrack {
+  stroke: var(--line);
+}
+.ringFill {
+  stroke: var(--accent-text);
+  stroke-linecap: round;
+}
+.ringFill.over {
+  stroke: var(--warning-text);
+}
+.ringText {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+.ringText strong {
+  font-size: 26px;
+  font-weight: 800;
+}
+.ringText span {
+  font-size: 11px;
+  color: var(--muted);
+}
+.ringText span.over {
+  color: var(--warning-text);
+}
+.foodMacros {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.foodBar,
+.foodMicro {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.foodBar .barTrack,
+.foodMicro .barTrack {
+  grid-column: 1 / -1;
+  order: 3;
+}
+.barTrack {
+  block-size: 8px;
+  border-radius: 4px;
+  background: var(--line);
+  overflow: hidden;
+}
+.barFill {
+  block-size: 100%;
+  border-radius: 4px;
+  background: var(--accent-text);
+}
+.barFill.over {
+  background: var(--warning-text);
+}
+.barValue {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  font-weight: 450;
+}
+.foodMealHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.foodMealHead span {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+}
+.foodEntries,
+.foodResults,
+.foodDrafts {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.foodEntry,
+.foodResults button {
+  inline-size: 100%;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  min-height: 52px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--background);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  font-weight: 450;
+}
+.foodEntry:hover:not(:disabled),
+.foodResults button:hover:not(:disabled) {
+  background: var(--accent-light);
+}
+.entryName {
+  display: grid;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+}
+.entryName small {
+  font-size: 12px;
+}
+.entryKcal {
+  flex: none;
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.foodMicros {
+  margin-top: 16px;
+  padding: 4px 20px 16px;
+  background: var(--paper);
+  border-radius: var(--radius);
+}
+.foodMicros summary,
+.foodQuick summary {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  font-size: 18px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.foodMicros ul {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.foodQuick {
+  padding-block: 4px;
+}
+.foodQuick form,
+.foodForm,
+.foodRead,
+.foodSearch,
+.foodRecipeForm,
+.foodDialogBody {
+  display: grid;
+  gap: 14px;
+}
+.foodQuick form {
+  padding-bottom: 16px;
+}
+.foodForm {
+  max-width: 560px;
+  margin-top: 20px;
+}
+.foodRead,
+.foodSearch {
+  margin-top: 4px;
+}
+textarea {
+  inline-size: 100%;
+  min-height: 96px;
+  padding: 12px;
+  border: 1px solid var(--field-line);
+  border-radius: 8px;
+  background: var(--field);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  resize: vertical;
+}
+textarea:focus-visible {
+  outline: 3px solid var(--accent-text);
+  outline-offset: 3px;
+}
+.foodPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.foodTriple {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.foodChoices {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.foodChoices legend {
+  padding: 0;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.foodChoice {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 8px 12px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.foodChoice input {
+  inline-size: 22px;
+  min-height: 22px;
+  block-size: 22px;
+  padding: 0;
+  accent-color: var(--accent);
+}
+.foodChoice:has(input:checked) {
+  border-color: var(--accent-text);
+  background: var(--accent-light);
+}
+.foodChoice span {
+  display: grid;
+}
+.foodTargetCard {
+  display: grid;
+  gap: 4px;
+  padding: 16px 20px;
+  background: var(--paper);
+  border-radius: var(--radius);
+}
+.foodTargetCard p {
+  margin: 0;
+}
+.foodBigNumber {
+  color: var(--ink);
+  font-size: 34px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.foodBigNumber small {
+  font-size: 14px;
+}
+.foodMealPick {
+  max-inline-size: 240px;
+  margin: 16px 0 0;
+}
+.foodDraft {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  background: var(--background);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  min-width: 0;
+}
+.foodDraftHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.foodDraftHead > div {
+  display: grid;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.foodChange {
+  justify-self: start;
+  min-height: 44px;
+}
+.foodItemNutrition,
+.foodTotals {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.foodItemNutrition strong,
+.foodTotals strong {
+  color: var(--ink);
+}
+.foodTotals {
+  font-size: 14px;
+}
+.foodProblem {
+  margin: 0;
+  color: var(--danger-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+.foodActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+dialog.foodDialog {
+  inline-size: min(560px, calc(100vw - 32px));
+}
+.foodDialogBody {
+  padding: 20px;
+  overflow-y: auto;
+}
+@media (max-width: 380px) {
+  .foodSummary {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+  .foodMacros {
+    inline-size: 100%;
+  }
+}

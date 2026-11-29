@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 export function SyncStatus({
   states,
+  loadingText = "Loading workouts…",
 }: {
+  loadingText?: string;
   states: {
     pending: boolean;
     cached: boolean;
@@ -24,7 +26,7 @@ export function SyncStatus({
   const text = error
     ? `Sync failed: ${error}`
     : states.some((state) => state.loading)
-      ? "Loading workouts…"
+      ? loadingText
       : pending
         ? "Queued on this device"
         : !online || states.some((state) => state.cached)

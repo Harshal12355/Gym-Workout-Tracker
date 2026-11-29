@@ -1,6 +1,8 @@
 import { test, expect, type Page } from "@playwright/test";
 import * as fs from "node:fs/promises";
 import type { Backup } from "../src/features/settings/backup";
+import { nutrientsFor, searchFoods, type FoodDb } from "../src/domain/foodDb";
+import { computePlan } from "../src/domain/nutritionTargets";
 // Signing in lands on Training; routines live under Custom in the bottom bar.
 async function expectRoutinesHome(page: Page) {
   await expect(
@@ -17,7 +19,7 @@ async function expectRoutinesHome(page: Page) {
 // The workout screen hides the bottom bar, so leave through its back link first.
 async function openTab(
   page: Page,
-  destination: "Training" | "Custom" | "Exercises" | "Report" | "Me",
+  destination: "Training" | "Custom" | "Food" | "Exercises" | "Report" | "Me",
 ) {
   const tab = page.getByRole("link", { name: destination, exact: true });
   if (!(await tab.isVisible())) await page.locator("a.back").click();
@@ -1102,6 +1104,7 @@ test("the bottom bar shows on Training and hides on the workout screen", async (
   await expect(bar.getByRole("link")).toHaveText([
     "Training",
     "Custom",
+    "Food",
     "Exercises",
     "Report",
     "Me",
@@ -1148,6 +1151,7 @@ test("main screens fit a 360px phone without sideways scrolling", async ({
     ["/?tab=training", "Training"],
     ["/custom", "Custom"],
     ["/plans/upper-lower", "Upper / Lower"],
+    ["/food/setup", "Nutrition setup"],
     ["/exercises", "Exercises"],
     ["/history", "Your history"],
     ["/me", "Me"],
@@ -1258,4 +1262,153 @@ test("plan dots switch plans, the choice survives tabs, locked days preview read
   ).toHaveCount(0);
   await page.getByRole("link", { name: "← Training" }).click();
   await expect(dots.nth(1)).toHaveAttribute("aria-current", "true");
+});
+
+const shots =
+  "/private/tmp/claude-501/-Users-harshal-ATDS-Gym-Workout-Tracker/d9e43af9-9c60-4be5-8fd9-a0e73af1c5aa/scratchpad";
+
+/** Number inside a "Protein ... 12 / 80 g" style row. */
+async function firstNumber(locator: ReturnType<Page["locator"]>) {
+  return Number(((await locator.innerText()).match(/[\d.]+/) ?? ["NaN"])[0]);
+}
+
+test("food: set up targets, log a typed meal, save a recipe, edit, delete and quick add", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await login(page, `food-${Date.now()}`);
+  const bar = page.getByRole("navigation", { name: "Main navigation" });
+  await bar.getByRole("link", { name: "Food", exact: true }).click();
+  await page.getByRole("link", { name: "Set up nutrition" }).click();
+  await page.getByLabel("Birth year").fill("1990");
+  await page.getByLabel("Height (cm)").fill("165");
+  await page.getByLabel("Weight (kg)").fill("60");
+  await page.getByLabel(/Moderate/).check();
+  const expected = computePlan(
+    {
+      sex: "female",
+      birthYear: 1990,
+      heightCm: 165,
+      weightKg: 60,
+      activity: "moderate",
+      goal: "maintain",
+    },
+    undefined,
+    new Date(),
+  ).macros;
+  await expect(page.getByText(`${expected.kcal} kcal a day`)).toBeVisible();
+  await page.screenshot({ path: `${shots}/food-setup.png`, fullPage: true });
+  await page.getByRole("button", { name: "Save targets" }).click();
+  await expect(page.locator(".ringText")).toContainText(
+    `of ${expected.kcal} kcal`,
+  );
+
+  await page.getByRole("link", { name: "Add food to Lunch" }).click();
+  await expect(bar).toBeHidden();
+  await page
+    .getByLabel("What did you eat?")
+    .fill("200 g chicken breast, 150 g cooked rice, 10 g olive oil");
+  await page.getByRole("button", { name: "Read meal" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Confirm your meal" }),
+  ).toBeVisible();
+  await expect(page.locator(".foodDraft")).toHaveCount(3);
+  await page.screenshot({ path: `${shots}/food-log.png`, fullPage: true });
+
+  // The reader matches the best search hit, so the expectation uses the same dataset and search.
+  const db = JSON.parse(
+    await fs.readFile("public/food/usda-sr-legacy.v1.json", "utf8"),
+  ) as FoodDb;
+  let kcal = 0;
+  let protein = 0;
+  for (const [query, grams] of [
+    ["chicken breast", 200],
+    ["cooked rice", 150],
+    ["olive oil", 10],
+  ] as const) {
+    const food = searchFoods(db, query, 1)[0];
+    const values = nutrientsFor(food, grams);
+    kcal += values.kcal ?? 0;
+    protein += values.protein_g ?? 0;
+  }
+  await page.getByRole("button", { name: "Save as recipe" }).click();
+  await page.getByLabel("Recipe name").fill("Chicken bowl");
+  await page.getByLabel("Servings", { exact: true }).fill("2");
+  await page.getByRole("button", { name: "Save recipe" }).click();
+  await expect(page.getByText("Saved recipe “Chicken bowl”.")).toBeVisible();
+  await page.getByRole("button", { name: "Log meal" }).click();
+
+  await expect(page.locator(".foodEntries li")).toHaveCount(3);
+  const eaten = await firstNumber(page.locator(".ringText strong"));
+  expect(Math.abs(eaten - kcal) / kcal).toBeLessThan(0.05);
+  const proteinRow = page.locator(".foodBar", { hasText: "Protein" });
+  const loggedProtein = await firstNumber(proteinRow.locator(".barValue"));
+  expect(Math.abs(loggedProtein - protein) / protein).toBeLessThan(0.05);
+  await page.getByText("Micronutrients", { exact: true }).click();
+  const potassium = page.locator(".foodMicro", { hasText: "Potassium" });
+  await expect(potassium).toContainText("mg");
+  await expect(potassium).not.toContainText("no data");
+  await page.screenshot({ path: `${shots}/food-today.png`, fullPage: true });
+
+  // Log one serving of the saved recipe for dinner.
+  await page.getByRole("link", { name: "Add food to Dinner" }).click();
+  await page.getByRole("button", { name: "Recipes" }).click();
+  await page.getByRole("button", { name: "Log Chicken bowl" }).click();
+  const dinner = page.getByRole("region", { name: "Dinner" });
+  await expect(
+    dinner.getByRole("button", { name: "Edit Chicken bowl" }),
+  ).toContainText("1 serving");
+  const afterRecipe = await firstNumber(page.locator(".ringText strong"));
+  expect(Math.abs(afterRecipe - kcal * 1.5) / (kcal * 1.5)).toBeLessThan(0.05);
+
+  // Change the amount, then delete the entry.
+  await dinner.getByRole("button", { name: "Edit Chicken bowl" }).click();
+  await page.getByLabel("Amount (g)").fill("100");
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(
+    dinner.getByRole("button", { name: "Edit Chicken bowl" }),
+  ).toContainText("0.6 servings");
+  await dinner.getByRole("button", { name: "Edit Chicken bowl" }).click();
+  await page.getByRole("button", { name: "Delete", exact: true }).click();
+  await page.getByRole("button", { name: "Confirm delete" }).click();
+  await expect(dinner.getByRole("button", { name: /Edit/ })).toHaveCount(0);
+
+  // Quick add.
+  await page.getByRole("link", { name: "Add food to Snacks" }).click();
+  await page.getByText("Quick add", { exact: true }).click();
+  await page.getByLabel("Calories (kcal)").fill("250");
+  await page.getByRole("button", { name: "Add", exact: true }).click();
+  const snacks = page.getByRole("region", { name: "Snacks" });
+  await expect(snacks).toContainText("250 kcal");
+  const total = await firstNumber(page.locator(".ringText strong"));
+  expect(Math.abs(total - (kcal + 250)) / (kcal + 250)).toBeLessThan(0.05);
+
+  await page.getByRole("button", { name: "Previous day" }).click();
+  await expect(page.getByText("Yesterday")).toBeVisible();
+  await expect(page.locator(".foodEntries")).toHaveCount(0);
+});
+
+test("food: six-item bottom bar and food screens fit 360px", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await login(page, `food-bar-${Date.now()}`);
+  const bar = page.getByRole("navigation", { name: "Main navigation" });
+  await expect(bar.getByRole("link")).toHaveCount(6);
+  for (const path of ["/food", "/food/setup", "/food/log?meal=lunch"]) {
+    await page.goto(path);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    );
+    expect(overflow, path).toBeLessThanOrEqual(0);
+  }
+  await page.goto("/");
+  const widths = await bar.getByRole("link").evaluateAll((links) =>
+    links.map((link) => ({
+      clipped: link.scrollWidth > link.clientWidth,
+      right: link.getBoundingClientRect().right,
+    })),
+  );
+  expect(widths.every((link) => !link.clipped && link.right <= 360)).toBe(true);
 });

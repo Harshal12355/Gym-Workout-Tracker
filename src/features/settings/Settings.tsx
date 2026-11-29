@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { toUnit, type Unit } from "../../domain/workout";
 import { buildBackup, downloadBackup, type Backup } from "./backup";
 import {
@@ -19,7 +20,14 @@ function describeRestore(result: RestoreResult): string {
   const skippedActive = result.sessionsActive
     ? ` ${count(result.sessionsActive, "in-progress workout")} skipped.`
     : "";
-  return `Restored ${count(result.routinesRestored, "routine")} and ${count(result.sessionsRestored, "workout")}. Already in your account: ${count(result.routinesExisting, "routine")}, ${count(result.sessionsExisting, "workout")}.${skippedActive}`;
+  const food =
+    result.entriesRestored ||
+    result.entriesExisting ||
+    result.recipesRestored ||
+    result.recipesExisting
+      ? ` Food: restored ${count(result.entriesRestored, "entry").replace("entrys", "entries")} and ${count(result.recipesRestored, "recipe")}; already there: ${count(result.entriesExisting, "entry").replace("entrys", "entries")}, ${count(result.recipesExisting, "recipe")}.`
+      : "";
+  return `Restored ${count(result.routinesRestored, "routine")} and ${count(result.sessionsRestored, "workout")}. Already in your account: ${count(result.routinesExisting, "routine")}, ${count(result.sessionsExisting, "workout")}.${skippedActive}${food}`;
 }
 
 const maxBackupBytes = 20 * 1024 * 1024;
@@ -130,6 +138,13 @@ export function Settings({ uid }: { uid: string }) {
         <p className="hint">Existing routines keep their unit.</p>
       </section>
       <TrainingProfile uid={uid} />
+      <section className="settingsSection">
+        <h2>Nutrition targets</h2>
+        <p>Set your daily calorie and macro targets for the Food tab.</p>
+        <Link className="button secondary" to="/food/setup">
+          Nutrition setup
+        </Link>
+      </section>
       <section className="settingsSection">
         <h2>Backup</h2>
         <p>Download every routine and workout as a JSON file.</p>

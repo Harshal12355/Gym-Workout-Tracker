@@ -45,7 +45,7 @@ if (!config.apiKey || !config.projectId || !config.authDomain || !config.appId)
   throw new Error(
     "Firebase web configuration is incomplete. Check .env.local.",
   );
-const app = initializeApp(config);
+export const app = initializeApp(config);
 // App Check stays off until a reCAPTCHA Enterprise site key is configured.
 const appCheckSiteKey = import.meta.env.VITE_APPCHECK_SITE_KEY;
 if (!emulatorMode && appCheckSiteKey)

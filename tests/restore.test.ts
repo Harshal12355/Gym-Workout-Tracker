@@ -255,3 +255,67 @@ describe("parseBackup", () => {
     expect(() => parseBackup(text)).toThrow(/^.{0,120}$/);
   });
 });
+
+describe("parseBackup nutrition", () => {
+  const entry = {
+    id: "f1",
+    date: "2026-03-05",
+    meal: "lunch",
+    name: "Oats",
+    source: "usda",
+    ref: "1",
+    grams: 40,
+    nutrients: { kcal: 150 },
+    createdAt: 1000,
+  };
+  const recipe = {
+    id: "r1",
+    name: "Stew",
+    ingredients: [{ fdcId: "1", name: "Beef", grams: 300 }],
+    servings: 4,
+    per100g: { kcal: 120 },
+    updatedAt: 1000,
+  };
+  const settings = {
+    sex: "female",
+    birthYear: 1990,
+    heightCm: 165,
+    weightKg: 60,
+    activity: "light",
+    goal: "maintain",
+    rate: null,
+    targets: null,
+    updatedAt: 1000,
+  };
+  const withNutrition = (nutrition: unknown) =>
+    parseBackup(JSON.stringify({ ...backup(), nutrition }));
+  const full = { settings, entries: [entry], recipes: [recipe] };
+  it("keeps a valid nutrition section and accepts old backups without one", () => {
+    expect(withNutrition(full).nutrition).toEqual(full);
+    expect(parseBackup(JSON.stringify(backup())).nutrition).toBeUndefined();
+    expect(
+      withNutrition({ settings: null, entries: [], recipes: [] }).nutrition,
+    ).toEqual({ settings: null, entries: [], recipes: [] });
+  });
+  it.each([
+    ["an invalid entry", { ...full, entries: [{ ...entry, grams: -1 }] }],
+    [
+      "an entry with an unknown key",
+      { ...full, entries: [{ ...entry, x: 1 }] },
+    ],
+    [
+      "an entry id that is a path",
+      { ...full, entries: [{ ...entry, id: "a/b" }] },
+    ],
+    ["a repeated entry id", { ...full, entries: [entry, entry] }],
+    ["an invalid recipe", { ...full, recipes: [{ ...recipe, servings: 0 }] }],
+    ["invalid settings", { ...full, settings: { ...settings, weightKg: 1 } }],
+    [
+      "settings for a minor",
+      { ...full, settings: { ...settings, birthYear: 2020 } },
+    ],
+    ["a missing list", { settings: null, entries: [] }],
+  ])("rejects %s", (_name, nutrition) => {
+    expect(() => withNutrition(nutrition)).toThrow();
+  });
+});

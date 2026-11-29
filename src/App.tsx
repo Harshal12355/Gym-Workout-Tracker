@@ -14,8 +14,10 @@ import {
   LayoutGrid,
   LogOut,
   Pencil,
+  Utensils,
   User as UserIcon,
 } from "lucide-react";
+import { loadFoodDb } from "./domain/foodDb";
 import { auth, emulatorMode, signOutAndClear } from "./lib/firebase";
 import { Login } from "./features/auth/Login";
 import { Workouts } from "./features/plans/Workouts";
@@ -28,6 +30,9 @@ import { RoutineEditor } from "./features/routines/RoutineEditor";
 import { Workout } from "./features/session/Workout";
 import { ExerciseDetail } from "./features/catalog/ExerciseDetail";
 import { Tools } from "./features/tools/Tools";
+import { Food } from "./features/food/Food";
+import { FoodLog } from "./features/food/FoodLog";
+import { FoodSetup } from "./features/food/FoodSetup";
 import { Settings } from "./features/settings/Settings";
 import { RecoveryPanel } from "./components/RecoveryPanel";
 import styles from "./App.module.css";
@@ -94,6 +99,12 @@ const destinations = [
     paths: ["/custom", "/routines", "/session"],
   },
   {
+    to: "/food",
+    label: "Food",
+    Icon: Utensils,
+    paths: ["/food"],
+  },
+  {
     to: "/exercises",
     label: "Exercises",
     Icon: LayoutGrid,
@@ -133,9 +144,21 @@ function Shell({
   onSignOut: () => void;
 }) {
   const { pathname } = useLocation();
-  // Logging a set and editing a routine are full screen on phones, so the bottom bar steps aside.
+  // Fetch the food list while idle so the service worker has it cached before the first offline meal.
+  useEffect(() => {
+    const warm = () => void loadFoodDb().catch(() => undefined);
+    if (typeof window.requestIdleCallback === "function") {
+      const id = window.requestIdleCallback(warm);
+      return () => window.cancelIdleCallback(id);
+    }
+    const id = window.setTimeout(warm, 2000);
+    return () => window.clearTimeout(id);
+  }, []);
+  // Logging a set, editing a routine and adding food are full screen on phones, so the bottom bar steps aside.
   const logging =
-    pathname.startsWith("/session/") || pathname.startsWith("/routines/");
+    pathname.startsWith("/session/") ||
+    pathname.startsWith("/routines/") ||
+    pathname.startsWith("/food/log");
   return (
     <div className={`${styles.shell} ${logging ? styles.logging : ""}`}>
       <aside className={styles.sidebar}>
@@ -214,6 +237,12 @@ function Shell({
                 element={<RoutineEditor uid={user.uid} />}
               />
               <Route path="/session/:id" element={<Workout uid={user.uid} />} />
+              <Route path="/food" element={<Food uid={user.uid} />} />
+              <Route
+                path="/food/setup"
+                element={<FoodSetup uid={user.uid} />}
+              />
+              <Route path="/food/log" element={<FoodLog uid={user.uid} />} />
               <Route path="/exercises" element={<Exercises uid={user.uid} />} />
               <Route
                 path="/exercise/:catalogId"
