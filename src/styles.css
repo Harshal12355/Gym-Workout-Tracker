@@ -506,7 +506,7 @@ small {
   accent-color: var(--accent);
 }
 /* Exercise how-to link (opens a YouTube search in a new tab). */
-.sessionExercise .howToLink {
+.howToLink {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -982,6 +982,136 @@ button.previousSet:hover:not(:disabled) {
   .recordList {
     grid-template-columns: 1fr;
   }
+}
+
+/* Exercise detail: photos stack when the column is too narrow for two side by side. */
+.exercisePhotos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: 8px;
+  margin: 24px 0;
+}
+.exercisePhotos img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+.chipGroups {
+  display: grid;
+  gap: 12px;
+}
+.chipGroup h3 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.chips,
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.chips li,
+.badges li {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent-light);
+  color: var(--accent);
+  font-size: 13px;
+  text-transform: capitalize;
+}
+.badges {
+  margin: 16px 0 0;
+}
+.exerciseSteps {
+  padding-left: 24px;
+  margin: 12px 0 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.exerciseSteps li + li {
+  margin-top: 10px;
+}
+.exerciseHistory {
+  margin-top: 40px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.historyStats {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px 16px;
+  margin: 16px 0 0;
+}
+.historyStats > div {
+  display: contents;
+}
+.historyStats dt {
+  color: var(--muted);
+  font-size: 13px;
+}
+.historyStats dd {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 650;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Exercise info dialog: the header holds Close, and only the body scrolls. */
+.exerciseNameButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+dialog.exerciseDialog {
+  display: flex;
+  flex-direction: column;
+  width: min(640px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+}
+dialog.exerciseDialog:not([open]) {
+  display: none;
+}
+dialog.exerciseDialog::backdrop {
+  background: rgb(32 43 49 / 0.45);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.exerciseDialogBar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.exerciseDialogBody {
+  min-height: 0;
+  padding: 20px;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+}
+.exerciseDialogBody h2 {
+  margin-top: 0;
 }
 
 .srOnly {

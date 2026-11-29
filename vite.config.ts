@@ -24,6 +24,23 @@ export default defineConfig({
       workbox: {
         globPatterns: ["**/*.{js,css,html,svg,woff2,ttf}"],
         navigateFallbackDenylist: [/^\/__/],
+        // Photos are cached on first view rather than precached, so the install stays small.
+        runtimeCaching: [
+          {
+            urlPattern: ({ url, sameOrigin }) =>
+              sameOrigin && url.pathname.startsWith("/exercise-images/"),
+            handler: "CacheFirst",
+            options: {
+              cacheName: "exercise-images",
+              expiration: {
+                maxEntries: 400,
+                maxAgeSeconds: 90 * 24 * 60 * 60,
+              },
+              // Only successful responses are stored, so a missing photo is never cached.
+              cacheableResponse: { statuses: [200] },
+            },
+          },
+        ],
       },
     }),
   ],

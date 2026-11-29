@@ -231,6 +231,29 @@ await writeFile(
   `${JSON.stringify(map, null, 2)}\n`,
 );
 
+// Only mapped exercises ship; the app never imports the full Free Exercise DB.
+const content = Object.fromEntries(
+  Object.entries(map).map(([ourId, { fedbId }]) => {
+    const entry = fedbById.get(fedbId);
+    return [
+      ourId,
+      {
+        level: entry.level ?? null,
+        mechanic: entry.mechanic ?? null,
+        force: entry.force ?? null,
+        primaryMuscles: entry.primaryMuscles,
+        secondaryMuscles: entry.secondaryMuscles,
+        instructions: entry.instructions,
+        images: entry.images.map((image) => `/exercise-images/${image}`),
+      },
+    ];
+  }),
+);
+await writeFile(
+  "catalog/exercise-content.json",
+  `${JSON.stringify(content)}\n`,
+);
+
 const quote = (value) => `"${String(value ?? "").replaceAll('"', '""')}"`;
 const rows = Object.entries(map)
   .map(([ourId, entry]) => ({

@@ -17,6 +17,7 @@ import { RoutineEditor } from "./features/routines/RoutineEditor";
 import { Workout } from "./features/session/Workout";
 import { History } from "./features/history/History";
 import { Records } from "./features/records/Records";
+import { ExerciseDetail } from "./features/catalog/ExerciseDetail";
 import { Frequency } from "./features/frequency/Frequency";
 import { Tools } from "./features/tools/Tools";
 import { Settings } from "./features/settings/Settings";
@@ -148,6 +149,10 @@ export function App() {
                 />
                 <Route path="/history" element={<History uid={user.uid} />} />
                 <Route path="/records" element={<Records uid={user.uid} />} />
+                <Route
+                  path="/exercise/:catalogId"
+                  element={<ExerciseDetail uid={user.uid} />}
+                />
                 <Route
                   path="/frequency"
                   element={<Frequency uid={user.uid} />}

@@ -96,7 +96,9 @@ export function Records({ uid }: { uid: string }) {
       <div className="recordList">
         {records.map((record) => (
           <article key={record.catalogId} className="record">
-            <h2>{record.name}</h2>
+            <h2>
+              <Link to={`/exercise/${record.catalogId}`}>{record.name}</Link>
+            </h2>
             <dl>
               <div>
                 <dt>Heaviest set</dt>

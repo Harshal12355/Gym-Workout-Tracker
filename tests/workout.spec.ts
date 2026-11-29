@@ -849,3 +849,102 @@ test("deleting the account erases routines and history", async ({ page }) => {
   await page.getByRole("link", { name: "History", exact: true }).click();
   await expect(page.getByText("Doomed day")).toHaveCount(0);
 });
+
+test("exercise dialog opens from the routine editor and keeps the draft", async ({
+  page,
+}) => {
+  await login(page, `dialog-${Date.now()}`);
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.getByRole("link", { name: "Create routine" }).click();
+  await page.getByLabel("Routine name").fill("Draft routine");
+  await page.getByLabel("Search exercises").fill("Bench Press · Barbell");
+  const trigger = page.getByRole("button", {
+    name: "Bench Press · Barbell",
+    exact: true,
+  });
+  await trigger.click();
+  const dialog = page.getByRole("dialog", { name: "Bench Press · Barbell" });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator(".exercisePhotos img")).toHaveCount(2);
+  expect(
+    await dialog.locator(".exerciseSteps > li").count(),
+  ).toBeGreaterThanOrEqual(3);
+  const overflows = await page.evaluate(
+    () => document.documentElement.scrollWidth > window.innerWidth,
+  );
+  expect(overflows).toBe(false);
+  await dialog.getByRole("button", { name: "Close", exact: true }).click();
+  await expect(dialog).toBeHidden();
+  await expect(page.getByLabel("Routine name")).toHaveValue("Draft routine");
+  await expect(trigger).toBeFocused();
+
+  await trigger.click();
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(page.getByLabel("Routine name")).toHaveValue("Draft routine");
+  await expect(trigger).toBeFocused();
+
+  await trigger.click();
+  await expect(dialog).toBeVisible();
+  // The top-left corner is outside the centred dialog, so it is the backdrop.
+  await page.mouse.click(5, 5);
+  await expect(dialog).toBeHidden();
+  await expect(page.getByLabel("Routine name")).toHaveValue("Draft routine");
+});
+
+async function startRoutineWith(page: Page, routine: string, exercise: string) {
+  await page.getByRole("link", { name: "Create routine" }).click();
+  await page.getByLabel("Routine name").fill(routine);
+  await page.getByLabel("Search exercises").fill(exercise);
+  await page
+    .getByRole("button", { name: `Add ${exercise}`, exact: true })
+    .click();
+  await page.getByRole("button", { name: "Save routine", exact: true }).click();
+  await expect(
+    page.getByRole("heading", { name: "Your routines" }),
+  ).toBeVisible();
+  await page
+    .getByRole("button", { name: `Start ${routine}`, exact: true })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: routine, exact: true }),
+  ).toBeVisible();
+}
+
+test("workout dialog shows photos and steps for a mapped exercise", async ({
+  page,
+}) => {
+  await login(page, `workout-dialog-${Date.now()}`);
+  await startRoutineWith(page, "Press day", "Bench Press · Barbell");
+  const trigger = page.getByRole("button", {
+    name: "Bench Press · Barbell",
+    exact: true,
+  });
+  await trigger.click();
+  const dialog = page.getByRole("dialog", { name: "Bench Press · Barbell" });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator(".exercisePhotos img")).toHaveCount(2);
+  await expect(dialog.getByText("Your history")).toHaveCount(0);
+  await dialog.getByRole("button", { name: "Close", exact: true }).click();
+  await expect(dialog).toBeHidden();
+  await expect(trigger).toBeFocused();
+});
+
+test("workout dialog shows the fallback for an exercise without photos", async ({
+  page,
+}) => {
+  await login(page, `workout-fallback-${Date.now()}`);
+  await startRoutineWith(page, "Hydrant day", "Fire Hydrant");
+  await page.getByRole("button", { name: "Fire Hydrant", exact: true }).click();
+  const dialog = page.getByRole("dialog", { name: "Fire Hydrant" });
+  await expect(dialog).toBeVisible();
+  await expect(
+    dialog.getByText("No photos or steps for this exercise yet."),
+  ).toBeVisible();
+  await expect(
+    dialog.getByRole("link", { name: /How to do it/ }),
+  ).toHaveAttribute("href", /youtube\.com\/results/);
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+});

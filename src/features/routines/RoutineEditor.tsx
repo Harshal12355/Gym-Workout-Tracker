@@ -289,6 +289,7 @@ export function RoutineEditor({ uid }: { uid: string }) {
           )}
         </section>
         <CatalogPicker
+          uid={uid}
           profile={profile}
           onAdd={(exercise) => {
             if (exercises.length >= 50) {

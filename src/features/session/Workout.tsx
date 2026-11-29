@@ -6,6 +6,12 @@ import { useRows } from "../../lib/data";
 import { deviceId } from "../../lib/firebase";
 import { SyncStatus } from "../../components/SyncStatus";
 import { SetRow } from "./SetRow";
+import {
+  exerciseContent,
+  findCatalogExercise,
+  howToUrl,
+} from "../../domain/exerciseContent";
+import { ExerciseDialog, type OpenExercise } from "../catalog/ExerciseDialog";
 import { usePreviousSets } from "./usePreviousSets";
 import { saveSet, updateSession, takeOverSession } from "./api";
 import {
@@ -31,11 +37,6 @@ import {
   type Unit,
 } from "../../domain/workout";
 
-function howToUrl(exerciseName: string): string {
-  const query = encodeURIComponent(`${exerciseName} exercise form`);
-  return `https://www.youtube.com/results?search_query=${query}`;
-}
-
 export function Workout({ uid }: { uid: string }) {
   const { id = "" } = useParams();
   const sessions = useRows<Session>(`users/${uid}/sessions`),
@@ -47,7 +48,8 @@ export function Workout({ uid }: { uid: string }) {
   const [now, setNow] = useState(() => Date.now()),
     [error, setError] = useState(""),
     [discarding, setDiscarding] = useState(false),
-    [restAlert, setRestAlert] = useState(readRestAlertSettings);
+    [restAlert, setRestAlert] = useState(readRestAlertSettings),
+    [opened, setOpened] = useState<OpenExercise | null>(null);
   const session = sessions.rows.find(
     (row) => row.id === id && row.status !== "restoring",
   );
@@ -146,6 +148,9 @@ export function Workout({ uid }: { uid: string }) {
   }
   return (
     <>
+      {opened && (
+        <ExerciseDialog {...opened} uid={uid} onClose={() => setOpened(null)} />
+      )}
       <Link className="back" to={finished ? "/history" : "/"}>
         ← {finished ? "History" : "Routines"}
       </Link>
@@ -300,19 +305,39 @@ export function Workout({ uid }: { uid: string }) {
             exercise,
             session.unit,
           );
+          const catalogExercise = findCatalogExercise(exercise.catalogId);
           return (
             <section className="sessionExercise" key={exercise.id}>
-              <h2>{exercise.name}</h2>
+              <h2>
+                {catalogExercise ? (
+                  <button
+                    type="button"
+                    className="exerciseNameButton"
+                    onClick={(event) =>
+                      setOpened({
+                        exercise: catalogExercise,
+                        trigger: event.currentTarget,
+                      })
+                    }
+                  >
+                    {exercise.name}
+                  </button>
+                ) : (
+                  exercise.name
+                )}
+              </h2>
               {/* We have no rights to the reference app's instructions or videos, so this links to a public search. */}
-              <a
-                className="howToLink"
-                href={howToUrl(exercise.name)}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`How to do it: ${exercise.name} (opens YouTube search)`}
-              >
-                How to do it
-              </a>
+              {!exerciseContent(exercise.catalogId) && (
+                <a
+                  className="howToLink"
+                  href={howToUrl(exercise.name)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`How to do it: ${exercise.name} (opens YouTube search)`}
+                >
+                  How to do it
+                </a>
+              )}
               <p className="hint">
                 {exercise.targetSets} sets · {exercise.targetReps} reps ·{" "}
                 {next
