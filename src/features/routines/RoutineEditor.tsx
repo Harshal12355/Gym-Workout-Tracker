@@ -24,6 +24,7 @@ import {
   type RoutineExercise,
 } from "../../domain/workout";
 import { readDefaultUnit } from "../settings/preferences";
+import { goalTargets, parseProfile, useProfile } from "../settings/profile";
 export function RoutineEditor({ uid }: { uid: string }) {
   const { id } = useParams(),
     navigate = useNavigate();
@@ -40,6 +41,11 @@ export function RoutineEditor({ uid }: { uid: string }) {
     [busy, setBusy] = useState(false),
     [error, setError] = useState("");
   const saving = useRef(false);
+  const loadedProfile = useProfile(uid);
+  // Without a readable profile, fall back to the defaults rather than blocking edits.
+  const profile = loadedProfile.error
+    ? parseProfile(undefined)
+    : loadedProfile.profile;
   useEffect(() => {
     if (!id) return;
     let cancelled = false;
@@ -283,11 +289,14 @@ export function RoutineEditor({ uid }: { uid: string }) {
           )}
         </section>
         <CatalogPicker
+          profile={profile}
           onAdd={(exercise) => {
             if (exercises.length >= 50) {
               setError("A routine can contain up to 50 exercises.");
               return;
             }
+            if (!profile) return;
+            const targets = goalTargets[profile.goal];
             setExercises([
               ...exercises,
               {
@@ -296,8 +305,8 @@ export function RoutineEditor({ uid }: { uid: string }) {
                 name: exercise.name,
                 order: exercises.length,
                 targetSets: 3,
-                targetReps: 10,
-                restSeconds: 90,
+                targetReps: targets.reps,
+                restSeconds: targets.restSeconds,
               },
             ]);
           }}
