@@ -1,8 +1,12 @@
-import { useRef, useState } from "react";
-import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
-import { useRows } from "../../lib/data";
+import { useState } from "react";
+import {
+  Link,
+  useLocation,
+  useNavigate,
+  useParams,
+  useSearchParams,
+} from "react-router-dom";
 import { reportWriteError } from "../../lib/errors";
-import { beginSession } from "../session/api";
 import { saveRoutine } from "../routines/api";
 import { readDefaultUnit } from "../settings/preferences";
 import { useProfile } from "../settings/profile";
@@ -14,7 +18,8 @@ import {
   type Program,
   type ProgramDay,
 } from "../../domain/programs";
-import type { Exercise, Session } from "../../domain/workout";
+import type { Exercise } from "../../domain/workout";
+import { useStartWorkout } from "./useStartWorkout";
 import { howItWorks, planRoutine, restText, swapFor } from "./plans";
 
 export function ProgramPage({ uid }: { uid: string }) {
@@ -22,41 +27,31 @@ export function ProgramPage({ uid }: { uid: string }) {
   const program = findProgram(programId);
   const navigate = useNavigate();
   const from = (useLocation().state as { from?: string } | null)?.from ?? "";
-  const starting = useRef(false);
-  const sessions = useRows<Session>(`users/${uid}/sessions`, "startedAt");
+  const [params] = useSearchParams();
+  // A 30-day plan opens its locked and finished days read-only, so they cannot be done outside the plan.
+  const preview = params.get("preview") === "1";
+  const {
+    start: begin,
+    active,
+    setError,
+    error,
+    loading,
+  } = useStartWorkout(uid);
   const owned = useProfile(uid).profile?.equipment ?? [];
-  const [dayId, setDayId] = useState(""),
-    [opened, setOpened] = useState<OpenExercise | null>(null),
-    [error, setError] = useState("");
+  const [dayId, setDayId] = useState(params.get("day") ?? ""),
+    [opened, setOpened] = useState<OpenExercise | null>(null);
   if (!program)
     return (
       <>
         <Link className="back" to={`/${from}`}>
-          ← Workouts
+          ← Training
         </Link>
         <p role="status">This plan does not exist.</p>
       </>
     );
   const day = program.days.find((item) => item.id === dayId) ?? program.days[0];
-  const active = sessions.rows.some((session) => session.status === "active");
   function start(program: Program, day: ProgramDay) {
-    if (starting.current) return;
-    starting.current = true;
-    setError("");
-    try {
-      const result = beginSession(
-        uid,
-        planRoutine(program, day, readDefaultUnit(), Date.now()),
-        programDayToRoutineExercises(day),
-      );
-      void result.saved.catch(reportWriteError);
-      navigate(`/session/${result.id}`);
-    } catch (cause) {
-      starting.current = false;
-      setError(
-        cause instanceof Error ? cause.message : "Unable to start workout.",
-      );
-    }
+    begin(planRoutine(program, day, readDefaultUnit(), Date.now()), day);
   }
 
   function saveAsRoutine(program: Program, day: ProgramDay) {
@@ -86,14 +81,14 @@ export function ProgramPage({ uid }: { uid: string }) {
         <ExerciseDialog {...opened} uid={uid} onClose={() => setOpened(null)} />
       )}
       <Link className="back" to={`/${from}`}>
-        ← Workouts
+        ← Training
       </Link>
       <h1>{program.name}</h1>
       <p>{program.summary}</p>
       <p className="howItWorks">
         <strong>How it works.</strong> {howItWorks(program)}
       </p>
-      {program.days.length > 1 && (
+      {program.days.length > 1 && !preview && (
         <div className="segmented" role="group" aria-label="Days">
           {program.days.map((item) => (
             <button
@@ -112,23 +107,25 @@ export function ProgramPage({ uid }: { uid: string }) {
           {error}
         </p>
       )}
-      <div className="actions planActions">
-        <button
-          type="button"
-          disabled={active || sessions.loading}
-          onClick={() => start(program, day)}
-        >
-          Start
-        </button>
-        <button
-          type="button"
-          className="secondary"
-          onClick={() => saveAsRoutine(program, day)}
-        >
-          Save as routine
-        </button>
-      </div>
-      {active && (
+      {!preview && (
+        <div className="actions planActions">
+          <button
+            type="button"
+            disabled={Boolean(active) || loading}
+            onClick={() => start(program, day)}
+          >
+            Start
+          </button>
+          <button
+            type="button"
+            className="secondary"
+            onClick={() => saveAsRoutine(program, day)}
+          >
+            Save as routine
+          </button>
+        </div>
+      )}
+      {active && !preview && (
         <p className="hint">
           Finish your current workout before starting another.
         </p>

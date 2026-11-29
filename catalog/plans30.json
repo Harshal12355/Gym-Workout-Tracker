@@ -1,0 +1,588 @@
+{
+ "version": 1,
+ "plans": [
+  {
+   "id": "build-muscle",
+   "name": "Build Muscle",
+   "summary": "Push, pull and legs, then upper and lower, with two rest days every week.",
+   "cover": "/exercise-images/Barbell_Bench_Press_-_Medium_Grip/0.jpg",
+   "days": [
+    {
+     "day": 1,
+     "programId": "push-pull-legs",
+     "dayId": "push"
+    },
+    {
+     "day": 2,
+     "programId": "push-pull-legs",
+     "dayId": "pull"
+    },
+    {
+     "day": 3,
+     "programId": "push-pull-legs",
+     "dayId": "legs"
+    },
+    {
+     "day": 4,
+     "rest": true
+    },
+    {
+     "day": 5,
+     "programId": "upper-lower",
+     "dayId": "upper"
+    },
+    {
+     "day": 6,
+     "programId": "upper-lower",
+     "dayId": "lower"
+    },
+    {
+     "day": 7,
+     "rest": true
+    },
+    {
+     "day": 8,
+     "programId": "push-pull-legs",
+     "dayId": "push"
+    },
+    {
+     "day": 9,
+     "programId": "push-pull-legs",
+     "dayId": "pull"
+    },
+    {
+     "day": 10,
+     "programId": "push-pull-legs",
+     "dayId": "legs"
+    },
+    {
+     "day": 11,
+     "rest": true
+    },
+    {
+     "day": 12,
+     "programId": "upper-lower",
+     "dayId": "upper"
+    },
+    {
+     "day": 13,
+     "programId": "upper-lower",
+     "dayId": "lower"
+    },
+    {
+     "day": 14,
+     "rest": true
+    },
+    {
+     "day": 15,
+     "programId": "push-pull-legs",
+     "dayId": "push"
+    },
+    {
+     "day": 16,
+     "programId": "push-pull-legs",
+     "dayId": "pull"
+    },
+    {
+     "day": 17,
+     "programId": "push-pull-legs",
+     "dayId": "legs"
+    },
+    {
+     "day": 18,
+     "rest": true
+    },
+    {
+     "day": 19,
+     "programId": "upper-lower",
+     "dayId": "upper"
+    },
+    {
+     "day": 20,
+     "programId": "upper-lower",
+     "dayId": "lower"
+    },
+    {
+     "day": 21,
+     "rest": true
+    },
+    {
+     "day": 22,
+     "programId": "push-pull-legs",
+     "dayId": "push"
+    },
+    {
+     "day": 23,
+     "programId": "push-pull-legs",
+     "dayId": "pull"
+    },
+    {
+     "day": 24,
+     "programId": "push-pull-legs",
+     "dayId": "legs"
+    },
+    {
+     "day": 25,
+     "rest": true
+    },
+    {
+     "day": 26,
+     "programId": "upper-lower",
+     "dayId": "upper"
+    },
+    {
+     "day": 27,
+     "programId": "upper-lower",
+     "dayId": "lower"
+    },
+    {
+     "day": 28,
+     "rest": true
+    },
+    {
+     "day": 29,
+     "programId": "push-pull-legs",
+     "dayId": "push"
+    },
+    {
+     "day": 30,
+     "programId": "push-pull-legs",
+     "dayId": "pull"
+    }
+   ]
+  },
+  {
+   "id": "get-stronger",
+   "name": "Get Stronger",
+   "summary": "Heavy 5\u00d75 lifts on alternating days, an abs day and a full rest day each week.",
+   "cover": "/exercise-images/Barbell_Squat/0.jpg",
+   "days": [
+    {
+     "day": 1,
+     "programId": "5x5-strength-a",
+     "dayId": "a"
+    },
+    {
+     "day": 2,
+     "rest": true
+    },
+    {
+     "day": 3,
+     "programId": "5x5-strength-b",
+     "dayId": "b"
+    },
+    {
+     "day": 4,
+     "rest": true
+    },
+    {
+     "day": 5,
+     "programId": "5x5-strength-a",
+     "dayId": "a"
+    },
+    {
+     "day": 6,
+     "programId": "abs",
+     "dayId": "abs"
+    },
+    {
+     "day": 7,
+     "rest": true
+    },
+    {
+     "day": 8,
+     "programId": "5x5-strength-b",
+     "dayId": "b"
+    },
+    {
+     "day": 9,
+     "rest": true
+    },
+    {
+     "day": 10,
+     "programId": "5x5-strength-a",
+     "dayId": "a"
+    },
+    {
+     "day": 11,
+     "rest": true
+    },
+    {
+     "day": 12,
+     "programId": "5x5-strength-b",
+     "dayId": "b"
+    },
+    {
+     "day": 13,
+     "programId": "abs",
+     "dayId": "abs"
+    },
+    {
+     "day": 14,
+     "rest": true
+    },
+    {
+     "day": 15,
+     "programId": "5x5-strength-a",
+     "dayId": "a"
+    },
+    {
+     "day": 16,
+     "rest": true
+    },
+    {
+     "day": 17,
+     "programId": "5x5-strength-b",
+     "dayId": "b"
+    },
+    {
+     "day": 18,
+     "rest": true
+    },
+    {
+     "day": 19,
+     "programId": "5x5-strength-a",
+     "dayId": "a"
+    },
+    {
+     "day": 20,
+     "programId": "abs",
+     "dayId": "abs"
+    },
+    {
+     "day": 21,
+     "rest": true
+    },
+    {
+     "day": 22,
+     "programId": "5x5-strength-b",
+     "dayId": "b"
+    },
+    {
+     "day": 23,
+     "rest": true
+    },
+    {
+     "day": 24,
+     "programId": "5x5-strength-a",
+     "dayId": "a"
+    },
+    {
+     "day": 25,
+     "rest": true
+    },
+    {
+     "day": 26,
+     "programId": "5x5-strength-b",
+     "dayId": "b"
+    },
+    {
+     "day": 27,
+     "programId": "abs",
+     "dayId": "abs"
+    },
+    {
+     "day": 28,
+     "rest": true
+    },
+    {
+     "day": 29,
+     "programId": "5x5-strength-a",
+     "dayId": "a"
+    },
+    {
+     "day": 30,
+     "rest": true
+    }
+   ]
+  },
+  {
+   "id": "lean-and-toned",
+   "name": "Lean & Toned",
+   "summary": "Four lighter sessions a week: full body, legs and glutes, and core.",
+   "cover": "/exercise-images/Bodyweight_Squat/0.jpg",
+   "days": [
+    {
+     "day": 1,
+     "programId": "full-body",
+     "dayId": "full"
+    },
+    {
+     "day": 2,
+     "rest": true
+    },
+    {
+     "day": 3,
+     "programId": "legs-and-glutes",
+     "dayId": "legs-glutes"
+    },
+    {
+     "day": 4,
+     "rest": true
+    },
+    {
+     "day": 5,
+     "programId": "full-body",
+     "dayId": "full"
+    },
+    {
+     "day": 6,
+     "programId": "abs",
+     "dayId": "abs"
+    },
+    {
+     "day": 7,
+     "rest": true
+    },
+    {
+     "day": 8,
+     "programId": "full-body",
+     "dayId": "full"
+    },
+    {
+     "day": 9,
+     "rest": true
+    },
+    {
+     "day": 10,
+     "programId": "legs-and-glutes",
+     "dayId": "legs-glutes"
+    },
+    {
+     "day": 11,
+     "rest": true
+    },
+    {
+     "day": 12,
+     "programId": "full-body",
+     "dayId": "full"
+    },
+    {
+     "day": 13,
+     "programId": "abs",
+     "dayId": "abs"
+    },
+    {
+     "day": 14,
+     "rest": true
+    },
+    {
+     "day": 15,
+     "programId": "full-body",
+     "dayId": "full"
+    },
+    {
+     "day": 16,
+     "rest": true
+    },
+    {
+     "day": 17,
+     "programId": "legs-and-glutes",
+     "dayId": "legs-glutes"
+    },
+    {
+     "day": 18,
+     "rest": true
+    },
+    {
+     "day": 19,
+     "programId": "full-body",
+     "dayId": "full"
+    },
+    {
+     "day": 20,
+     "programId": "abs",
+     "dayId": "abs"
+    },
+    {
+     "day": 21,
+     "rest": true
+    },
+    {
+     "day": 22,
+     "programId": "full-body",
+     "dayId": "full"
+    },
+    {
+     "day": 23,
+     "rest": true
+    },
+    {
+     "day": 24,
+     "programId": "legs-and-glutes",
+     "dayId": "legs-glutes"
+    },
+    {
+     "day": 25,
+     "rest": true
+    },
+    {
+     "day": 26,
+     "programId": "full-body",
+     "dayId": "full"
+    },
+    {
+     "day": 27,
+     "programId": "abs",
+     "dayId": "abs"
+    },
+    {
+     "day": 28,
+     "rest": true
+    },
+    {
+     "day": 29,
+     "programId": "full-body",
+     "dayId": "full"
+    },
+    {
+     "day": 30,
+     "rest": true
+    }
+   ]
+  },
+  {
+   "id": "planet-fitness-30",
+   "name": "Planet Fitness 30",
+   "summary": "Full body A and B on alternating days, with a rest day between each.",
+   "cover": "/exercise-images/Leg_Press/0.jpg",
+   "days": [
+    {
+     "day": 1,
+     "programId": "planet-fitness-full-body-a",
+     "dayId": "a"
+    },
+    {
+     "day": 2,
+     "rest": true
+    },
+    {
+     "day": 3,
+     "programId": "planet-fitness-full-body-b",
+     "dayId": "b"
+    },
+    {
+     "day": 4,
+     "rest": true
+    },
+    {
+     "day": 5,
+     "programId": "planet-fitness-full-body-a",
+     "dayId": "a"
+    },
+    {
+     "day": 6,
+     "rest": true
+    },
+    {
+     "day": 7,
+     "programId": "planet-fitness-full-body-b",
+     "dayId": "b"
+    },
+    {
+     "day": 8,
+     "rest": true
+    },
+    {
+     "day": 9,
+     "programId": "planet-fitness-full-body-a",
+     "dayId": "a"
+    },
+    {
+     "day": 10,
+     "rest": true
+    },
+    {
+     "day": 11,
+     "programId": "planet-fitness-full-body-b",
+     "dayId": "b"
+    },
+    {
+     "day": 12,
+     "rest": true
+    },
+    {
+     "day": 13,
+     "programId": "planet-fitness-full-body-a",
+     "dayId": "a"
+    },
+    {
+     "day": 14,
+     "rest": true
+    },
+    {
+     "day": 15,
+     "programId": "planet-fitness-full-body-b",
+     "dayId": "b"
+    },
+    {
+     "day": 16,
+     "rest": true
+    },
+    {
+     "day": 17,
+     "programId": "planet-fitness-full-body-a",
+     "dayId": "a"
+    },
+    {
+     "day": 18,
+     "rest": true
+    },
+    {
+     "day": 19,
+     "programId": "planet-fitness-full-body-b",
+     "dayId": "b"
+    },
+    {
+     "day": 20,
+     "rest": true
+    },
+    {
+     "day": 21,
+     "programId": "planet-fitness-full-body-a",
+     "dayId": "a"
+    },
+    {
+     "day": 22,
+     "rest": true
+    },
+    {
+     "day": 23,
+     "programId": "planet-fitness-full-body-b",
+     "dayId": "b"
+    },
+    {
+     "day": 24,
+     "rest": true
+    },
+    {
+     "day": 25,
+     "programId": "planet-fitness-full-body-a",
+     "dayId": "a"
+    },
+    {
+     "day": 26,
+     "rest": true
+    },
+    {
+     "day": 27,
+     "programId": "planet-fitness-full-body-b",
+     "dayId": "b"
+    },
+    {
+     "day": 28,
+     "rest": true
+    },
+    {
+     "day": 29,
+     "programId": "planet-fitness-full-body-a",
+     "dayId": "a"
+    },
+    {
+     "day": 30,
+     "rest": true
+    }
+   ]
+  }
+ ]
+}

@@ -1,12 +1,10 @@
 import { useEffect, useState } from "react";
-import { Link, useLocation, useSearchParams } from "react-router-dom";
+import { Link, Navigate, useSearchParams } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { useRows } from "../../lib/data";
-import { Routines } from "../routines/Routines";
-import { programs, type Program } from "../../domain/programs";
 import { clockText, elapsedSeconds, type Session } from "../../domain/workout";
-import { useProfile } from "../settings/profile";
-import { filterPrograms, focusFilters } from "./plans";
+import { PlanTab } from "./PlanTab";
+import { TrainingTab } from "./TrainingTab";
 
 function ContinueCard({ session }: { session: Session }) {
   const [now, setNow] = useState(Date.now);
@@ -26,107 +24,36 @@ function ContinueCard({ session }: { session: Session }) {
   );
 }
 
-function days(count: number): string {
-  return `${count} ${count === 1 ? "day" : "days"}`;
-}
-
-function PlanCard({ program, from }: { program: Program; from: string }) {
-  return (
-    <li>
-      <Link className="planCard" to={`/plans/${program.id}`} state={{ from }}>
-        <h2>{program.name}</h2>
-        <p>{program.summary}</p>
-        <small>
-          <span className="level">{program.level}</span> ·{" "}
-          {days(program.days.length)} · ~{program.minutes} min
-        </small>
-        <ul className="chips" aria-label="Focus">
-          {program.focus.map((area) => (
-            <li key={area}>{area}</li>
-          ))}
-        </ul>
-      </Link>
-    </li>
-  );
-}
-
-function Plans({ uid }: { uid: string }) {
-  // The filters live in the URL so Back from a plan restores them.
-  const [params, setParams] = useSearchParams();
-  const { search } = useLocation();
-  const owned = useProfile(uid).profile?.equipment;
-  const filter =
-    focusFilters.find((name) => name === params.get("focus")) ?? "All";
-  // Without a choice in the URL, the toggle follows whether the profile has equipment.
-  const fitsParam = params.get("fits");
-  const fits = fitsParam === null ? Boolean(owned?.length) : fitsParam === "1";
-  const shown = filterPrograms(programs, filter, fits ? owned : undefined);
-  function update(key: "focus" | "fits", value: string | null) {
-    const next = new URLSearchParams(params);
-    if (value === null) next.delete(key);
-    else next.set(key, value);
-    setParams(next, { replace: true });
-  }
-  return (
-    <>
-      <div className="filterChips" role="group" aria-label="Focus">
-        {focusFilters.map((name) => (
-          <button
-            type="button"
-            key={name}
-            aria-pressed={filter === name}
-            onClick={() => update("focus", name === "All" ? null : name)}
-          >
-            {name}
-          </button>
-        ))}
-      </div>
-      <label className="checkRow">
-        <input
-          type="checkbox"
-          checked={fits}
-          onChange={(event) => update("fits", event.target.checked ? "1" : "0")}
-        />
-        Fits my equipment
-      </label>
-      <p className="hint" role="status">
-        {shown.length} {shown.length === 1 ? "plan" : "plans"}
-      </p>
-      {!shown.length && (
-        <p className="hint">
-          Nothing matches. Pick All or untick Fits my equipment.
-        </p>
-      )}
-      <ul className="planList">
-        {shown.map((program) => (
-          <PlanCard key={program.id} program={program} from={search} />
-        ))}
-      </ul>
-    </>
-  );
-}
-
 export function Workouts({ uid }: { uid: string }) {
   const [params] = useSearchParams();
-  const tab = params.get("tab") === "routines" ? "routines" : "plans";
   const sessions = useRows<Session>(`users/${uid}/sessions`, "startedAt");
   const active = sessions.rows.find((session) => session.status === "active");
+  // Older links used /?tab=routines for the routine list.
+  if (params.get("tab") === "routines")
+    return <Navigate to="/custom" replace />;
+  const tab = params.get("tab") === "training" ? "training" : "plan";
+  // Keep the chosen 30-day plan while switching tabs.
+  const plan = params.get("plan");
+  const planQuery = plan ? `plan=${plan}` : "";
   return (
     <>
-      <h1>Workouts</h1>
+      <h1 className="srOnly">Training</h1>
       {active && <ContinueCard session={active} />}
-      <nav className="segmented" aria-label="Workouts sections">
-        <Link to="/" aria-current={tab === "plans" ? "page" : undefined}>
-          Plans
+      <nav className="topTabs" aria-label="Training sections">
+        <Link
+          to={planQuery ? `/?${planQuery}` : "/"}
+          aria-current={tab === "plan" ? "page" : undefined}
+        >
+          PLAN
         </Link>
         <Link
-          to="/?tab=routines"
-          aria-current={tab === "routines" ? "page" : undefined}
+          to={`/?tab=training${planQuery ? `&${planQuery}` : ""}`}
+          aria-current={tab === "training" ? "page" : undefined}
         >
-          My routines
+          TRAINING
         </Link>
       </nav>
-      {tab === "plans" ? <Plans uid={uid} /> : <Routines uid={uid} />}
+      {tab === "plan" ? <PlanTab uid={uid} /> : <TrainingTab />}
     </>
   );
 }

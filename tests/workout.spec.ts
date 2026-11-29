@@ -1,12 +1,14 @@
 import { test, expect, type Page } from "@playwright/test";
 import * as fs from "node:fs/promises";
 import type { Backup } from "../src/features/settings/backup";
-// Signing in lands on Workouts; routines live in the My routines tab.
+// Signing in lands on Training; routines live under Custom in the bottom bar.
 async function expectRoutinesHome(page: Page) {
-  await expect(page.getByRole("heading", { name: "Workouts" })).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "TRAINING", exact: true }),
+  ).toBeVisible();
   // Retry the tab click: on this Mac the browser occasionally freezes for ~40 s and drops a click.
   await expect(async () => {
-    await page.getByRole("link", { name: "My routines", exact: true }).click();
+    await page.getByRole("link", { name: "Custom", exact: true }).click();
     await expect(
       page.getByRole("heading", { name: "Your routines" }),
     ).toBeVisible({ timeout: 2000 });
@@ -15,21 +17,20 @@ async function expectRoutinesHome(page: Page) {
 // The workout screen hides the bottom bar, so leave through its back link first.
 async function openTab(
   page: Page,
-  destination: "Workouts" | "Exercises" | "Progress" | "Me",
+  destination: "Training" | "Custom" | "Exercises" | "Report" | "Me",
 ) {
   const tab = page.getByRole("link", { name: destination, exact: true });
   if (!(await tab.isVisible())) await page.locator("a.back").click();
   await tab.click();
 }
 async function openRoutines(page: Page) {
-  await openTab(page, "Workouts");
-  await page.getByRole("link", { name: "My routines", exact: true }).click();
+  await openTab(page, "Custom");
 }
 async function openProgress(
   page: Page,
   section: "History" | "Records" | "Muscles",
 ) {
-  await openTab(page, "Progress");
+  await openTab(page, "Report");
   await page.getByRole("link", { name: section, exact: true }).click();
 }
 async function openMe(page: Page, item: "Settings" | "Tools") {
@@ -939,15 +940,21 @@ test("exercise dialog opens from the routine editor and keeps the draft", async 
   await trigger.click();
   const dialog = page.getByRole("dialog", { name: "Bench Press · Barbell" });
   await expect(dialog).toBeVisible();
-  await expect(dialog.locator(".exercisePhotos img")).toHaveCount(2);
+  await expect(dialog.locator(".infoPhotoCard img")).toHaveCount(2);
   expect(
-    await dialog.locator(".exerciseSteps > li").count(),
+    await dialog.locator(".infoSteps > li").count(),
   ).toBeGreaterThanOrEqual(3);
+  await expect(
+    dialog.getByRole("button", { name: "Instructions", exact: true }),
+  ).toBeVisible();
+  await expect(
+    dialog.getByRole("button", { name: "Records", exact: true }),
+  ).toBeVisible();
   const overflows = await page.evaluate(
     () => document.documentElement.scrollWidth > window.innerWidth,
   );
   expect(overflows).toBe(false);
-  await dialog.getByRole("button", { name: "Close", exact: true }).click();
+  await dialog.getByRole("button", { name: "Done", exact: true }).click();
   await expect(dialog).toBeHidden();
   await expect(page.getByLabel("Routine name")).toHaveValue("Draft routine");
   await expect(trigger).toBeFocused();
@@ -998,9 +1005,12 @@ test("workout dialog shows photos and steps for a mapped exercise", async ({
   await trigger.click();
   const dialog = page.getByRole("dialog", { name: "Bench Press · Barbell" });
   await expect(dialog).toBeVisible();
-  await expect(dialog.locator(".exercisePhotos img")).toHaveCount(2);
+  await expect(dialog.locator(".infoPhotoCard img")).toHaveCount(2);
   await expect(dialog.getByText("Your history")).toHaveCount(0);
-  await dialog.getByRole("button", { name: "Close", exact: true }).click();
+  expect(
+    await dialog.locator(".infoSteps > li").count(),
+  ).toBeGreaterThanOrEqual(3);
+  await dialog.getByRole("button", { name: "Done", exact: true }).click();
   await expect(dialog).toBeHidden();
   await expect(trigger).toBeFocused();
 });
@@ -1024,9 +1034,11 @@ test("workout dialog shows the fallback for an exercise without photos", async (
 });
 
 async function openPlan(page: Page, name: string) {
-  await openTab(page, "Workouts");
-  await page.getByRole("link", { name: "Plans", exact: true }).click();
-  await page.getByRole("link", { name: new RegExp(`^${name}`) }).click();
+  await openTab(page, "Training");
+  await page.getByRole("link", { name: "TRAINING", exact: true }).click();
+  await page
+    .getByRole("link", { name: `View all of ${name}`, exact: true })
+    .click();
   await expect(page.getByRole("heading", { name, level: 1 })).toBeVisible();
 }
 
@@ -1079,16 +1091,19 @@ test("save a plan as a routine opens the editor with its exercises", async ({
     ).toBeVisible();
 });
 
-test("the bottom bar shows on Workouts and hides on the workout screen", async ({
+test("the bottom bar shows on Training and hides on the workout screen", async ({
   page,
 }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
   await login(page, `bar-${Date.now()}`);
+  await openTab(page, "Training");
   const bar = page.getByRole("navigation", { name: "Main navigation" });
   await expect(bar).toBeVisible();
   await expect(bar.getByRole("link")).toHaveText([
-    "Workouts",
+    "Training",
+    "Custom",
     "Exercises",
-    "Progress",
+    "Report",
     "Me",
   ]);
   await openPlan(page, "5×5 Strength A");
@@ -1097,11 +1112,30 @@ test("the bottom bar shows on Workouts and hides on the workout screen", async (
     page.getByRole("button", { name: "Finish workout" }),
   ).toBeVisible();
   await expect(bar).toBeHidden();
-  await page.getByRole("link", { name: "← Workouts" }).click();
+  await page.getByRole("link", { name: "← Training" }).click();
   await expect(bar).toBeVisible();
+  await expect(page.locator("a.resume")).toBeVisible();
+});
+
+test("the TRAINING tab lists workout cards that open their program", async ({
+  page,
+}) => {
+  await login(page, `cards-${Date.now()}`);
+  await openTab(page, "Training");
+  await page.getByRole("link", { name: "TRAINING", exact: true }).click();
+  const card = page.getByRole("listitem").filter({
+    has: page.getByRole("heading", { name: "Chest", exact: true }),
+  });
+  await expect(card.getByText(/^\d+ exercises$/)).toBeVisible();
+  await expect(card.locator(".workoutRows li")).toHaveCount(3);
+  await card.getByRole("link", { name: "View all of Chest" }).click();
   await expect(
-    page.getByRole("link", { name: /Continue workout/ }),
+    page.getByRole("heading", { name: "Chest", level: 1 }),
   ).toBeVisible();
+  await page.getByRole("link", { name: "← Training" }).click();
+  await expect(
+    page.getByRole("link", { name: "TRAINING", exact: true }),
+  ).toHaveAttribute("aria-current", "page");
 });
 
 test("main screens fit a 360px phone without sideways scrolling", async ({
@@ -1110,7 +1144,9 @@ test("main screens fit a 360px phone without sideways scrolling", async ({
   await page.setViewportSize({ width: 360, height: 740 });
   await login(page, `fit-${Date.now()}`);
   for (const [path, heading] of [
-    ["/", "Workouts"],
+    ["/", "Training"],
+    ["/?tab=training", "Training"],
+    ["/custom", "Custom"],
     ["/plans/upper-lower", "Upper / Lower"],
     ["/exercises", "Exercises"],
     ["/history", "Your history"],
@@ -1127,19 +1163,99 @@ test("main screens fit a 360px phone without sideways scrolling", async ({
   }
 });
 
-test("plan filters survive opening a plan and coming back", async ({
+test("PLAN tab unlocks the next day after a finished workout", async ({
   page,
 }) => {
-  await login(page, `filters-${Date.now()}`);
-  await openTab(page, "Workouts");
-  await page.getByRole("link", { name: "Plans", exact: true }).click();
-  await page.getByRole("button", { name: "Chest", exact: true }).click();
+  await login(page, `plan30-${Date.now()}`);
+  await openTab(page, "Training");
+  const days = page.locator(".planDays > li");
+  await expect(
+    days.nth(0).getByRole("button", { name: "Start" }),
+  ).toBeVisible();
+  await expect(days.nth(1).getByLabel("Locked")).toBeVisible();
+  await days.nth(0).getByRole("button", { name: "Start" }).click();
+  await page.getByLabel("Weight for set 1").first().fill("40");
+  await page.getByLabel("Reps for set 1", { exact: true }).first().fill("8");
   await page
-    .getByRole("link", { name: /^Chest/ })
+    .getByRole("button", { name: "Log set 1", exact: true })
     .first()
     .click();
-  await page.getByRole("link", { name: "← Workouts" }).click();
   await expect(
-    page.getByRole("button", { name: "Chest", exact: true }),
-  ).toHaveAttribute("aria-pressed", "true");
+    page.getByRole("button", { name: "Edit set 1", exact: true }).first(),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Finish workout" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Workout complete" }),
+  ).toBeVisible();
+  await openTab(page, "Training");
+  await expect(days.nth(0).getByLabel("Done")).toBeVisible();
+  await expect(
+    days.nth(1).getByRole("button", { name: "Start" }),
+  ).toBeVisible();
+  await expect(days.nth(1).getByLabel("Locked")).toHaveCount(0);
+});
+
+async function startPlanDayOne(page: Page) {
+  await openTab(page, "Training");
+  await page
+    .locator(".planDays > li")
+    .first()
+    .getByRole("button", { name: "Start" })
+    .click();
+  await expect(
+    page.getByRole("button", { name: "Finish workout" }),
+  ).toBeVisible();
+}
+
+test("plan day shows Continue while a workout is active", async ({ page }) => {
+  await login(page, `plan-active-${Date.now()}`);
+  await startPlanDayOne(page);
+  await page.locator("a.back").click();
+  const first = page.locator(".planDays > li").first();
+  await expect(
+    first.getByRole("link", { name: "Continue workout" }),
+  ).toBeVisible();
+  await expect(page.getByRole("button", { name: "Start" })).toHaveCount(0);
+});
+
+test("discarding a plan session leaves the day as next", async ({ page }) => {
+  await login(page, `plan-discard-${Date.now()}`);
+  await startPlanDayOne(page);
+  await page.getByRole("button", { name: "Discard workout" }).click();
+  await page.getByRole("button", { name: "Confirm discard" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Workout discarded" }),
+  ).toBeVisible();
+  await openTab(page, "Training");
+  const days = page.locator(".planDays > li");
+  await expect(
+    days.nth(0).getByRole("button", { name: "Start" }),
+  ).toBeVisible();
+  await expect(days.nth(0).getByLabel("Done")).toHaveCount(0);
+});
+
+test("plan dots switch plans, the choice survives tabs, locked days preview read-only", async ({
+  page,
+}) => {
+  await login(page, `plan-dots-${Date.now()}`);
+  await openTab(page, "Training");
+  const dots = page
+    .getByRole("group", { name: "Choose a plan" })
+    .getByRole("button");
+  await dots.nth(1).click();
+  await expect(dots.nth(1)).toHaveAttribute("aria-current", "true");
+  await expect(dots.nth(0)).toHaveAttribute("aria-current", "false");
+  await page.getByRole("link", { name: "TRAINING", exact: true }).click();
+  await page.getByRole("link", { name: "PLAN", exact: true }).click();
+  await expect(dots.nth(1)).toHaveAttribute("aria-current", "true");
+  await page.locator(".planDay-locked a").first().click();
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Start", exact: true }),
+  ).toHaveCount(0);
+  await expect(
+    page.getByRole("button", { name: "Save as routine" }),
+  ).toHaveCount(0);
+  await page.getByRole("link", { name: "← Training" }).click();
+  await expect(dots.nth(1)).toHaveAttribute("aria-current", "true");
 });

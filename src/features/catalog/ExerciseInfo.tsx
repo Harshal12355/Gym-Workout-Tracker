@@ -1,95 +1,159 @@
 import { useState } from "react";
 import type { Exercise, Unit } from "../../domain/workout";
 import { exerciseContent, howToUrl } from "../../domain/exerciseContent";
+import { writtenSteps } from "../../domain/programs";
 import { readDefaultUnit } from "../settings/preferences";
 import { ExerciseHistory } from "./ExerciseHistory";
 
 const freeExerciseDbUrl = "https://github.com/yuhonas/free-exercise-db";
 
-// Shared by the exercise page and the in-workout dialog, so it renders its own heading.
-// History is page-only: the dialog is opened mid-edit and mid-workout, where a second listener is noise.
+type InfoTab = "instructions" | "records";
+
+// Shared by the exercise page and the in-workout dialog. Records load the first time their tab opens,
+// so opening the dialog mid-workout does not start a history listener.
 export function ExerciseInfo({
   exercise,
   uid,
-  titleId,
   headingLevel,
-  showHistory,
   unit = readDefaultUnit(),
+  onDone,
 }: {
   exercise: Exercise;
   uid: string;
-  titleId: string;
   headingLevel: 1 | 2;
-  showHistory: boolean;
   unit?: Unit;
+  onDone: () => void;
 }) {
+  const [tab, setTab] = useState<InfoTab>("instructions");
+  const [recordsVisited, setRecordsVisited] = useState(false);
   const content = exerciseContent(exercise.id);
+  const written = content ? undefined : writtenSteps(exercise.id);
   const Heading = headingLevel === 1 ? "h1" : "h2";
   // Sections sit one level below the title, so the outline has no skipped levels.
-  const sectionLevel = headingLevel === 1 ? "h2" : "h3";
-  const SectionHeading = sectionLevel;
-  const equipment = exercise.mainEquipment.join(", ") || "Bodyweight";
+  const SectionHeading = headingLevel === 1 ? "h2" : "h3";
+  const muscles = content
+    ? [...content.primaryMuscles, ...content.secondaryMuscles]
+    : [];
+  const focus = muscles.length ? muscles : exercise.bodyParts;
+  const equipment = [...exercise.mainEquipment, ...exercise.supportEquipment];
+
+  function selectTab(next: InfoTab) {
+    setTab(next);
+    if (next === "records") setRecordsVisited(true);
+  }
 
   return (
-    <>
-      <Heading id={titleId}>{exercise.name}</Heading>
-      <p className="hint">
-        {exercise.bodyParts.join(", ")} · {equipment}
-      </p>
-      {content ? (
-        <>
-          <div className="exercisePhotos">
-            {content.images.map((src, index) => (
-              <Photo
-                key={src}
-                src={src}
-                alt={`${exercise.name}, ${index === 0 ? "start" : "end"} position`}
-              />
-            ))}
-          </div>
-          <div className="chipGroups">
-            <Chips label="Primary" items={content.primaryMuscles} level={sectionLevel} />
-            <Chips label="Secondary" items={content.secondaryMuscles} level={sectionLevel} />
-          </div>
-          <ul className="badges">
-            {content.level && <li>{content.level}</li>}
-            {content.mechanic && <li>{content.mechanic}</li>}
-            {content.force && <li>{content.force}</li>}
-          </ul>
-          <SectionHeading>Steps</SectionHeading>
-          <ol className="exerciseSteps">
-            {content.instructions.map((step, index) => (
-              <li key={index}>{step}</li>
-            ))}
-          </ol>
-          <p className="hint">
-            Photos and steps:{" "}
-            <a href={freeExerciseDbUrl} target="_blank" rel="noopener noreferrer">
-              Free Exercise DB
-            </a>{" "}
-            (public domain)
-          </p>
-        </>
-      ) : (
-        <>
-          <Chips label="Body parts" items={exercise.bodyParts} level={sectionLevel} />
-          <p>No photos or steps for this exercise yet.</p>
-          {/* We have no rights to the reference app's instructions or videos, so this links to a public search. */}
-          <a
-            className="howToLink"
-            href={howToUrl(exercise.name)}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`How to do it: ${exercise.name} (opens YouTube search)`}
+    <div className="exerciseInfo">
+      <div className="infoBody">
+        <div className="infoTabs">
+          <button
+            type="button"
+            className="infoTab"
+            aria-pressed={tab === "instructions"}
+            onClick={() => selectTab("instructions")}
           >
-            How to do it
-          </a>
-        </>
-      )}
-      {showHistory && (
-        <ExerciseHistory uid={uid} catalogId={exercise.id} unit={unit} level={sectionLevel} />
-      )}
-    </>
+            Instructions
+          </button>
+          <button
+            type="button"
+            className="infoTab"
+            aria-pressed={tab === "records"}
+            onClick={() => selectTab("records")}
+          >
+            Records
+          </button>
+        </div>
+        <Heading className="infoName">{exercise.name}</Heading>
+        {tab === "instructions" && (
+          <div>
+            {content && (
+              <div className="infoPhotoCard">
+                {content.images.map((src, index) => (
+                  <Photo
+                    key={src}
+                    src={src}
+                    alt={`${exercise.name}, ${index === 0 ? "start" : "end"} position`}
+                  />
+                ))}
+              </div>
+            )}
+            <dl className="infoRows">
+              <div>
+                <dt>Focus area</dt>
+                <dd>{focus.join(", ")}</dd>
+              </div>
+              <div>
+                <dt>Equipment</dt>
+                <dd>{equipment.join(", ") || "Bodyweight"}</dd>
+              </div>
+            </dl>
+            <hr className="infoDivider" />
+            <SectionHeading className="infoSectionTitle">
+              Preparation
+            </SectionHeading>
+            {content ? (
+              <>
+                <ol className="infoSteps">
+                  {content.instructions.map((step, index) => (
+                    <li key={index}>{step}</li>
+                  ))}
+                </ol>
+                <p className="infoSource">
+                  Photos and steps:{" "}
+                  <a href={freeExerciseDbUrl} target="_blank" rel="noopener noreferrer">
+                    Free Exercise DB
+                  </a>{" "}
+                  (public domain)
+                </p>
+              </>
+            ) : written ? (
+              <>
+                <ol className="infoSteps">
+                  {written.steps.map((step) => (
+                    <li key={step}>{step}</li>
+                  ))}
+                </ol>
+                <ul className="infoCues">
+                  {written.cues.map((cue) => (
+                    <li key={cue}>{cue}</li>
+                  ))}
+                </ul>
+                <p className="infoSource">Steps and cues written for this app.</p>
+              </>
+            ) : (
+              <>
+                <p>No photos or steps for this exercise yet.</p>
+                {/* We have no rights to the reference app's instructions or videos, so this links to a public search. */}
+                <a
+                  className="howToLink"
+                  href={howToUrl(exercise.name)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`How to do it: ${exercise.name} (opens YouTube search)`}
+                >
+                  How to do it
+                </a>
+              </>
+            )}
+          </div>
+        )}
+        {recordsVisited && (
+          <div className="infoRecords" hidden={tab !== "records"}>
+            <ExerciseHistory
+              uid={uid}
+              catalogId={exercise.id}
+              unit={unit}
+              level={SectionHeading}
+            />
+          </div>
+        )}
+      </div>
+      <div className="infoFooter">
+        <button type="button" className="infoDone" onClick={onDone}>
+          Done
+        </button>
+      </div>
+    </div>
   );
 }
 
@@ -105,27 +169,5 @@ function Photo({ src, alt }: { src: string; alt: string }) {
       decoding="async"
       onError={() => setFailed(true)}
     />
-  );
-}
-
-function Chips({
-  label,
-  items,
-  level: Level,
-}: {
-  label: string;
-  items: string[];
-  level: "h2" | "h3";
-}) {
-  if (!items.length) return null;
-  return (
-    <div className="chipGroup">
-      <Level>{label}</Level>
-      <ul className="chips">
-        {items.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ul>
-    </div>
   );
 }

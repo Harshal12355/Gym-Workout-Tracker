@@ -116,7 +116,7 @@ export function Workout({ uid }: { uid: string }) {
             ? "Loading workout…"
             : "Workout not found on this device."}
         </p>
-        <Link to="/">Back to workouts</Link>
+        <Link to="/">Back to training</Link>
       </>
     );
   const finished = session.status !== "active",
@@ -152,7 +152,7 @@ export function Workout({ uid }: { uid: string }) {
         <ExerciseDialog {...opened} uid={uid} onClose={() => setOpened(null)} />
       )}
       <Link className="back" to={finished ? "/history" : "/"}>
-        ← {finished ? "History" : "Workouts"}
+        ← {finished ? "History" : "Training"}
       </Link>
       <div className="pageHeading">
         <div>

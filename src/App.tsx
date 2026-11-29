@@ -11,13 +11,15 @@ import {
 import {
   BarChart3,
   Dumbbell,
-  ListChecks,
+  LayoutGrid,
   LogOut,
+  Pencil,
   User as UserIcon,
 } from "lucide-react";
 import { auth, emulatorMode, signOutAndClear } from "./lib/firebase";
 import { Login } from "./features/auth/Login";
 import { Workouts } from "./features/plans/Workouts";
+import { Routines } from "./features/routines/Routines";
 import { ProgramPage } from "./features/plans/ProgramPage";
 import { Exercises } from "./features/catalog/Exercises";
 import { Progress } from "./features/progress/Progress";
@@ -81,21 +83,27 @@ export function App() {
 const destinations = [
   {
     to: "/",
-    label: "Workouts",
+    label: "Training",
     Icon: Dumbbell,
-    paths: ["/", "/plans", "/routines", "/session"],
+    paths: ["/", "/plans"],
+  },
+  {
+    to: "/custom",
+    label: "Custom",
+    Icon: Pencil,
+    paths: ["/custom", "/routines", "/session"],
   },
   {
     to: "/exercises",
     label: "Exercises",
-    Icon: ListChecks,
+    Icon: LayoutGrid,
     paths: ["/exercises", "/exercise"],
   },
   {
-    to: "/progress",
-    label: "Progress",
+    to: "/report",
+    label: "Report",
     Icon: BarChart3,
-    paths: ["/progress", "/history", "/records", "/frequency"],
+    paths: ["/report", "/progress", "/history", "/records", "/frequency"],
   },
   {
     to: "/me",
@@ -185,6 +193,15 @@ function Shell({
             <Routes>
               <Route path="/" element={<Workouts uid={user.uid} />} />
               <Route
+                path="/custom"
+                element={
+                  <>
+                    <h1 className="srOnly">Custom</h1>
+                    <Routines uid={user.uid} />
+                  </>
+                }
+              />
+              <Route
                 path="/plans/:programId"
                 element={<ProgramPage uid={user.uid} />}
               />
@@ -201,6 +218,10 @@ function Shell({
               <Route
                 path="/exercise/:catalogId"
                 element={<ExerciseDetail uid={user.uid} />}
+              />
+              <Route
+                path="/report"
+                element={<Navigate to="/history" replace />}
               />
               <Route
                 path="/progress"
@@ -234,7 +255,7 @@ function Shell({
                 path="*"
                 element={
                   <p>
-                    Page not found. Choose Workouts to return to your plans.
+                    Page not found. Choose Training to return to your plans.
                   </p>
                 }
               />
