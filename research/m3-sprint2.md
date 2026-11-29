@@ -18,3 +18,7 @@ Static REA pass on 2026-11-28. Requests: `requests/m3-sprint2-*.json`, `requests
 ## Runtime gaps
 
 The reference superset rest rule and logging order, the muscle map's counting window, and its alert sounds need device observation.
+
+## Muscle tags (2026-11-29)
+
+`assets/workout/muscle.json` lists 16 muscles (ids 1–16), loaded by `ad4.b` (`ev_c9ea288c…`). The per-exercise tag ids recorded in `exercise_inventory.csv` run 1–29 and do not line up with that list (for example Diamond Push-up carries 13 and 20, and 13 is "lower back"), so they belong to a different, unpublished tag set. We do not guess their names: muscles shown in the app come from Free Exercise DB for mapped exercises and fall back to our existing body parts otherwise.

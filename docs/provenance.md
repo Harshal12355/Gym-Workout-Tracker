@@ -3,3 +3,5 @@
 The catalog contains the 510 factual exercise names and metadata extracted from the supplied reference APK. Its recorded source hash remains in catalog/exercises.json. No reference instructions, illustrations, videos, or decompiled code are included in the app build. REA evidence remains research-only.
 
 DM Sans is self-hosted from the Google Fonts `ofl/dmsans` repository and licensed under the SIL Open Font License in public/FONT-LICENSE.txt. Lucide supplies interface icons under its package license. The app icon is original geometric SVG.
+
+Exercise photos, steps and muscles for mapped exercises come from Free Exercise DB (https://github.com/yuhonas/free-exercise-db), released under the Unlicense (public domain), pinned at commit f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5 (`catalog/free-exercise-db.source.json`). Each mapping is listed in `catalog/exercise-content-map.json` and was checked by an independent reviewer (`research/exercise-mapping-verdicts.csv`). Photos are served from `public/exercise-images/` and are not part of the offline precache.

@@ -1,0 +1,807 @@
+{
+  "10018": {
+    "fedbId": "Superman",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10020": {
+    "fedbId": "Barbell_Side_Bend",
+    "method": "proposed",
+    "note": "Standing side bend with a barbell."
+  },
+  "10022": {
+    "fedbId": "Dumbbell_Side_Bend",
+    "method": "proposed",
+    "note": "Standing side bend with a dumbbell."
+  },
+  "10026": {
+    "fedbId": "Kettlebell_Windmill",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10028": {
+    "fedbId": "Barbell_Curl",
+    "method": "proposed",
+    "note": "Standing barbell biceps curl."
+  },
+  "10029": {
+    "fedbId": "Standing_Biceps_Cable_Curl",
+    "method": "proposed",
+    "note": "Standing cable biceps curl."
+  },
+  "10030": {
+    "fedbId": "Dumbbell_Bicep_Curl",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10031": {
+    "fedbId": "Machine_Bicep_Curl",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10037": {
+    "fedbId": "Concentration_Curls",
+    "method": "proposed",
+    "note": "Seated dumbbell concentration curl."
+  },
+  "10038": {
+    "fedbId": "Incline_Dumbbell_Curl",
+    "method": "proposed",
+    "note": "Dumbbell curl on an incline bench."
+  },
+  "10040": {
+    "fedbId": "Preacher_Curl",
+    "method": "proposed",
+    "note": "Barbell preacher curl."
+  },
+  "10041": {
+    "fedbId": "Cable_Preacher_Curl",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10043": {
+    "fedbId": "Machine_Preacher_Curls",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10048": {
+    "fedbId": "Barbell_Seated_Calf_Raise",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10050": {
+    "fedbId": "Seated_Calf_Raise",
+    "method": "proposed",
+    "note": "Seated calf raise on the machine."
+  },
+  "10053": {
+    "fedbId": "Standing_Barbell_Calf_Raise",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10054": {
+    "fedbId": "Standing_Calf_Raises",
+    "method": "proposed",
+    "note": "Standing calf raise on the machine."
+  },
+  "10063": {
+    "fedbId": "Flat_Bench_Cable_Flyes",
+    "method": "proposed",
+    "note": "Flat-bench cable fly."
+  },
+  "10064": {
+    "fedbId": "Dumbbell_Flyes",
+    "method": "proposed",
+    "note": "Flat-bench dumbbell fly."
+  },
+  "10066": {
+    "fedbId": "Decline_Dumbbell_Flyes",
+    "method": "proposed",
+    "note": "Decline dumbbell fly."
+  },
+  "10067": {
+    "fedbId": "Incline_Cable_Flye",
+    "method": "proposed",
+    "note": "Incline cable fly."
+  },
+  "10068": {
+    "fedbId": "Incline_Dumbbell_Flyes",
+    "method": "proposed",
+    "note": "Incline dumbbell fly."
+  },
+  "10078": {
+    "fedbId": "Bench_Press_-_With_Bands",
+    "method": "proposed",
+    "note": "Bench press with bands."
+  },
+  "10079": {
+    "fedbId": "Barbell_Bench_Press_-_Medium_Grip",
+    "method": "proposed",
+    "note": "Standard (medium grip) barbell bench press."
+  },
+  "10081": {
+    "fedbId": "Dumbbell_Bench_Press",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10082": {
+    "fedbId": "Smith_Machine_Bench_Press",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10083": {
+    "fedbId": "Close-Grip_Barbell_Bench_Press",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10085": {
+    "fedbId": "Wide-Grip_Barbell_Bench_Press",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10087": {
+    "fedbId": "Decline_Barbell_Bench_Press",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10089": {
+    "fedbId": "Decline_Dumbbell_Bench_Press",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10090": {
+    "fedbId": "Smith_Machine_Decline_Press",
+    "method": "proposed",
+    "note": "Decline press on the Smith machine."
+  },
+  "10091": {
+    "fedbId": "Wide-Grip_Decline_Barbell_Bench_Press",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10092": {
+    "fedbId": "Floor_Press",
+    "method": "proposed",
+    "note": "Barbell floor press."
+  },
+  "10093": {
+    "fedbId": "Barbell_Incline_Bench_Press_-_Medium_Grip",
+    "method": "proposed",
+    "note": "Standard-grip incline barbell press."
+  },
+  "10094": {
+    "fedbId": "Incline_Cable_Chest_Press",
+    "method": "proposed",
+    "note": "Incline cable chest press."
+  },
+  "10095": {
+    "fedbId": "Incline_Dumbbell_Press",
+    "method": "proposed",
+    "note": "Incline dumbbell press."
+  },
+  "10096": {
+    "fedbId": "Smith_Machine_Incline_Bench_Press",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10098": {
+    "fedbId": "Leverage_Incline_Chest_Press",
+    "method": "proposed",
+    "note": "Leverage (plate-loaded) incline chest press machine."
+  },
+  "10101": {
+    "fedbId": "Standing_Cable_Chest_Press",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10109": {
+    "fedbId": "Ab_Crunch_Machine",
+    "method": "proposed",
+    "note": "Seated ab crunch machine."
+  },
+  "10111": {
+    "fedbId": "Crunch_-_Legs_On_Exercise_Ball",
+    "method": "proposed",
+    "note": "Crunch with legs on a stability (exercise) ball."
+  },
+  "10112": {
+    "fedbId": "Decline_Crunch",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10113": {
+    "fedbId": "Decline_Reverse_Crunch",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10114": {
+    "fedbId": "Gorilla_Chin_Crunch",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10116": {
+    "fedbId": "Hanging_Leg_Raise",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10122": {
+    "fedbId": "Cable_Crunch",
+    "method": "proposed",
+    "note": "Kneeling cable crunch."
+  },
+  "10129": {
+    "fedbId": "Cable_Reverse_Crunch",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10131": {
+    "fedbId": "Reverse_Crunch",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10137": {
+    "fedbId": "Sit-Up",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10145": {
+    "fedbId": "Pull_Through",
+    "method": "proposed",
+    "note": "Cable pull-through."
+  },
+  "10147": {
+    "fedbId": "Barbell_Deadlift",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10151": {
+    "fedbId": "Band_Good_Morning",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10152": {
+    "fedbId": "Good_Morning",
+    "method": "proposed",
+    "note": "Barbell good morning."
+  },
+  "10154": {
+    "fedbId": "Rack_Pulls",
+    "method": "proposed",
+    "note": "Barbell rack pull."
+  },
+  "10155": {
+    "fedbId": "Romanian_Deadlift",
+    "method": "proposed",
+    "note": "Barbell Romanian deadlift."
+  },
+  "10161": {
+    "fedbId": "Stiff-Legged_Barbell_Deadlift",
+    "method": "proposed",
+    "note": "Stiff-leg deadlift with a barbell."
+  },
+  "10162": {
+    "fedbId": "Stiff-Legged_Dumbbell_Deadlift",
+    "method": "proposed",
+    "note": "Stiff-leg deadlift with dumbbells."
+  },
+  "10164": {
+    "fedbId": "Smith_Machine_Stiff-Legged_Deadlift",
+    "method": "proposed",
+    "note": "Stiff-leg deadlift on the Smith machine."
+  },
+  "10165": {
+    "fedbId": "Sumo_Deadlift",
+    "method": "proposed",
+    "note": "Barbell sumo deadlift."
+  },
+  "10167": {
+    "fedbId": "Barbell_Rear_Delt_Row",
+    "method": "proposed",
+    "note": "Bent-over barbell rear-delt row."
+  },
+  "10176": {
+    "fedbId": "Dips_-_Triceps_Version",
+    "method": "proposed",
+    "note": "Upright-torso triceps dip."
+  },
+  "10178": {
+    "fedbId": "Bench_Dips",
+    "method": "proposed",
+    "note": "Triceps dip with hands on a bench."
+  },
+  "10180": {
+    "fedbId": "Drag_Curl",
+    "method": "proposed",
+    "note": "Barbell drag curl."
+  },
+  "10184": {
+    "fedbId": "Face_Pull",
+    "method": "proposed",
+    "note": "Cable face pull."
+  },
+  "10185": {
+    "fedbId": "Band_Pull_Apart",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10188": {
+    "fedbId": "Front_Cable_Raise",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10189": {
+    "fedbId": "Front_Dumbbell_Raise",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10190": {
+    "fedbId": "Front_Plate_Raise",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10195": {
+    "fedbId": "Cable_Hammer_Curls_-_Rope_Attachment",
+    "method": "proposed",
+    "note": "Cable hammer curl, rope attachment."
+  },
+  "10196": {
+    "fedbId": "Hammer_Curls",
+    "method": "proposed",
+    "note": "Dumbbell hammer curl."
+  },
+  "10199": {
+    "fedbId": "Lying_Leg_Curls",
+    "method": "proposed",
+    "note": "Lying leg curl machine."
+  },
+  "10200": {
+    "fedbId": "Seated_Leg_Curl",
+    "method": "proposed",
+    "note": "Seated leg curl machine."
+  },
+  "10207": {
+    "fedbId": "Barbell_Glute_Bridge",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10214": {
+    "fedbId": "Glute_Kickback",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10218": {
+    "fedbId": "Barbell_Hip_Thrust",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10228": {
+    "fedbId": "Hip_Flexion_with_Band",
+    "method": "proposed",
+    "note": "Hip flexion with a band."
+  },
+  "10231": {
+    "fedbId": "Lateral_Raise_-_With_Bands",
+    "method": "proposed",
+    "note": "Lateral raise with bands."
+  },
+  "10233": {
+    "fedbId": "Side_Lateral_Raise",
+    "method": "proposed",
+    "note": "Dumbbell side lateral raise."
+  },
+  "10240": {
+    "fedbId": "Leg_Extensions",
+    "method": "proposed",
+    "note": "Leg extension machine."
+  },
+  "10242": {
+    "fedbId": "Leg_Press",
+    "method": "proposed",
+    "note": "Leg press machine."
+  },
+  "10243": {
+    "fedbId": "Smith_Machine_Leg_Press",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10258": {
+    "fedbId": "Barbell_Lunge",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10260": {
+    "fedbId": "Dumbbell_Lunges",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10273": {
+    "fedbId": "Barbell_Step_Ups",
+    "method": "proposed",
+    "note": "Barbell step-up."
+  },
+  "10274": {
+    "fedbId": "Dumbbell_Step_Ups",
+    "method": "proposed",
+    "note": "Dumbbell step-up."
+  },
+  "10281": {
+    "fedbId": "Wrist_Roller",
+    "method": "proposed",
+    "note": "Wrist roller with a weight."
+  },
+  "10284": {
+    "fedbId": "Cable_Wrist_Curl",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10290": {
+    "fedbId": "Mountain_Climbers",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10291": {
+    "fedbId": "Plank",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10297": {
+    "fedbId": "Bench_Jump",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10302": {
+    "fedbId": "Freehand_Jump_Squat",
+    "method": "proposed",
+    "note": "Bodyweight jump squat."
+  },
+  "10308": {
+    "fedbId": "Close-Grip_Front_Lat_Pulldown",
+    "method": "proposed",
+    "note": "Close-grip lat pulldown."
+  },
+  "10312": {
+    "fedbId": "Straight-Arm_Pulldown",
+    "method": "proposed",
+    "note": "Straight-arm cable pulldown."
+  },
+  "10313": {
+    "fedbId": "Wide-Grip_Lat_Pulldown",
+    "method": "proposed",
+    "note": "Wide-grip lat pulldown."
+  },
+  "10315": {
+    "fedbId": "One_Arm_Lat_Pulldown",
+    "method": "proposed",
+    "note": "Single-arm lat pulldown."
+  },
+  "10316": {
+    "fedbId": "Bent-Arm_Barbell_Pullover",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10324": {
+    "fedbId": "Chin-Up",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10329": {
+    "fedbId": "Pullups",
+    "method": "proposed",
+    "note": "Standard pull-up."
+  },
+  "10335": {
+    "fedbId": "Triceps_Pushdown",
+    "method": "proposed",
+    "note": "Cable triceps pushdown."
+  },
+  "10337": {
+    "fedbId": "Decline_Push-Up",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10339": {
+    "fedbId": "Incline_Push-Up",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10345": {
+    "fedbId": "Pushups",
+    "method": "proposed",
+    "note": "Standard push-up."
+  },
+  "10346": {
+    "fedbId": "Push_Up_to_Side_Plank",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10349": {
+    "fedbId": "Push-Up_Wide",
+    "method": "proposed",
+    "note": "Wide-hand push-up."
+  },
+  "10355": {
+    "fedbId": "Reverse_Barbell_Curl",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10356": {
+    "fedbId": "Reverse_Cable_Curl",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10357": {
+    "fedbId": "Standing_Dumbbell_Reverse_Curl",
+    "method": "proposed",
+    "note": "Dumbbell reverse curl."
+  },
+  "10369": {
+    "fedbId": "External_Rotation_with_Band",
+    "method": "proposed",
+    "note": "Shoulder external rotation with a band."
+  },
+  "10370": {
+    "fedbId": "External_Rotation_with_Cable",
+    "method": "proposed",
+    "note": "Shoulder external rotation with a cable."
+  },
+  "10371": {
+    "fedbId": "External_Rotation",
+    "method": "proposed",
+    "note": "Dumbbell shoulder external rotation."
+  },
+  "10372": {
+    "fedbId": "Internal_Rotation_with_Band",
+    "method": "proposed",
+    "note": "Shoulder internal rotation with a band."
+  },
+  "10373": {
+    "fedbId": "Cable_Internal_Rotation",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10375": {
+    "fedbId": "Bent_Over_Barbell_Row",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10376": {
+    "fedbId": "Bent_Over_Two-Dumbbell_Row",
+    "method": "proposed",
+    "note": "Bent-over row with two dumbbells."
+  },
+  "10378": {
+    "fedbId": "Smith_Machine_Bent_Over_Row",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10379": {
+    "fedbId": "Reverse_Grip_Bent-Over_Rows",
+    "method": "proposed",
+    "note": "Reverse-grip bent-over barbell row."
+  },
+  "10384": {
+    "fedbId": "Dumbbell_Incline_Row",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10385": {
+    "fedbId": "Inverted_Row",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10389": {
+    "fedbId": "Seated_Cable_Rows",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10400": {
+    "fedbId": "Arnold_Dumbbell_Press",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10401": {
+    "fedbId": "Barbell_Shoulder_Press",
+    "method": "proposed",
+    "note": "Standing barbell overhead press; check it is not the seated variant."
+  },
+  "10411": {
+    "fedbId": "Seated_Barbell_Military_Press",
+    "method": "proposed",
+    "note": "Seated barbell overhead press."
+  },
+  "10412": {
+    "fedbId": "Seated_Dumbbell_Press",
+    "method": "proposed",
+    "note": "Seated dumbbell overhead press."
+  },
+  "10413": {
+    "fedbId": "Machine_Shoulder_Military_Press",
+    "method": "proposed",
+    "note": "Seated machine shoulder press."
+  },
+  "10417": {
+    "fedbId": "Barbell_Shrug",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10418": {
+    "fedbId": "Cable_Shrugs",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10419": {
+    "fedbId": "Dumbbell_Shrug",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10424": {
+    "fedbId": "Barbell_Squat_To_A_Bench",
+    "method": "proposed",
+    "note": "Barbell squat to a bench."
+  },
+  "10425": {
+    "fedbId": "Dumbbell_Squat_To_A_Bench",
+    "method": "proposed",
+    "note": "Dumbbell squat to a bench."
+  },
+  "10427": {
+    "fedbId": "Front_Barbell_Squat",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10432": {
+    "fedbId": "Barbell_Hack_Squat",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10433": {
+    "fedbId": "Hack_Squat",
+    "method": "proposed",
+    "note": "Hack squat machine."
+  },
+  "10435": {
+    "fedbId": "Squats_-_With_Bands",
+    "method": "proposed",
+    "note": "Squat with bands."
+  },
+  "10436": {
+    "fedbId": "Barbell_Squat",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10437": {
+    "fedbId": "Dumbbell_Squat",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10439": {
+    "fedbId": "Smith_Machine_Squat",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10440": {
+    "fedbId": "Bodyweight_Squat",
+    "method": "proposed",
+    "note": "Bodyweight squat."
+  },
+  "10444": {
+    "fedbId": "Plie_Dumbbell_Squat",
+    "method": "proposed",
+    "note": "Plie is the wide-stance sumo squat with a dumbbell."
+  },
+  "10453": {
+    "fedbId": "Band_Skull_Crusher",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10458": {
+    "fedbId": "Machine_Triceps_Extension",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10461": {
+    "fedbId": "Tricep_Dumbbell_Kickback",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10467": {
+    "fedbId": "Russian_Twist",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10476": {
+    "fedbId": "Upright_Row_-_With_Bands",
+    "method": "proposed",
+    "note": "Upright row with bands."
+  },
+  "10477": {
+    "fedbId": "Upright_Barbell_Row",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10478": {
+    "fedbId": "Upright_Cable_Row",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10479": {
+    "fedbId": "Standing_Dumbbell_Upright_Row",
+    "method": "proposed",
+    "note": "Standing dumbbell upright row."
+  },
+  "10480": {
+    "fedbId": "Smith_Machine_Upright_Row",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10482": {
+    "fedbId": "Arm_Circles",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10490": {
+    "fedbId": "Clean",
+    "method": "proposed",
+    "note": "Barbell clean."
+  },
+  "10491": {
+    "fedbId": "Clean_and_Press",
+    "method": "proposed",
+    "note": "Barbell clean and press."
+  },
+  "10496": {
+    "fedbId": "Hang_Clean",
+    "method": "proposed",
+    "note": "Barbell hang clean."
+  },
+  "10497": {
+    "fedbId": "Hang_Snatch",
+    "method": "proposed",
+    "note": "Barbell hang snatch."
+  },
+  "10498": {
+    "fedbId": "Overhead_Squat",
+    "method": "proposed",
+    "note": "Barbell overhead squat."
+  },
+  "10499": {
+    "fedbId": "Power_Clean",
+    "method": "proposed",
+    "note": "Barbell power clean."
+  },
+  "10500": {
+    "fedbId": "Power_Snatch",
+    "method": "proposed",
+    "note": "Barbell power snatch."
+  },
+  "10502": {
+    "fedbId": "Snatch",
+    "method": "proposed",
+    "note": "Barbell snatch."
+  },
+  "10504": {
+    "fedbId": "Snatch_Pull",
+    "method": "proposed",
+    "note": "Barbell snatch pull."
+  },
+  "10505": {
+    "fedbId": "Split_Jerk",
+    "method": "proposed",
+    "note": "Barbell split jerk."
+  },
+  "10510": {
+    "fedbId": "Kettlebell_Thruster",
+    "method": "exact",
+    "note": "Same name and compatible equipment."
+  },
+  "10512": {
+    "fedbId": "Wide-Grip_Standing_Barbell_Curl",
+    "method": "proposed",
+    "note": "Wide-grip barbell curl."
+  },
+  "10513": {
+    "fedbId": "Dumbbell_Rear_Lunge",
+    "method": "proposed",
+    "note": "Backward (rear) lunge with dumbbells."
+  }
+}
